@@ -59,7 +59,7 @@ a.ed-pcard:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline
 .pd-footer-nav{max-width:1240px;margin:28px auto 0;padding-top:24px;border-top:1px solid #f3f1ec33;display:flex;flex-wrap:wrap;gap:12px 28px}
 .pd-footer-nav a{color:#f3f1ec;font:400 13px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .pd-footer-nav a:is(:hover,:focus-visible){text-decoration:underline}
-/* só na prévia: link sem destino definido (Leandro ainda não passou o endereço) */
+/* só na prévia: link sem destino definido (endereço ainda não definido) */
 [data-previa="sem-link"]{cursor:not-allowed}
 .pd-redes a[data-previa="sem-link"]{position:relative;opacity:.7}
 .pd-redes a[data-previa="sem-link"]::after{content:"sem destino";position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1 var(--font-body);letter-spacing:.06em;text-transform:none;color:#f3f1ecb8}

@@ -1,4 +1,4 @@
-/* Virtù · molde SOBRE (página veridiana) — direção: Shared/prints-virtu-lote1/direcao/sobre/DIRECAO.md
+/* Virtù · molde SOBRE (página veridiana)
    Paleta da home v3f: papel #f3f1ec, papel 2 #e8e5de, grafite #262626, preto #0f0e0d, vermelho #990d17; numeral coral #f1656b só sobre cinza, rosa #ffd9dc só sobre vermelho.
    Grade: contêiner 1280, margem 80 (tablet 40, celular 24), coluna de leitura da direita em x = 820 (540 de largura). Múltiplos de 8. */
 .sobre-page{--sb-papel:#f3f1ec;--sb-papel2:#e8e5de;--sb-cinza:#262626;--sb-preto:#0f0e0d;--sb-verm:#990d17;--sb-tinta:#20201f;--sb-corpo:#505050;--sb-coral:#f1656b;--sb-rosa:#ffd9dc;
@@ -33,28 +33,6 @@
 /* ---------- cabeçalho/rodapé: iguais aos da home v3f ---------- */
 body.sobre-page .site-header .brand img{filter:brightness(0) invert(1)!important}
 body.sobre-page .menu-toggle:not(.scrolled){color:#fff;border-color:#ffffff60;background:#0002}
-body.sobre-page .site-footer.footer-v2{position:relative;overflow:hidden;background:#20201f;padding-block:88px 0}
-body.sobre-page .footer-v2-brand{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:end;padding-bottom:48px;border-bottom:1px solid #ffffff30}
-body.sobre-page .footer-v2-brand>div{display:contents}
-body.sobre-page .footer-v2-brand h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(34px,4.4vw,64px)!important;line-height:1.05!important}body.sobre-page .footer-v2-brand h2{margin:0;color:#f3f1ec;max-width:12em}
-body.sobre-page .footer-v2-brand p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:17px;line-height:1.65}body.sobre-page .footer-v2-brand p{margin:0;color:#d4d1ca;max-width:480px}
-body.sobre-page .footer-v2-nav{margin-top:40px}
-body.sobre-page .footer-v2-nav h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 11px/1.5 var(--font-body);letter-spacing:.19em}body.sobre-page .footer-v2-nav h3{color:#f1c0c3}
-body.sobre-page .footer-v2-nav a{color:#d4d1ca}
-body.sobre-page .footer-v2-nav a:hover,body.sobre-page .footer-v2-nav a:focus-visible{color:#fff}
-body.sobre-page .footer-v2-bottom:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:13px}body.sobre-page .footer-v2-bottom{border-top:0;margin-top:32px;padding-top:0;color:#e9e6df}
-body.sobre-page .footer-v2-name:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 min(42vw,780px)/.8 var(--font-heading);letter-spacing:-.02em;font-size:min(42vw,780px)}body.sobre-page .footer-v2-name{display:block;margin:20px 0 0;height:.66em;overflow:hidden;white-space:nowrap;text-align:center;color:#990d17;text-decoration:none}
-body.sobre-page .footer-v2-name .fn-word{display:block;will-change:transform}
-body.sobre-page .footer-v2-name .fn-l{display:inline-block}
-body.sobre-page .footer-v2-name:focus-visible{outline:2px solid #f3f1ec;outline-offset:-6px}
-@media(max-width:1023px){body.sobre-page .footer-v2-brand{grid-template-columns:1fr;gap:24px}}
-@media(max-width:700px){
- body.sobre-page .site-footer.footer-v2{padding-block:56px 0}
- body.sobre-page .footer-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
- body.sobre-page .footer-v2-bottom{grid-template-columns:1fr 1fr;gap:12px 24px}
- body.sobre-page .footer-v2-bottom>span:first-child{grid-column:1/-1}
- body.sobre-page .footer-v2-name:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:42vw}body.sobre-page .footer-v2-name{margin-top:28px}
-}
 
 /* ---------- 1 · hero ---------- */
 

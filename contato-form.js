@@ -1,4 +1,4 @@
-/* Fale conosco · mensagens de erro nos campos (etapa 7).
+/* Fale conosco · mensagens de erro nos campos.
    Só valida e orienta. Nada é enviado por aqui; se estiver tudo certo, o envio segue para o pages.js (passagem para o WhatsApp). */
 (function () {
   var form = document.getElementById('inquiry-form');

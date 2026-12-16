@@ -1,7 +1,7 @@
 /* Fundo animado da seção "Leve a Veridiana para o seu evento" (#proposta): ondas em WebGL2, atrás do texto e do formulário.
    Baseado em React Bits "Gradient Waves" (MIT + Commons Clause), © David Haz. https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
    Portado para JS puro (sem React, sem bundler) e simplificado para a Virtù: sem mouse, sem clique, sem abertura animada.
-   Regras da casa:
+   Regras:
    - prefers-reduced-motion: um quadro parado (nada se mexe); se mudar a preferência, liga/desliga na hora;
    - sem botão de pausa; pausa sozinho fora da tela e com a aba oculta;
    - sem WebGL2 (ou se o contexto cair): nenhum canvas, fica o vermelho sólido #990d17 da seção;

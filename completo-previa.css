@@ -6,7 +6,7 @@
 .ed-quem-pic{display:block}
 .ed-quem-pic img{display:block;width:100%;height:auto}
 
-/* Home · Quem é Veridiana (15/12/2026, confirmado pelo Leandro): o nome em carrossel fica rente ao pé da seção, atrás do retrato.
+/* Home · Quem é Veridiana: o nome em carrossel fica rente ao pé da seção, atrás do retrato.
    Só posição (CSS); texto, carrossel e animação de rolagem seguem os mesmos. */
 html body.home-editorial .ed-signature:not(.ed-signature--arte) .ed-signature-name{inset:auto 0 -1.2vw 0;top:auto;bottom:-1.2vw;transform:none}
 @media(max-width:700px){html body.home-editorial .ed-signature:not(.ed-signature--arte) .ed-signature-name{inset:auto 0 15vw 0;top:auto;bottom:15vw}}

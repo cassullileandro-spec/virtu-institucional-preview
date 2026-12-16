@@ -1,4 +1,4 @@
-/* Virtù · molde PALESTRA (palestra-eu, palestra-cinco-dimensoes) — estrutura e mecânica; hero/fotos em "slots" (SLOT-* no HTML) até o Design entregar as composições.
+/* Virtù · molde PALESTRA (palestra-eu, palestra-cinco-dimensoes) — estrutura e mecânica; hero/fotos em "slots" (SLOT-* no HTML).
    Usa as variáveis, botões, grade (.sb-wrap/.sb-row) e cabeçalho/rodapé de sobre.css; componentes de composição de virtu-composicao.css.
    Seções: hero · proposta (tese) · temas ("o que vamos colocar em conversa") · continua (inspiração/ferramentas) · convite final. */
 
@@ -18,7 +18,7 @@
 .palestra-page .pl-hero-side p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 17px/28px var(--font-body,Geist),Arial,sans-serif!important}.palestra-page .pl-hero-side p{color:#e9e6df;margin:0 0 28px!important}
 .palestra-page .pl-hero-side p.pl-lead:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:22px!important;line-height:32px!important}.palestra-page .pl-hero-side p.pl-lead{color:#fff;margin-bottom:12px!important}
 
-/* =========== hero composto: EU e Cinco dimensões (composições do Design: direcao/palestras/DIRECAO.md) ===========
+/* =========== hero composto: EU e Cinco dimensões ===========
    Unidade --u = 1 px da cena de 1440×900 (a escala é pela largura, limitada pela altura da janela). Posições da cena em "u"; texto alinhado à margem --sb-m. */
 .pl-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .palestra-page .pl-hero--eu,.palestra-page .pl-hero--cinco{--u:min(calc(100vw/1440),calc(max(100svh,680px)/900));height:calc(900*var(--u));min-height:0;max-height:none;background:#1b1a19}
@@ -152,7 +152,7 @@
   .pl-hero--cinco .pl-cena{height:calc(580*var(--u))}
   .pl-scn{left:0;width:100%}
   .pl-hero-media::after{display:none}
-  /* EU mobile (Design 390×844) */
+  /* EU mobile (390×844) */
   .pl-eu-foco{background:radial-gradient(60% 40% at 56% 34%,rgba(241,101,107,.50),rgba(153,13,23,.28) 55%,transparent 72%)}
   .pl-eu-fundo{background:radial-gradient(90% 60% at 60% 30%,#3a1a1d 0%,#1b1a19 70%)}
   .pl-eu-palavra{--vx-tam:calc(262*var(--u));--vx-x:calc(12*var(--u));--vx-y:calc(40*var(--u))}
@@ -188,9 +188,9 @@
   .pl-temas.is-dim .pl-it{opacity:1}
 }
 
-/* =========== RODADA 2 do Design (direcao/palestras/rodada2/DIRECAO-RODADA2.md): temas, tese (Cinco), continua (EU), convite ===========
+/* =========== Composições: temas, tese (Cinco), continua (EU), convite ===========
    Cada composição é um contêiner com container-type e --u = 1 px do desenho (largura do contêiner ÷ largura do desenho). Camadas absolutas; z: 0 faixas/arcos, 1 foto, 2 sombra, 3 figura.
-   Plateias entram pré-desfocadas (ver copiar-palestras.sh) e ainda levam o blur do Design: max(7px, 9px × escala). */
+   Plateias entram pré-desfocadas e ainda levam o blur: max(7px, 9px × escala). */
 .pl2-cena{position:relative;width:100%;height:100%}
 .pl2-cena>*{position:absolute}
 .pl2-foto{position:absolute;inset:-6%;background-size:cover;background-repeat:no-repeat}

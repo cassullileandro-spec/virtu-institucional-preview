@@ -33,7 +33,7 @@ html body .ed-hero .ed-rest .ed-link:not(#_):not(#__):not(#___){
 html body :is(main>section:last-of-type:has(.approved-action,.button),section.contact,.ed-prop) :is(.approved-action[data-name^="Botão"],.button,.ed-link):not(#_):not(#__):not(#___):is(:hover,:focus-visible),
 html body .ed-hero .ed-rest .ed-link:not(#_):not(#__):not(#___):is(:hover,:focus-visible,:active){
   background:var(--btn-red)!important;color:#fff!important;border-color:var(--btn-red)!important}
-html body .ed-hero .ed-rest .ed-link:not(#_):not(#__){width:100%} /* coluna do hero: largura da coluna, como aprovado */
+html body .ed-hero .ed-rest .ed-link:not(#_):not(#__){width:100%} /* coluna do hero: largura da coluna */
 
 /* ---- 3) CONTORNO VERMELHO em fundo claro (home) ---- */
 html body :is(.ed-video,.ed-about) .ed-link:not(#_):not(#__):not(#___){background:transparent!important;color:var(--btn-ink)!important;border-color:var(--btn-red)!important}

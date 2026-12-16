@@ -172,7 +172,6 @@
 .internal:is(.page-gravado,.page-mentoria) .button{background:#d6b477;color:#232427;border-color:transparent}
 :is(.page-gravado,.page-mentoria) .text-link{color:#d6b477}
 :is(.page-gravado,.page-mentoria) .process-section,:is(.page-gravado,.page-mentoria) .closing-section{background:#202124}
-:is(.page-gravado,.page-mentoria) .site-footer{background:#202124;border-color:#d6b47740}
 :is(.page-gravado,.page-mentoria) .eyebrow{color:#d6b477}
 /* All photographs on these three pages extend to the section edges. */
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .editorial-hero{isolation:isolate;background:#202124;color:#fafafa}

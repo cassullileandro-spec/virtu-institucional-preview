@@ -1,6 +1,6 @@
 'use strict';
 // Molde PALESTRA (palestra-eu, palestra-cinco-dimensoes): entradas por rolagem, item ativo da lista de temas e rodapé com o nome gigante.
-// Tudo respeita prefers-reduced-motion: sem animação, estado final, todos os itens plenos. Constantes no topo para o Design ajustar.
+// Tudo respeita prefers-reduced-motion: sem animação, estado final, todos os itens plenos. Constantes no topo.
 (() => {
   const page = document.querySelector('.palestra-page');
   if (!page) return;

@@ -1,4 +1,4 @@
-/* Institucional V1 · etapa 2 · ajustes sobre o molde SOBRE (parecer do Design, 14/12/2026). Só PC: no celular as quebras do molde ficam boas. */
+/* Institucional V1 · ajustes sobre o molde SOBRE. Só PC: no celular as quebras do molde ficam boas. */
 @media(min-width:1001px){
   /* títulos: sem linhas curtas soltas; o navegador equilibra as linhas (as quebras fixas do molde viram texto corrido) */
   .page-veridiana.sobre-page main h2 .sb-ln{display:inline}

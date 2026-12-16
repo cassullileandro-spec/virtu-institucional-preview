@@ -179,7 +179,6 @@ body.home-editorial .ed-fcard h3:where(:not(.t-display,.t-display--footer,.t-h1,
 .ed-prop button.ed-link:hover{background:white}
 .ed-prop p.ed-form-note:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:12px!important;line-height:1.5!important}.ed-prop p.ed-form-note{margin:0;color:#fffc}
 .ed-anchor{position:absolute;top:0}
-.home-editorial .site-footer{background:#181818}
 
 @media(max-width:1100px){
  .ed-hero .ed-wrap{gap:40px;grid-template-columns:1.2fr 1fr}
@@ -506,26 +505,12 @@ body.home-editorial .ed-journeys>h2.display:where(:not(.t-display,.t-display--fo
 body.home-editorial .editorial-home .ed-prop h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(40px,4.6vw,68px)!important;line-height:1.08!important}
 .ed-prop :is(input,select){min-height:56px;margin-top:4px;padding:14px 0 10px;border-bottom-color:#f3f1ec99}
 .ed-prop button.ed-link{min-height:56px}
-body.home-editorial .site-footer.footer-v2{padding-block:56px 24px}
-body.home-editorial .footer-v2-brand{gap:48px}
-body.home-editorial .footer-v2-brand img{width:140px}
-body.home-editorial .footer-v2-brand h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:40px!important;line-height:46px!important}body.home-editorial .footer-v2-brand h2{margin-bottom:16px}
-body.home-editorial .footer-v2-nav{margin-top:40px;gap:24px}
-body.home-editorial .footer-v2-nav>div{gap:8px}
-body.home-editorial .footer-v2-nav h3{margin-bottom:6px}
-body.home-editorial .footer-v2-bottom{margin-top:40px;padding-top:20px}
 @media(max-width:700px){
  .ed-prop form{gap:14px}
  .ed-prop label:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:12px;letter-spacing:.05em}
  .ed-prop p.ed-form-note:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:14px!important;line-height:1.5!important}
  .editorial-home .ed-prop{padding-block:56px}
  .ed-prop .ed-wrap{gap:28px}
- body.home-editorial .site-footer.footer-v2{padding-block:40px 20px}
- body.home-editorial .footer-v2-brand{gap:20px}
- body.home-editorial .footer-v2-brand h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:30px!important;line-height:36px!important}body.home-editorial .footer-v2-brand h2{margin-bottom:10px}
- body.home-editorial .footer-v2-nav{gap:20px 16px;margin-top:28px}
- body.home-editorial .footer-v2-nav a:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)), body.home-editorial .footer-v2-nav h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:14px!important;line-height:20px!important}
- body.home-editorial .footer-v2-bottom{gap:12px;margin-top:28px}
  .ed-journeys .journey summary{min-height:0;padding-block:14px}
  .ed-journeys .journey-thumb.mobile-art-directed{width:56px;aspect-ratio:3/4}
 }
@@ -715,29 +700,6 @@ body.home-editorial .home-clients-heading p:where(:not(.t-display,.t-display--fo
 .ed-viver-portrait img{object-position:50% 12%}
 @media(max-width:700px){.ed-viver-portrait img{object-position:50% 14%}}
 
-/* ===== v3e · rodapé: nome "Virtù" gigante, cortado na base (ideia própria; sem código de terceiros) ===== */
-body.home-editorial .site-footer.footer-v2{position:relative;overflow:hidden;background:#20201f;padding-block:88px 0}
-body.home-editorial .footer-v2-brand{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:end;padding-bottom:48px;border-bottom:1px solid #ffffff30}
-body.home-editorial .footer-v2-brand>div{display:contents}
-body.home-editorial .footer-v2-brand h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(34px,4.4vw,64px)!important;line-height:1.05!important}body.home-editorial .footer-v2-brand h2{margin:0;color:#f3f1ec;max-width:12em}
-body.home-editorial .footer-v2-brand p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:17px;line-height:1.65}body.home-editorial .footer-v2-brand p{margin:0;color:#d4d1ca;max-width:480px}
-body.home-editorial .footer-v2-nav{margin-top:40px}
-body.home-editorial .footer-v2-nav h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 11px/1.5 var(--font-body);letter-spacing:.19em}body.home-editorial .footer-v2-nav h3{color:#f1c0c3}
-body.home-editorial .footer-v2-nav a{color:#d4d1ca}
-body.home-editorial .footer-v2-nav a:hover,body.home-editorial .footer-v2-nav a:focus-visible{color:#fff}
-body.home-editorial .footer-v2-bottom:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:13px}body.home-editorial .footer-v2-bottom{border-top:0;margin-top:32px;padding-top:0;color:#e9e6df}
-body.home-editorial .footer-v2-name:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 min(42vw,780px)/.8 var(--font-heading);letter-spacing:-.02em;font-size:min(42vw,780px)}body.home-editorial .footer-v2-name{display:block;margin:20px 0 0;height:.66em;overflow:hidden;white-space:nowrap;text-align:center;color:#990d17;text-decoration:none}
-body.home-editorial .footer-v2-name .fn-word{display:block;will-change:transform}
-body.home-editorial .footer-v2-name .fn-l{display:inline-block}
-body.home-editorial .footer-v2-name:focus-visible{outline:2px solid #f3f1ec;outline-offset:-6px}
-@media(max-width:1023px){body.home-editorial .footer-v2-brand{grid-template-columns:1fr;gap:24px}}
-@media(max-width:700px){
- body.home-editorial .site-footer.footer-v2{padding-block:56px 0}
- body.home-editorial .footer-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
- body.home-editorial .footer-v2-bottom{grid-template-columns:1fr 1fr;gap:12px 24px}
- body.home-editorial .footer-v2-bottom>span:first-child{grid-column:1/-1}
- body.home-editorial .footer-v2-name:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:42vw}body.home-editorial .footer-v2-name{margin-top:28px}
-}
 @media(max-width:1023px){.ed-viver-cap{left:auto;right:24px;text-align:right}}
 @media(max-width:700px){.ed-viver-cap{top:16px}}
 

@@ -118,7 +118,7 @@
 .t-testimonial{font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-quote);line-height:1.3;letter-spacing:var(--typography-ls-heading-small);text-wrap:balance}
 .t-number{font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-number);line-height:1;letter-spacing:var(--typography-ls-heading);font-variant-numeric:lining-nums}
 
-/* variantes de título (decisão do Design, 16/12/2026) */
+/* variantes de título */
 /* só Home (deck, dores, sol, "O que fica", "O próximo passo", conduz) e o CTA final de cada página; sempre abaixo do h1 */
 .t-h2--impact{font-size:clamp(2rem,1.1rem + 3.2vw,3.25rem);line-height:1.1;letter-spacing:var(--typography-ls-heading)}   /* 32 → 52 (768=42, 1000=50, 1080+=52) */
 /* h1 longo (Palestras, Mentoria, Vanguard, PHD): máx. 56 px, mín. 36 px, medida curta */
@@ -208,7 +208,7 @@
   .t-measure,.t-measure-lead,.t-measure-wide,.t-measure-heading{max-width:none}
 }
 
-/* ---------- 6) AJUSTES PONTUAIS (conferência do Design, 16/12/2026) ---------- */
+/* ---------- 6) AJUSTES PONTUAIS ---------- */
 .em-mv-b .t-eyebrow+.t-subtitle{margin-top:22px}   /* mesmo espaço que a arte tinha entre rótulo e frase */
 body.empresas-page main .em-mv-b--cinza .t-eyebrow{color:#f1656b}                       /* coral só no cartão escuro (Virtù, Nossa visão) */
 .t-h3--kicker{text-transform:uppercase;color:var(--wine,#860405)}   /* título curto "A VIRTÙ": Marcellus caixa-alta vinho */

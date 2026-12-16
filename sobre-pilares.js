@@ -1,5 +1,5 @@
 'use strict';
-// GERADO por qa/sobre/gerar-sobre-pilares.py a partir de dist/home-v3.js + este molde. Não editar dist/sobre-pilares.js à mão.
+// Gerado a partir de home-v3.js. Não editar à mão.
 // Molde SOBRE (página veridiana): quatro pilares como slides laterais (mesma mecânica e mesmas constantes dos "sete momentos" da home v3f),
 // entradas por rolagem das demais seções e rodapé com o nome gigante. Tudo respeita prefers-reduced-motion: sem animação, estado final.
 (() => {

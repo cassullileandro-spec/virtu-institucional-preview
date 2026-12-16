@@ -1,4 +1,4 @@
-/* INSTITUCIONAL V1 · etapa 1 · home institucional (cartão #82). Carregado por último: só acrescenta/ajusta o que os 9 blocos do wireframe precisam.
+/* INSTITUCIONAL V1 · home institucional. Carregado por último: só acrescenta/ajusta o que os 9 blocos do wireframe precisam.
    Vocabulário visual da v3f-vidro: papel #f3f1ec, tinta #20201f, vermelho #990d17, fundo escuro #0f0e0d, Marcellus nos títulos, Geist no texto. */
 body.home-editorial .in-home{--in-paper:#f3f1ec;--in-warm:#e7e4dd;--in-ink:#20201f;--in-red:#990d17;--in-dark:#0f0e0d}
 .in-wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}
@@ -106,7 +106,7 @@ body.home-editorial .in-home .in-faq-item h3:where(:not(.t-display,.t-display--f
 @media(prefers-reduced-motion:reduce){.in-mais::before,.in-mais::after{transition:none}}
 @media(max-width:700px){body.home-editorial .in-empresas .home-clients-heading{padding-inline:0}}
 
-/* ajustes do parecer do Design (etapa 1): título dos logos na margem de 80 px; Acesso gravado com a cabeça inteira em 1440 */
+/* ajustes: título dos logos na margem de 80 px; Acesso gravado com a cabeça inteira em 1440 */
 body.home-editorial .in-empresas.section-pad{padding-inline:0}
 @media(min-width:901px){.ed-vidro #jornada-1 .vd-capa img{object-position:var(--pos-d) 30%}}
 

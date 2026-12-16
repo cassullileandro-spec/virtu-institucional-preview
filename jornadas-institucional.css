@@ -1,4 +1,4 @@
-/* Institucional V1 · etapa 5 · Mentoria Meta V, Vanguard e PHD no molde institucional (vidro). Vem depois de empresas-institucional.css e só traz o que ele não tem. */
+/* Institucional V1 · Mentoria Meta V, Vanguard e PHD no molde institucional (vidro). Vem depois de empresas-institucional.css e só traz o que ele não tem. */
 
 /* ===== abertura: linha pequena com o nome da jornada, título mais estreito (a foto fica à direita) ===== */
 body.jornada-page main .em-hero p.em-eyebrow:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-family:var(--font-body,Geist),Arial,sans-serif!important;font-size:12px!important;line-height:1.4!important;font-weight:500!important;letter-spacing:.2em!important;text-transform:uppercase}body.jornada-page main .em-hero p.em-eyebrow{color:var(--sb-rosa);margin:0 0 20px;max-width:48em}

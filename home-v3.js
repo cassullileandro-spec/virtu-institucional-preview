@@ -1,5 +1,5 @@
 'use strict';
-// Home v3 · gestos de movimento da direção do Design (qa/home-v3-agente/DIRECAO-V3.md, seção 9).
+// Home v3 · gestos de movimento.
 // Tudo respeita prefers-reduced-motion: sem animação, estado final.
 (() => {
   const home = document.querySelector('.editorial-home');

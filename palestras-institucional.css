@@ -1,4 +1,4 @@
-/* Institucional V1 · etapa 3 · Palestras (índice) e variantes do molde PALESTRA (#70) para Influência real e Auto Performance. Só o que o molde não traz. */
+/* Institucional V1 · Palestras (índice) e variantes do molde PALESTRA para Influência real e Auto Performance. Só o que o molde não traz. */
 
 /* ===== hero com foto (Influência real, Auto Performance): coluna de texto, foto à direita ou à esquerda ===== */
 .palestra-page .pl-hero--foto h1{max-width:11em}
@@ -12,11 +12,11 @@
   .palestra-page .pl-hero--foto .pl-hero-pic img{object-position:var(--pos-m,50% 20%)}
 }
 
-/* ===== arco dos temas com a foto da capa (composição provisória: o #70 não traz a das duas) ===== */
+/* ===== arco dos temas com a foto da capa (composição provisória) ===== */
 .pl2-foto--capa{inset:0;background-size:cover;filter:none}
 .pl2-eu1--capa .pl2-deg{background:linear-gradient(180deg,rgba(38,38,38,0) 55%,rgba(38,38,38,.7))}
 
-/* ===== índice: hero (título no alto, texto e botão embaixo, como na versão aprovada) ===== */
+/* ===== índice: hero (título no alto, texto e botão embaixo) ===== */
 @media(min-width:1001px){
   .palestra-page .pl-hero--ix{height:min(calc(100vw*9/16),1000px)}
   .palestra-page .pl-hero--ix .pl-hero-in{top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(120px,15vh,150px);padding-bottom:clamp(28px,3.6vh,36px)}
@@ -105,10 +105,10 @@
   .pl-ix-acts .sb-btn,.pl-quem .sb-btn{width:100%}
 }
 
-/* ===== película do herói do índice: sem o grão em overlay, que apagava o creme do PALESTRAS e saturava a jaqueta (parecer do Design, etapa 3) ===== */
+/* ===== película do herói do índice: sem o grão em overlay, que apagava o creme do PALESTRAS e saturava a jaqueta ===== */
 .palestra-page .pl-hero--ix .vx-grao{display:none}
 
-/* ===== sinais gráficos próprios (parecer do Design, etapa 3) · Influência real: ondas + retângulo arredondado · Auto Performance: foco + círculo · o arco fica só para EU ===== */
+/* ===== sinais gráficos próprios · Influência real: ondas + retângulo arredondado · Auto Performance: foco + círculo · o arco fica só para EU ===== */
 .pl-sinal{width:100%;max-width:520px;container-type:inline-size}
 .pl-sinal--infl{aspect-ratio:520/600}
 .pl-sinal--auto{aspect-ratio:520/552}

@@ -1,4 +1,4 @@
-/* Fale conosco · formulário no molde institucional (etapa 7). Nenhum envio por aqui: a passagem para o WhatsApp é do pages.js. */
+/* Fale conosco · formulário no molde institucional. Nenhum envio por aqui: a passagem para o WhatsApp é do pages.js. */
 .ct-form{display:grid;gap:28px;min-width:0}
 .ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
 .ct-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;align-items:end}

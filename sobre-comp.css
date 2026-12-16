@@ -1,5 +1,5 @@
-/* Virtù · Sobre — composições editoriais do Design (A hero, B palco, F citação, D convite) + faixa de logos.
-   Usa os componentes de virtu-composicao.css (.vx-*). Valores em px vêm das telas 1440 e 390 do Design.
+/* Virtù · Sobre — composições editoriais (A hero, B palco, F citação, D convite) + faixa de logos.
+   Usa os componentes de virtu-composicao.css (.vx-*). Valores em px vêm das telas 1440 e 390.
    A, D: altura da seção manda (cabem na tela). B, F: a cena escala com a largura (container query: 1u = 1/1440 da largura; 1/390 no celular).
    Para trocar uma foto/figura: trocar o src da <img.vx-figura> (mesmo nome de arquivo => nada a mudar aqui). */
 .sobre-page :where(.vx-cena):where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-family:var(--font-body,Geist),Arial,sans-serif}
@@ -97,7 +97,7 @@
   .sobre-page .sb-hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
   .sb-hero-media{position:relative;inset:auto;flex:none;height:calc(var(--hh)*.76);overflow:hidden}
   .sb-vinheta{background:linear-gradient(0deg,var(--sb-preto) 0,rgba(15,14,13,.9) 14%,rgba(15,14,13,0) 42%),linear-gradient(180deg,rgba(15,14,13,.5),rgba(15,14,13,0) 30%)}
-  /* palavra vertical: no Design ocupa a tela até y≈600; aqui o parágrafo do hero (texto que o Design omitiu) sobe o bloco, então a palavra encolhe para terminar acima do título */
+  /* palavra vertical: na composição original ocupa a tela até y≈600; aqui o parágrafo do hero sobe o bloco, então a palavra encolhe para terminar acima do título */
   .sb-palavra{--vx-x:calc(var(--sb-m) - .06*var(--vx-tam));--vx-y:calc(var(--hh)*.63);--vx-tam:min(27vw,calc((var(--hh)*.63 - 112px)/3.9));transform-origin:left top;transform:rotate(-90deg)}
   .sb-neblina{background:radial-gradient(60% 30% at 62% 74%,rgba(255,235,230,.4),transparent 70%)}
   .sb-figura{--hb:calc(var(--hh)*.83);left:calc(100%*.667 - var(--hb)*.3988);top:calc(var(--hh)*1.02 - var(--hb)*1.1768)}

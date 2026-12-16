@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ui-tokens.css · tokens e componentes de interface da prévia (Virtù) · #117
+   ui-tokens.css · tokens e componentes de interface da prévia (Virtù)
    Carregar POR ÚLTIMO, depois do typography.css (sem @layer, sem !important novo).
-   Tipografia: segue 100% o typography.css (#115); aqui não existe segunda escala.
+   Tipografia: segue 100% o typography.css (typography.css); aqui não existe segunda escala.
    Identidade, cores da marca, textos, capas e imagens: não mudam.
    Valores que hoje já existem ganham nome; o que muda de verdade está marcado "MUDA".
    ========================================================================== */
@@ -41,8 +41,8 @@
   --button-height-sm:40px;                  /* abas */
   --button-pad-y:12px;
   --button-px:var(--space-5);
-  --button-radius:var(--radius-0);          /* internas: reto (decisão do raio é do Leandro) */
-  --button-radius-home:var(--radius-ui);    /* Home: 5 px aprovado */
+  --button-radius:var(--radius-0);          /* internas: reto */
+  --button-radius-home:var(--radius-ui);    /* Home: 5 px */
   --button-gap:var(--space-3);
   --button-font-size:var(--typography-size-button,1rem);
   --button-focus-ink:#20201f;
@@ -71,6 +71,29 @@
 /* sobre.css define --sb-sec por página (144 / 112 / 80). Aqui passa a vir do token único. MUDA: Palestras e Veridiana 144 → 128. */
 .sobre-page{--sb-sec:var(--space-section-y)}
 
+/* ---------- 3-0) BOTÃO: cada variante em duas versões, para fundo CLARO e para fundo ESCURO ----------
+   Regra: o botão nunca herda a cor de texto do tema errado. Quem decide é a superfície onde ele está:
+   fundo claro (papel) = padrão; fundo escuro ou vinho = classe .surface-dark / atributo [data-surface="dark"], ou uma das seções escuras já existentes (lista abaixo).
+   Medido: texto ≥ 4,5:1, borda e anel de foco ≥ 3:1 contra o fundo real, em todos os estados. */
+:root{
+  --button-ink:#20201f; --button-paper:#f3f1ec; --button-red:#990d17; --button-white:#fff;
+  /* 1 · primário (cheio) */
+  --button-primary-on-light-bg:var(--button-red);   --button-primary-on-light-fg:var(--button-white); --button-primary-on-light-border:var(--button-red);
+  --button-primary-on-light-hover-bg:var(--button-paper); --button-primary-on-light-hover-fg:var(--button-red); --button-primary-on-light-hover-border:var(--button-paper);
+  --button-primary-on-dark-bg:var(--button-paper);  --button-primary-on-dark-fg:var(--button-ink);   --button-primary-on-dark-border:var(--button-paper);
+  --button-primary-on-dark-hover-bg:var(--button-white); --button-primary-on-dark-hover-fg:var(--button-red); --button-primary-on-dark-hover-border:var(--button-white);
+  /* 2 · secundário (contorno) */
+  --button-secondary-on-light-bg:transparent; --button-secondary-on-light-fg:var(--button-ink); --button-secondary-on-light-border:var(--button-red);
+  --button-secondary-on-light-hover-bg:var(--button-red); --button-secondary-on-light-hover-fg:var(--button-white); --button-secondary-on-light-hover-border:var(--button-red);
+  --button-secondary-on-dark-bg:transparent;  --button-secondary-on-dark-fg:var(--button-paper); --button-secondary-on-dark-border:var(--button-paper);
+  --button-secondary-on-dark-hover-bg:var(--button-paper); --button-secondary-on-dark-hover-fg:var(--button-ink); --button-secondary-on-dark-hover-border:var(--button-paper);
+  /* 3 · terciário (link com linha) */
+  --button-link-on-light-fg:var(--button-ink); --button-link-on-light-line:var(--button-red); --button-link-on-light-hover-fg:var(--button-red);
+  --button-link-on-dark-fg:var(--button-paper); --button-link-on-dark-line:#f1656b;          --button-link-on-dark-hover-fg:var(--button-white);
+  /* anel de foco em duas camadas: faixa clara junto do botão + anel escuro por fora (legível em papel, escuro, vinho e foto) */
+  --focus-ink:#20201f; --focus-halo:#fff;
+}
+
 /* ---------- 3) BOTÃO ÚNICO ---------- */
 /* 3a) Home: o botoes.css já é o componente; só trocamos os valores pelas variáveis dele */
 :root{
@@ -88,7 +111,7 @@
   border-radius:var(--button-radius);
   transition-duration:var(--motion-fast);
 }
-/* typeset: 2 botões sem .t-button ficavam em 14 px; passam ao token de botão do #115 (16 px) */
+/* typeset: 2 botões sem .t-button ficavam em 14 px; passam ao token de botão (16 px) */
 .sobre-page .sb-btn:not(.t-button){font-size:var(--typography-size-button);line-height:var(--typography-lh-button)}
 .sb-btn:active{filter:brightness(.94)}
 .sb-btn[aria-disabled="true"],.sb-btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
@@ -117,3 +140,125 @@ body.empresas-page main .em-sec{padding-block:var(--space-section-y)}
    Área extra por pseudo-elemento (não empurra nada: cabe na margem de baixo do link). */
 .palestra-page .pl-voltar,.palestra-page .pl-hero--eu .pl-voltar{position:relative}
 .palestra-page .pl-voltar::after{content:"";position:absolute;inset:-13px -8px}
+
+/* ---------- 7) RODAPÉ ÚNICO: um só modelo (HTML idêntico + este CSS) em todas as páginas, Home inclusive ----------
+   Antes: 3 versões de HTML e regras de rodapé espalhadas em 7 folhas (home-editorial, home-secoes-vidro, sobre, approved,
+   internal-editorial, styles, pages). Agora o rodapé só tem regra aqui; as folhas de página não têm mais nenhuma.
+   Grade: container 1280, margens 80 / 40 / 24; topo logo | frase em 2 colunas ≥1001 e empilhado ≤1000;
+   navegação 4 colunas ≥1001, 2×2 em 701–1000 e 2 colunas ≤700; filete de 1 px; barra de baixo em 3 itens (2 linhas ≤700);
+   links com alvo ≥44 px no celular; respiro vertical 88 (computador e tablet) / 56 (celular).
+   Texto, links, logo e identidade: só o que a lista de mudanças da entrega informa. */
+:root{
+  --footer-bg:#20201f;
+  --footer-pad-top:88px;
+  --footer-pad-bottom:32px;
+  --footer-px:var(--ui-gutter);              /* 80 no computador */
+  --footer-logo-w:240px;
+  --footer-brand-gap-x:64px;
+  --footer-brand-gap-y:24px;
+  --footer-brand-pb:48px;
+  --footer-line:#ffffff30;                   /* filete 1 px */
+  --footer-nav-mt:40px;
+  --footer-nav-gap-x:32px;
+  --footer-nav-gap-y:32px;
+  --footer-col-gap:12px;
+  --footer-tagline:#f3f1ec;
+  --footer-text:#d4d1ca;                     /* 10,7:1 sobre #20201f */
+  --footer-link-size:18px;
+  --footer-link-lh:28px;
+  --footer-link-hover:#fff;
+  --footer-bottom-ink:#e9e6df;               /* 13,1:1 */
+  --footer-focus:#f3f1ec;                    /* anel de foco: 14,4:1 */
+}
+@media(max-width:1000px){:root{
+  --footer-px:var(--space-7);                /* 40 */
+  --footer-logo-w:220px;
+  --footer-nav-gap-x:var(--grid-gap);        /* 24 */
+  --footer-nav-gap-y:var(--grid-gap);
+}}
+@media(max-width:700px){:root{
+  --footer-pad-top:56px;
+  --footer-px:var(--space-5);                /* 24 */
+  --footer-logo-w:170px;
+  --footer-nav-gap-y:var(--space-3);
+  --footer-link-size:16px;
+  --footer-link-lh:24px;
+}}
+.site-footer.footer-v2{
+  position:relative;background:var(--footer-bg);color:var(--footer-text);border:0;
+  padding:var(--footer-pad-top) var(--footer-px) var(--footer-pad-bottom);
+}
+.footer-v2-brand{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--footer-brand-gap-y);align-items:center;
+  padding-bottom:var(--footer-brand-pb);border-bottom:1px solid var(--footer-line);
+}
+.footer-v2-brand>a{display:block;width:var(--footer-logo-w);margin-left:calc(var(--footer-logo-w) * -.073)}  /* o símbolo começa a 7,3% da largura do SVG: o recuo negativo alinha o desenho (não o arquivo) à margem do texto */
+.footer-v2-brand>a>img{display:block;width:100%;height:auto}
+.footer-v2-brand p{margin:0}
+.footer-v2-brand .t-display--footer{color:var(--footer-tagline);max-width:none}
+.footer-v2-brand .t-body-md{color:var(--footer-text);max-width:480px;margin-top:var(--footer-brand-gap-y)}
+.footer-v2-nav{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--footer-nav-gap-y) var(--footer-nav-gap-x);
+  margin-top:var(--footer-nav-mt);
+}
+.footer-v2-nav>div{display:flex;flex-direction:column;gap:var(--footer-col-gap)}
+.footer-v2-nav p{margin:0;text-transform:uppercase}                        /* caixa alta só aqui; no HTML o rótulo fica em caixa normal */
+.footer-v2-nav a{
+  color:var(--footer-text);font:400 var(--footer-link-size)/var(--footer-link-lh) var(--font-body);
+  letter-spacing:0;text-transform:none;text-decoration:none;transition:color var(--motion-fast);
+}
+.footer-v2-nav a:is(:hover,:focus-visible){color:var(--footer-link-hover)}
+.footer-v2-bottom{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--grid-gap-lg);
+  margin-top:var(--space-6);color:var(--footer-bottom-ink);font:400 14px/20px var(--font-body);letter-spacing:0;
+}
+.footer-v2-bottom a{justify-self:end;text-align:right;color:inherit;text-decoration:none}
+.footer-v2-bottom a:is(:hover,:focus-visible){color:var(--footer-link-hover)}
+.site-footer.footer-v2 :is(a,button):focus-visible{outline:2px solid var(--footer-focus);outline-offset:4px}
+@media(min-width:1001px){
+  .footer-v2-brand{grid-template-columns:auto minmax(0,1fr);column-gap:var(--footer-brand-gap-x)}
+  .footer-v2-brand .t-body-md{margin-top:var(--footer-brand-gap-y)}
+  /* frase em 2 linhas em qualquer largura: o corpo cresce com a coluna (logo + vão descontados) até 64 px */
+  .footer-v2-brand .t-display--footer{font-size:min(64px,calc((100vw - 464px) / 11.5))}
+}
+@media(min-width:1001px) and (max-width:1199px){
+  :root{--footer-nav-gap-x:var(--grid-gap);--footer-link-size:16px;--footer-link-lh:24px}      /* 4 colunas estreitas: links sem quebra de linha */
+}
+@media(min-width:701px) and (max-width:1000px){
+  .footer-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .footer-v2-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-v2-nav>div{gap:0}
+  .footer-v2-nav p{margin-bottom:var(--space-2)}
+  .footer-v2-nav a{display:flex;align-items:center;min-height:44px}        /* alvo de toque ≥44 px */
+  .footer-v2-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3) var(--grid-gap)}
+  .footer-v2-bottom>span:first-child{grid-column:1/-1}
+  .footer-v2-bottom a{display:flex;align-items:center;min-height:44px;justify-self:end}
+}
+
+/* ---------- 8) Botão da Home em faixa escura ("Você reconhece sua empresa…"): versão secundária para fundo escuro ----------
+   Antes: .in-home .in-btn só tinha a versão de fundo claro (texto #20201f), então sobre #0f0e0d dava 1,18:1. Texto e destino do botão não mudam. */
+html body .in-home :is(.in-dores,.surface-dark,[data-surface="dark"]) .in-btn{
+  background:var(--button-secondary-on-dark-bg);color:var(--button-secondary-on-dark-fg);border-color:var(--button-secondary-on-dark-border)}
+html body .in-home :is(.in-dores,.surface-dark,[data-surface="dark"]) .in-btn:is(:hover,:active){
+  background:var(--button-secondary-on-dark-hover-bg);color:var(--button-secondary-on-dark-hover-fg);border-color:var(--button-secondary-on-dark-hover-border)}
+
+/* CTA final (faixa vinho): primário para fundo escuro, mesmos valores de antes, agora vindos do token */
+html body .in-home .in-cta .in-btn{background:var(--button-primary-on-dark-bg);color:var(--button-primary-on-dark-fg);border-color:var(--button-primary-on-dark-border)}
+html body .in-home .in-cta .in-btn:is(:hover,:active){background:var(--button-primary-on-dark-hover-bg);color:var(--button-primary-on-dark-hover-fg);border-color:var(--button-primary-on-dark-hover-border)}
+
+/* ---------- 9) Foco por teclado dos botões e do cabeçalho (antes: anel da cor do texto, que some quando texto e fundo têm cor parecida) ---------- */
+html body :is(.button,.approved-action,.vd-btn,.ed-link:not(.ed-fcard .ed-link),.sb-btn,.in-btn):not(#_):not(#__):focus-visible{
+  outline:2px solid var(--focus-ink)!important;outline-offset:2px!important;box-shadow:0 0 0 2px var(--focus-halo)!important}
+html body .site-header :is(a,button):focus-visible{outline:2px solid var(--focus-halo);outline-offset:4px}
+
+/* ---------- 10) Botão de reproduzir depoimento (Home): anel de foco branco sobre foto/vídeo ----------
+   O anel branco ficava só com 5 px de sombra escura por dentro; por fora via a foto e chegava a 2,0:1. A faixa escura passa a cobrir os dois lados do anel (≥ 3:1 em qualquer foto). */
+html body .ed-vplay:focus-visible{box-shadow:0 0 0 8px #0f0e0d}
+
+/* ---------- 11) Espaço abaixo do último botão da seção ----------
+   Em tela estreita duas seções ficavam com o botão colado na borda (Empresas "Jornadas" e a faixa final de Palestras), e o anel de foco era cortado pela seção seguinte. Mesmo espaço das demais seções. */
+@media(max-width:1000px){
+  .pl-cta:not(:has(.pl2-cta-fig)){padding-bottom:var(--space-section-y)}
+}

@@ -1,4 +1,4 @@
-/* ===== v3f · PARTE 2 · "Sete momentos da experiência" em CAIXAS de ícone (desenho do Design, prancha-momentos.png): eyebrow · headline · subtítulo · 7 caixas
+/* ===== v3f · PARTE 2 · "Sete momentos da experiência" em CAIXAS de ícone: eyebrow · headline · subtítulo · 7 caixas
    (4+3 no desktop com a 2ª linha centralizada, 2 colunas no tablet, 1 no celular). Sem pino, sem carrossel, sem rolagem lateral, sem autoplay. Raio = --radius-ui. ===== */
 .ed-mom2{background:var(--ed-paper,#f3f1ec);color:var(--ed-ink,#20201f);padding:88px 48px 96px}
 .ed-mom2 .mom2-wrap{width:100%;max-width:1240px;margin-inline:auto}

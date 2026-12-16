@@ -1,4 +1,4 @@
-/* Componentes de composição do Design (Shared/.../sobre-composicoes/componentes/virtu-composicao.css), cópia fiel; só removidas as 2 linhas @font-face (o site já carrega Marcellus e Geist). */
+/* Componentes de composição; só removidas as 2 linhas @font-face (o site já carrega Marcellus e Geist). */
 /* Virtù · componentes de composição editorial (HTML/CSS). Variáveis em --vx-*.
    Paleta e tipografia da home v3f: papel #f3f1ec, grafite #262626, vermelho #990d17; Marcellus + Geist. */
 :root{--vx-papel:#f3f1ec;--vx-papel2:#e8e5de;--vx-grafite:#262626;--vx-preto:#0f0e0d;--vx-verm:#990d17;--vx-coral:#f1656b;--vx-rosa:#ffd9dc;
@@ -29,6 +29,6 @@
 /* 8 · névoa e grão */
 .vx-neblina{filter:blur(24px);mix-blend-mode:screen;z-index:4;background:radial-gradient(70% 20% at 50% 100%,rgba(255,235,230,.35),transparent 70%)}
 .vx-grao{z-index:9;pointer-events:none;mix-blend-mode:overlay;opacity:var(--vx-grao-op);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.1'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-/* 9 · assinatura vertical pequena (somente texto já aprovado, ex.: nome) */
+/* 9 · assinatura vertical pequena (ex.: nome) */
 .vx-assinatura:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 12px/1 Geist;letter-spacing:.32em;text-transform:uppercase}.vx-assinatura{position:absolute;white-space:nowrap;z-index:6;color:rgba(243,241,236,.7)}
 .vx-assinatura.vx-v{writing-mode:vertical-rl}

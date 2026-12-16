@@ -92,7 +92,7 @@ body.palestras-page main .pl-ab .sb-btn{margin-top:14px}
   .pl-ab--b .pl-ab-fig::after{background:linear-gradient(90deg,rgba(13,10,9,.88) 0,rgba(13,10,9,.8) 32%,rgba(13,10,9,.45) 43%,rgba(13,10,9,0) 52%),linear-gradient(0deg,rgba(13,10,9,.5),rgba(13,10,9,0) 30%)}
 }
 
-/* ===== Rodada 3 (15/12/2026): "Como levar uma palestra ao seu evento" e "Dúvidas frequentes" com mais presença.
+/* ===== "Como levar uma palestra ao seu evento" e "Dúvidas frequentes" com mais presença.
    Só layout e tipografia; nenhum texto muda. ===== */
 body.palestras-page main #como-contratar{background:#0d0a09;color:var(--sb-papel);padding-block:clamp(88px,10vw,168px);position:relative}
 body.palestras-page main #como-contratar .pl-temas-grid{display:block}
@@ -131,7 +131,7 @@ body.palestras-page.palestra-page main #duvidas .pl-faq-i p:where(:not(.t-displa
   body.palestras-page main #duvidas .pl-faq-i summary{gap:16px}
 }
 
-/* ===== Rodada 5 (15/12/2026): capas v4 das seções 02 (Influência real) e 04 (EU). A palavra (INFLUÊNCIA / EU) está dentro
+/* ===== Capas v4 das seções 02 (Influência real) e 04 (EU). A palavra (INFLUÊNCIA / EU) está dentro
    da imagem, no topo. No computador a imagem fica na largura toda, presa ao topo (16:9), e o texto começa fora da palavra:
    na 02 abaixo dela (termina a ~31% da altura), na 04 à direita do U (a coluna de texto começa a 53% da largura).
    Se o texto for mais alto que a imagem (1001 a 1279 px), a imagem esmaece no fundo liso da seção, sem faixa dura.

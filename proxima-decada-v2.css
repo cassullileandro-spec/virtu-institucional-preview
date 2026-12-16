@@ -1,4 +1,4 @@
-/* A PRÓXIMA DÉCADA v2 · layout proposto pelo Design (carregado por último). Sem texto novo. Voltar ao v1: git checkout proxima-decada-v1-20261214 */
+/* A PRÓXIMA DÉCADA v2 · (carregado por último). Sem texto novo. */
 :root{--pd-ouro:#d6b477}
 /* ---------- 1) HERO: nome pequeno › "A Próxima Década" gigante (Década em dourado) › chamada ---------- */
 body.home-editorial .ed-hero h1{font-size:16px!important;line-height:1!important;letter-spacing:0!important;text-wrap:nowrap}
@@ -109,7 +109,7 @@ html body.home-editorial .pd-fcards .ed-fcard a.ed-link:not(#_):not(#__):is(:hov
 @media(max-width:700px){.pd-wa{right:12px;bottom:14px;height:48px;padding:0 13px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.pd-wa,.pd-wa .pd-wa-t,.pd-logos{transition:none;animation:none}}
 
-/* ---------- v2b: ajustes da conferência ---------- */
+/* ---------- v2b: ajustes ---------- */
 /* (a) "Quem é" a 1440: sem faixa vermelha extra; o bloco acaba logo abaixo do recorte */
 @media(min-width:1024px){html body.home-editorial .ed-signature{height:auto}
  html body.home-editorial .ed-signature-stage{position:relative;height:min(100svh,900px);min-height:640px}
