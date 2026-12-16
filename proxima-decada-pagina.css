@@ -1,0 +1,68 @@
+
+/* ===== A PRÓXIMA DÉCADA (landing da Veridiana no layout v3f-vidro) · só texto literal da página ===== */
+/* cabeçalho: logo + "Solicitar proposta" */
+.pd-header .pd-solicitar{pointer-events:auto;position:fixed;right:var(--gutter,32px);top:35px;display:inline-flex;align-items:center;min-height:48px;padding:13px 22px;border:1px solid #fafafa66;border-radius:40px;background:#26262626;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);color:#fafafa;font:500 12px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
+.pd-header .pd-solicitar:is(:hover,:focus-visible){background:#fafafa;border-color:#fafafa;color:#20201f}
+@media(max-width:700px){.pd-header .pd-solicitar{right:16px;top:20px;min-height:42px;padding:11px 16px;font-size:11px;letter-spacing:.1em}}
+/* hero: "A Próxima Década" + chamada */
+.ed-hero .pd-talk{margin:22px 0 0}
+.ed-hero .pd-talk b{display:inline-block;font:500 clamp(13px,1.1vw,16px)/1 var(--font-body);letter-spacing:.24em;text-transform:uppercase;color:#fff;padding:10px 18px;border:1px solid #ffffff59;border-radius:40px;background:#ffffff14;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ed-hero .pd-chamada{margin:18px 0 0;font:400 clamp(20px,2.1vw,30px)/1.25 var(--font-heading);letter-spacing:-.01em;color:#fff;text-wrap:balance}
+/* pilares: cartão inteiro é link para #proposta */
+a.ed-pcard{display:block;color:inherit;text-decoration:none}
+a.ed-pcard:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+/* momentos: sem cabeçalho; autores abaixo */
+.pd-mom .mom2-wrap{padding-top:0}
+.ed-mom2.pd-mom{padding-top:72px}
+.pd-names{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:1040px;margin:56px auto 0}
+.pd-names span{display:inline-block;padding:9px 18px;border:1px solid #20201f40;border-radius:40px;background:#f8f6f1;font:400 14px/1.2 var(--font-body);letter-spacing:.02em;color:#20201f}
+/* depoimentos: três frases-manchete */
+.pd-manchetes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin:8px 0 56px}
+.pd-manchetes blockquote{margin:0;padding:32px 0 0;border-top:1px solid #ffffff30;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.pd-manchetes blockquote p{margin:0;font:400 clamp(24px,2.3vw,34px)/1.2 var(--font-heading);letter-spacing:-.015em;color:#f3f1ec;text-wrap:balance}
+@media(max-width:900px){.pd-manchetes{grid-template-columns:1fr;gap:8px;margin-bottom:40px}.pd-manchetes blockquote{padding:26px 0}}
+.ed-depo .ed-dep-2{margin-top:8px}
+/* rodapé da página + botão WhatsApp */
+.pd-footer{background:#1b1b1a;color:#f3f1ec;padding:40px var(--gutter,32px)}
+.pd-footer-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.pd-footer img{height:44px;width:auto;filter:brightness(0) invert(1)}
+.pd-footer span{font:400 12px/1.5 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:#f3f1ecb8}
+.pd-redes{display:flex;gap:22px}
+.pd-redes a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #f3f1ec40;border-radius:50%;color:#f3f1ec;transition:background .2s,color .2s}
+.pd-redes a:is(:hover,:focus-visible){background:#f3f1ec;color:#1b1b1a}
+.pd-redes svg{width:18px;height:18px}
+.pd-wa{position:fixed;right:22px;bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border-radius:40px;background:#25d366;color:#0b2d19;font:600 14px/1 var(--font-body);text-decoration:none;box-shadow:0 6px 24px #0003}
+.pd-wa svg{width:22px;height:22px;flex:none}
+.pd-wa:is(:hover,:focus-visible){background:#1fbd5a}
+@media(max-width:700px){.pd-wa{right:12px;bottom:12px;font-size:13px;padding:11px 16px 11px 12px}.pd-footer-in{flex-direction:column;align-items:flex-start}}
+/* depoimentos escritos da página (4 cartões): Maxwell em faixa larga + 3 cartões iguais (sem buracos) */
+@media(min-width:701px){
+ .ed-depo .ed-quotes.ed-mural>.ed-citacao{grid-column:1/-1;grid-row:1}
+ .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(2){grid-column:1;grid-row:2}
+ .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(3){grid-column:2;grid-row:2}
+ .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(4){grid-column:1/-1;grid-row:3}
+ body.home-editorial .editorial-home .ed-quotes.ed-mural .ed-citacao p{max-width:980px}
+}
+@media(min-width:1100px){
+ .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(4){grid-column:3;grid-row:2}
+}
+.pd-footer{padding-bottom:104px}
+
+/* ===== PRÉVIA COMPLETA: A PRÓXIMA DÉCADA dentro do site (menu, volta, rodapé, links sem destino) ===== */
+.pd-header .pd-solicitar{right:calc(max(32px,(100vw - 1280px)/2) + 148px)}
+@media(max-width:1000px){.pd-header .pd-solicitar{right:136px}}
+@media(max-width:700px){.pd-header .pd-solicitar{display:none}}
+.pd-header:has(.menu-toggle.scrolled) .pd-solicitar{top:24px}
+@media(max-width:1000px){.pd-header:has(.menu-toggle.scrolled) .pd-solicitar{top:18px}}
+.pd-voltar{display:inline-block;margin:0 0 22px;color:#fafafa;font:500 12px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #fafafa66;padding-bottom:4px}
+.pd-voltar:is(:hover,:focus-visible){border-color:#fafafa}
+.pd-footer-nav{max-width:1240px;margin:28px auto 0;padding-top:24px;border-top:1px solid #f3f1ec33;display:flex;flex-wrap:wrap;gap:12px 28px}
+.pd-footer-nav a{color:#f3f1ec;font:400 13px/1.5 var(--font-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.pd-footer-nav a:is(:hover,:focus-visible){text-decoration:underline}
+/* só na prévia: link sem destino definido (Leandro ainda não passou o endereço) */
+[data-previa="sem-link"]{cursor:not-allowed}
+.pd-redes a[data-previa="sem-link"]{position:relative;opacity:.7}
+.pd-redes a[data-previa="sem-link"]::after{content:"sem destino";position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1 var(--font-body);letter-spacing:.06em;text-transform:none;color:#f3f1ecb8}
+.pd-redes{padding-bottom:18px}
+.pd-wa[data-previa="sem-link"]::after{content:"sem destino";position:absolute;right:0;bottom:calc(100% + 4px);background:#1b1b1a;color:#f3f1ec;border-radius:10px;padding:4px 8px;font:400 10px/1 var(--font-body);white-space:nowrap}
+.pd-wa[data-previa="sem-link"]{position:fixed}

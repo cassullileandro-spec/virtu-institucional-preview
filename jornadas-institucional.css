@@ -1,0 +1,89 @@
+/* Institucional V1 · etapa 5 · Mentoria Meta V, Vanguard e PHD no molde institucional (vidro). Vem depois de empresas-institucional.css e só traz o que ele não tem. */
+
+/* ===== abertura: linha pequena com o nome da jornada, título mais estreito (a foto fica à direita) ===== */
+body.jornada-page main .em-hero p.em-eyebrow:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-family:var(--font-body,Geist),Arial,sans-serif!important;font-size:12px!important;line-height:1.4!important;font-weight:500!important;letter-spacing:.2em!important;text-transform:uppercase}body.jornada-page main .em-hero p.em-eyebrow{color:var(--sb-rosa);margin:0 0 20px;max-width:48em}
+body.jornada-page main .em-hero--jor h1{max-width:11.5em}
+body.jornada-page main .em-hero--jor p.em-lead{max-width:27em}
+
+/* ===== foto + texto ===== */
+.em-split--top{align-items:start}
+.jornada-page .em-split .em-txt h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(32px,3.2vw,46px)}
+.jornada-page .em-fig--palco{aspect-ratio:5/6}
+.jornada-page .em-split--ret .em-fig--ret{max-width:none}
+.em-split--rev .em-txt{order:0}
+body.empresas-page main .em-dark p.em-p-lead{color:var(--sb-papel)}
+
+/* ===== quatro cartões (Mentoria) ===== */
+.em-cards--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.2vw,32px)}
+.em-cards--4 .em-card-fig{aspect-ratio:4/5}
+.em-cards--4 .em-card h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(23px,1.9vw,28px)}
+body.empresas-page main .em-cards--4 .em-card p{margin-bottom:0}
+
+/* ===== passos numerados em colunas ===== */
+.em-steps{display:grid;gap:0 clamp(28px,3vw,48px);margin-top:clamp(44px,4.4vw,64px)}
+.em-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.em-steps--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.em-step{padding:28px 0 8px;border-top:1px solid rgba(32,32,31,.26)}
+.em-dark .em-step{border-top-color:rgba(243,241,236,.26)}
+.em-step .em-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:200 52px/1 var(--font-body,Geist),Arial,sans-serif;letter-spacing:-.03em}.em-step .em-n{display:block;color:var(--sb-verm);margin:0 0 22px}
+.em-dark .em-step .em-n{color:var(--sb-coral)}
+.em-step h3{margin:0 0 12px}
+body.empresas-page main .em-step p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 17px/26px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-step p{color:var(--sb-corpo);margin:0}
+body.empresas-page main .em-dark .em-step p{color:#d9d6cf}
+
+/* ===== três itens de texto abaixo dos dois cartões com foto (PHD) ===== */
+.em-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3vw,48px);margin-top:clamp(40px,4vw,64px)}
+.em-grid3 .em-it{grid-template-columns:64px minmax(0,1fr)}
+
+/* ===== lista numerada em coluna ===== */
+.em-lista--rule .em-li:first-child{padding-top:32px;border-top:1px solid rgba(32,32,31,.22)}
+.em-split .em-lista--rule{margin-top:32px}
+.em-li--p{align-items:start}
+body.empresas-page main .em-li--p p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 20px/30px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-li--p p{color:var(--sb-tinta);margin:0}
+.em-li .em-it-tx>h3+p{margin-top:0}
+body.empresas-page main .em-nota:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 16px/24px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-nota{color:var(--sb-corpo);margin-top:28px;max-width:34em}
+body.empresas-page main .em-dark .em-nota,body.empresas-page main .em-nota--claro{color:#d9d6cf}
+.em-dark .em-steps+.em-nota{margin-top:clamp(36px,4vw,56px)}
+
+/* ===== escopo (8 itens em 2 colunas, sobre fundo escuro) ===== */
+.em-grid2--col .em-it:nth-child(-n+2){border-top-color:rgba(243,241,236,.32)}
+
+/* ===== dúvidas frequentes ===== */
+.em-faq{border-bottom:1px solid rgba(32,32,31,.22)}
+.em-faq-i{border-top:1px solid rgba(32,32,31,.22)}
+.em-faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;cursor:pointer;list-style:none}
+.em-faq-i summary::-webkit-details-marker{display:none}
+.em-faq-i summary:focus-visible{outline:2px solid var(--sb-verm);outline-offset:4px}
+body.jornada-page main .em-faq-i h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 clamp(21px,1.8vw,26px)/1.25 var(--font-heading,Marcellus),Georgia,serif;letter-spacing:-.01em}body.jornada-page main .em-faq-i h3{margin:0;color:var(--sb-cinza)}
+.em-faq-mais{position:relative;flex:none;width:20px;height:20px}
+.em-faq-mais::before,.em-faq-mais::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;background:var(--sb-verm);transform:translate(-50%,-50%);transition:transform .3s var(--sb-ease,ease)}
+.em-faq-mais::after{transform:translate(-50%,-50%) rotate(90deg)}
+.em-faq-i[open] .em-faq-mais::after{transform:translate(-50%,-50%) rotate(0)}
+.em-faq-r{padding:0 44px 30px 0}
+body.empresas-page main .em-faq-r p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 18px/28px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-faq-r p{color:var(--sb-corpo);max-width:36em;margin:0}
+
+/* ===== tablet e celular ===== */
+@media(max-width:1000px){
+  .em-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .em-steps--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .em-steps--3{grid-template-columns:1fr}
+  .em-grid3{grid-template-columns:1fr}
+  .em-step{padding-bottom:28px}
+  .em-split--ret .em-fig--ret{max-width:360px}
+  .em-faq-r{padding-right:0}
+}
+@media(max-width:1000px){
+  .em-hero--jor .em-hero-vin{background:linear-gradient(0deg,rgba(15,14,13,.94) 0,rgba(15,14,13,.82) 46%,rgba(15,14,13,0) 78%),linear-gradient(180deg,rgba(15,14,13,.55),rgba(15,14,13,0) 24%)}
+  body.jornada-page main .em-hero p.em-eyebrow{color:#fff}
+}
+@media(max-width:700px){
+  body.jornada-page main .em-hero--jor h1{max-width:none}
+  .em-cards--4{grid-template-columns:1fr}
+  .em-steps--4{grid-template-columns:1fr}
+  .em-step .em-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:40px}.em-step .em-n{margin-bottom:14px}
+  body.empresas-page main .em-li--p p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:18px;line-height:28px}
+  .em-faq-i summary{padding:22px 0}
+  body.empresas-page main .em-faq-r p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:17px;line-height:26px}
+  body.empresas-page main .em-split .em-txt .sb-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.em-faq-mais::before,.em-faq-mais::after{transition:none}}

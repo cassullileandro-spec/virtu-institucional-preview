@@ -1,0 +1,147 @@
+/* PRÉVIA COMPLETA (15/12/2026) · Palestras: abertura com foto real (opções B e D) e seções de largura total.
+   Nada de palavra gigante sobre a foto: título, texto e botão em área limpa. */
+:root{--pl-ab-bg:#0d0a09}
+
+/* ===== ABERTURA ===== */
+body.palestras-page main .pl-ab{position:relative;display:block;isolation:isolate;overflow:hidden;background:var(--pl-ab-bg);color:#f3f1ec;height:auto;min-height:0;max-height:none}
+.pl-ab-fig{margin:0;position:relative}
+.pl-ab-fig picture,.pl-ab-fig img{display:block;width:100%}
+.pl-ab-fig img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+/* celular e tablet: foto 4:5 em cima, esmaecendo para o fundo escuro; texto embaixo */
+.pl-ab-fig::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,var(--pl-ab-bg) 0,rgba(13,10,9,.72) 40%,rgba(13,10,9,0) 100%)}
+.pl-ab-fig::before{content:'';position:absolute;left:0;right:0;top:0;height:22%;z-index:1;background:linear-gradient(180deg,rgba(13,10,9,.6),rgba(13,10,9,0))}
+.pl-ab-in{position:relative;z-index:2;margin-top:-8px;padding-block:8px 56px}
+.pl-ab-col{max-width:34em}
+body.palestras-page main .pl-ab h1:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 clamp(30px,8.2vw,42px)/1.1 var(--font-heading,Marcellus),Georgia,serif;letter-spacing:-.02em;text-wrap:balance}body.palestras-page main .pl-ab h1{color:#fff;margin:0 0 22px}
+body.palestras-page main .pl-ab p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 17px/26px var(--font-body,Geist),Arial,sans-serif}body.palestras-page main .pl-ab p{color:#f3f1ec;margin:0 0 12px}
+body.palestras-page main .pl-ab p.pl-lead:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:18px;line-height:27px}body.palestras-page main .pl-ab p.pl-lead{color:#fff}
+body.palestras-page main .pl-ab .sb-btn{margin-top:14px}
+@media(max-width:700px){body.palestras-page main .pl-ab .sb-btn{width:100%}}
+@media(min-width:701px) and (max-width:1000px){.pl-ab-fig img{aspect-ratio:16/10;object-position:50% 22%}.pl-ab-in{padding-inline:0}}
+
+/* computador: foto cheia (16:9) com o texto à esquerda, em ~30% da largura */
+@media(min-width:1001px){
+  body.palestras-page main .pl-ab{height:min(56.25vw,100svh,1000px);min-height:600px}
+  .pl-ab-fig{position:absolute;inset:0}
+  .pl-ab-fig img{height:100%;aspect-ratio:auto;object-position:var(--pos,72% 30%)}
+  /* véu suave à esquerda: atenua o feixe de luz atrás do título e dá contraste ao texto pequeno */
+  .pl-ab-fig::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(13,10,9,.88) 0,rgba(13,10,9,.7) 20%,rgba(13,10,9,.3) 33%,rgba(13,10,9,0) 44%),linear-gradient(0deg,rgba(13,10,9,.5),rgba(13,10,9,0) 30%)}
+  .pl-ab-fig::before{height:26%}
+  .pl-ab-in{position:absolute;inset:0;margin:0;display:flex;align-items:center;padding-block:clamp(110px,14vh,150px) clamp(48px,7vh,72px)}
+  .pl-ab-col{width:min(30vw,440px);min-width:340px}
+  body.palestras-page main .pl-ab h1:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(32px,3.5vw,48px)!important;line-height:1.1}body.palestras-page main .pl-ab h1{margin-bottom:24px;width:min(32vw,470px);text-shadow:0 1px 18px rgba(0,0,0,.45)}
+  body.palestras-page main .pl-ab p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:16px;line-height:25px}body.palestras-page main .pl-ab p{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  body.palestras-page main .pl-ab p.pl-lead:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:18px;line-height:27px}
+  body.palestras-page main .pl-ab .sb-btn{margin-top:20px}
+  /* opção D (PAL-D1): foto mais fechada, texto pequeno com mais sombra e véu mais fundo atrás das linhas pequenas */
+  .pl-ab--d .pl-ab-fig::after{background:linear-gradient(90deg,rgba(13,10,9,.92) 0,rgba(13,10,9,.8) 28%,rgba(13,10,9,.5) 44%,rgba(13,10,9,0) 62%),linear-gradient(0deg,rgba(13,10,9,.5),rgba(13,10,9,0) 30%)}
+  .pl-ab--d p{text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.6)}
+}
+
+/* ===== SEÇÕES 01 a 05: capa em largura total ao fundo, texto atual por cima ===== */
+.pl-ix--full{position:relative;isolation:isolate;overflow:hidden;background:#0d0a09;color:#f3f1ec;padding-block:0;--ix-fg:#fff;--ix-mut:#ece8e0}
+.pl-ix-bg{margin:0;position:relative}
+.pl-ix-bg picture,.pl-ix-bg img{display:block;width:100%}
+.pl-ix-bg img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--posm,50% 20%);background:#0d0a09}
+/* celular e tablet: capa 4:5 no topo, esmaecendo para o escuro; o texto começa sobre a área escura */
+.pl-ix-bg::after{content:'';position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(0deg,#0d0a09 0,rgba(13,10,9,.78) 42%,rgba(13,10,9,0) 100%)}
+.pl-ix--full .sb-wrap{position:relative;z-index:2;margin-top:-40px;padding-block:0 64px}
+.pl-ix--full .pl-ix-row{grid-template-columns:1fr;row-gap:0}
+.pl-ix--full .pl-ix-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:44px}.pl-ix--full .pl-ix-n{margin-bottom:12px}
+.pl-ix--full p.pl-ix-sub,.palestra-page .pl-ix--full p.pl-ix-sub{color:#ff8a7a}
+.pl-ix--full .sb-btn--line,.pl-ix--full .sb-btn--light{background:transparent;color:#fff!important;border:1px solid rgba(255,255,255,.7)}
+.pl-ix--full .sb-btn--line:hover,.pl-ix--full .sb-btn--light:hover{background:#fff;color:#0d0a09!important;border-color:#fff}
+@media(min-width:701px) and (max-width:1000px){.pl-ix-bg img{aspect-ratio:16/10;object-position:var(--pos,50% 25%)}.pl-ix--full .sb-wrap{margin-top:-56px}}
+@media(max-width:700px){.pl-ix--full .pl-ix-acts{flex-direction:column}}
+
+/* computador: capa cobre a seção toda; texto de um lado, em área limpa, com véu suave; lado conforme a capa */
+@media(min-width:1001px){
+  .pl-ix--full{display:flex;align-items:center;min-height:clamp(620px,50vw,800px)}
+  .pl-ix-bg{position:absolute;inset:0}
+  .pl-ix-bg picture{height:100%}
+  .pl-ix-bg img{height:100%;aspect-ratio:auto;object-position:var(--pos,50% 30%)}
+  .pl-ix--l .pl-ix-bg::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(13,10,9,.9) 0,rgba(13,10,9,.78) 30%,rgba(13,10,9,.42) 48%,rgba(13,10,9,0) 64%)}
+  .pl-ix--r .pl-ix-bg::after{inset:0;height:auto;background:linear-gradient(270deg,rgba(13,10,9,.9) 0,rgba(13,10,9,.78) 30%,rgba(13,10,9,.42) 48%,rgba(13,10,9,0) 64%)}
+  .pl-ix--full .sb-wrap{width:100%;margin:0;padding-block:clamp(88px,8vw,120px)}
+  .pl-ix--full .pl-ix-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,7vw,112px)}
+  .pl-ix--l .pl-ix-txt{grid-column:1}
+  .pl-ix--r .pl-ix-txt{grid-column:2}
+  /* imagem PROVISÓRIA (menor, de evento): fica só no lado do rosto, com borda esmaecida, até chegar a capa definitiva */
+  .pl-ix-bg--prov{inset:0 auto 0 0;width:58%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+  .pl-ix--r .pl-ix-bg--prov::after{background:none}
+  .pl-ix--full .pl-ix-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:56px}.pl-ix--full .pl-ix-n{margin-bottom:20px}
+  .pl-ix--full .pl-ix-txt{text-shadow:0 1px 12px rgba(0,0,0,.45)}
+  .pl-ix--full .sb-btn{text-shadow:none}
+}
+
+/* ===== CELULAR (≤700px): ajuste fino do recorte da imagem 4:5 (a imagem já vem 4:5, então o recorte é feito por deslocamento) =====
+   Abertura B/D: sujeito um pouco para a direita e para baixo (mão fora da borda, cabeça longe do logo/MENU).
+   Seções 01, 04 e 05: cabeça com respiro no topo. A faixa que sobra é do mesmo escuro do fundo e esmaece. */
+@media(max-width:700px){
+  .pl-ab-fig picture,.pl-ix-bg picture{overflow:hidden;background:#0d0a09}
+  .pl-ab--b .pl-ab-fig img{transform:translate(5%,5%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%),linear-gradient(90deg,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 10%),linear-gradient(90deg,transparent 0,#000 9%);mask-composite:intersect}
+  .pl-ab--d .pl-ab-fig img{transform:translate(4%,3%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%),linear-gradient(90deg,transparent 0,#000 8%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 8%),linear-gradient(90deg,transparent 0,#000 8%);mask-composite:intersect}
+  #tema-cinco .pl-ix-bg img,#tema-proxima-decada .pl-ix-bg img{transform:translateY(6%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%);mask-image:linear-gradient(180deg,transparent 0,#000 12%)}
+}
+
+/* telas largas (≥1600px): o texto começa mais à direita (contêiner centrado), então o véu da B acompanha */
+@media(min-width:1600px){
+  .pl-ab--b .pl-ab-fig::after{background:linear-gradient(90deg,rgba(13,10,9,.88) 0,rgba(13,10,9,.78) 26%,rgba(13,10,9,.42) 38%,rgba(13,10,9,0) 47%),linear-gradient(0deg,rgba(13,10,9,.5),rgba(13,10,9,0) 30%)}
+}
+@media(min-width:2200px){
+  .pl-ab--b .pl-ab-fig::after{background:linear-gradient(90deg,rgba(13,10,9,.88) 0,rgba(13,10,9,.8) 32%,rgba(13,10,9,.45) 43%,rgba(13,10,9,0) 52%),linear-gradient(0deg,rgba(13,10,9,.5),rgba(13,10,9,0) 30%)}
+}
+
+/* ===== Rodada 3 (15/12/2026): "Como levar uma palestra ao seu evento" e "Dúvidas frequentes" com mais presença.
+   Só layout e tipografia; nenhum texto muda. ===== */
+body.palestras-page main #como-contratar{background:#0d0a09;color:var(--sb-papel);padding-block:clamp(88px,10vw,168px);position:relative}
+body.palestras-page main #como-contratar .pl-temas-grid{display:block}
+body.palestras-page main #como-contratar .pl-temas-cab{position:static;margin:0 0 clamp(40px,5vw,72px)}
+body.palestras-page.palestra-page main #como-contratar h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(36px,4.6vw,72px)!important;line-height:1.06!important;text-wrap:balance}body.palestras-page.palestra-page main #como-contratar h2{max-width:16em;margin:0!important;color:var(--sb-papel)}
+body.palestras-page main #como-contratar .pl-its{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);counter-reset:none}
+body.palestras-page main #como-contratar .pl-it{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(28px,3.4vw,56px);min-height:clamp(260px,24vw,380px);padding:clamp(28px,3vw,48px);border:1px solid rgba(243,241,236,.2);border-top:3px solid var(--sb-coral);border-radius:4px;background:linear-gradient(180deg,rgba(243,241,236,.07),rgba(243,241,236,.025))}
+body.palestras-page main #como-contratar .pl-it:last-child{border-bottom:1px solid rgba(243,241,236,.2)}
+body.palestras-page main #como-contratar .pl-it-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:200 clamp(72px,7.4vw,120px)/.9 var(--font-body,Geist),Arial,sans-serif;letter-spacing:-.04em}body.palestras-page main #como-contratar .pl-it-n{color:var(--sb-coral)}
+body.palestras-page main #como-contratar .pl-it-tx{align-self:auto}
+body.palestras-page.palestra-page main #como-contratar .pl-it--so p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 clamp(19px,1.6vw,26px)/1.4 var(--font-body,Geist),Arial,sans-serif!important}body.palestras-page.palestra-page main #como-contratar .pl-it--so p{color:var(--sb-papel)}
+body.palestras-page main #como-contratar.is-dim .pl-it,body.palestras-page main #como-contratar .pl-it{opacity:1}
+body.palestras-page main #como-contratar.is-dim .pl-it.is-on .pl-it-n{transform:none}
+
+body.palestras-page main #duvidas{background:var(--sb-papel);padding-block:clamp(88px,10vw,168px)}
+body.palestras-page main #duvidas .pl-faq-row{display:block}
+body.palestras-page.palestra-page main #duvidas h2:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(36px,4.6vw,72px)!important;line-height:1.06!important}body.palestras-page.palestra-page main #duvidas h2{margin:0 0 clamp(36px,4.4vw,64px)!important}
+body.palestras-page main #duvidas .pl-faq-lista{width:100%}
+body.palestras-page main #duvidas .pl-faq-i{border-top:1px solid rgba(32,32,31,.3)}
+body.palestras-page main #duvidas .pl-faq-i:last-child{border-bottom:1px solid rgba(32,32,31,.3)}
+body.palestras-page main #duvidas .pl-faq-i summary:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(22px,2.4vw,36px);line-height:1.2}body.palestras-page main #duvidas .pl-faq-i summary{padding:clamp(26px,3vw,44px) 0;gap:32px}
+body.palestras-page main #duvidas .pl-faq-i summary i{width:28px;height:28px}
+body.palestras-page main #duvidas .pl-faq-i summary i::before,body.palestras-page main #duvidas .pl-faq-i summary i::after{top:13px;height:2px}
+body.palestras-page.palestra-page main #duvidas .pl-faq-i p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(17px,1.5vw,22px)!important;line-height:1.55!important}body.palestras-page.palestra-page main #duvidas .pl-faq-i p{max-width:44em;margin:0 0 clamp(28px,3vw,44px)!important}
+
+@media(max-width:900px){
+  body.palestras-page main #como-contratar .pl-its{grid-template-columns:1fr}
+  body.palestras-page main #como-contratar .pl-it{min-height:0;flex-direction:row;align-items:flex-start;gap:20px}
+  body.palestras-page main #como-contratar .pl-it-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(52px,12vw,72px)}body.palestras-page main #como-contratar .pl-it-n{flex:none;min-width:1.5em}
+}
+@media(max-width:560px){
+  body.palestras-page main #como-contratar,body.palestras-page main #duvidas{padding-block:72px}
+  body.palestras-page main #como-contratar .pl-it{padding:24px 22px 28px;gap:14px;flex-direction:column}
+  body.palestras-page main #como-contratar .pl-it-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:64px}body.palestras-page main #como-contratar .pl-it-n{min-width:0}
+  body.palestras-page.palestra-page main #como-contratar .pl-it--so p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:20px!important;line-height:1.4!important}body.palestras-page.palestra-page main #como-contratar .pl-it--so p{max-width:none}
+  body.palestras-page main #duvidas .pl-faq-i summary{gap:16px}
+}
+
+/* ===== Rodada 5 (15/12/2026): capas v4 das seções 02 (Influência real) e 04 (EU). A palavra (INFLUÊNCIA / EU) está dentro
+   da imagem, no topo. No computador a imagem fica na largura toda, presa ao topo (16:9), e o texto começa fora da palavra:
+   na 02 abaixo dela (termina a ~31% da altura), na 04 à direita do U (a coluna de texto começa a 53% da largura).
+   Se o texto for mais alto que a imagem (1001 a 1279 px), a imagem esmaece no fundo liso da seção, sem faixa dura.
+   Celular (até 700 px): imagem 4:5 e texto abaixo. Tablet (701 a 1000 px): imagem 16:9 cortada em 16/10, à esquerda. Nenhum texto muda. ===== */
+@media(min-width:1001px){
+  #tema-infl.pl-ix--full{background:#1a0a0b}
+  :is(#tema-infl,#tema-eu) .pl-ix-bg{inset:0 0 auto 0}
+  :is(#tema-infl,#tema-eu) .pl-ix-bg picture{height:auto;background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  :is(#tema-infl,#tema-eu) .pl-ix-bg img{height:auto;aspect-ratio:16/9;object-position:50% 0}
+  #tema-infl.pl-ix--full .sb-wrap{padding-top:calc(17.3vw + 32px);padding-bottom:clamp(48px,4vw,72px)}
+  #tema-eu .pl-ix-bg::after{background:linear-gradient(270deg,rgba(13,10,9,.55) 0,rgba(13,10,9,.25) 40%,rgba(13,10,9,0) 60%)}
+  #tema-infl .pl-ix-bg::after{background:linear-gradient(270deg,rgba(26,10,11,.55) 0,rgba(26,10,11,.25) 40%,rgba(26,10,11,0) 60%)}
+}

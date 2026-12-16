@@ -1,0 +1,215 @@
+/* ==========================================================================
+   typography.css · sistema tipográfico global da prévia (Virtù)
+   Carregar POR ÚLTIMO, depois dos demais CSS (sem @layer).
+   Identidade preservada: Marcellus (títulos) e Geist (texto). Só pesos já carregados.
+   Aparência separada da tag: .t-h2 serve a h2, h3, p, span etc.
+   Arte tipográfica (EU, 5, "A Próxima Década", numerais, animações de palavras)
+   fica fora: usa .t-art ou segue com os seletores próprios.
+   ========================================================================== */
+
+/* ---------- 1) TOKENS ---------- */
+:root{
+  /* 1. famílias */
+  --typography-font-heading:Marcellus,Georgia,"Times New Roman",serif;
+  --typography-font-body:Geist,Arial,Helvetica,sans-serif;
+
+  /* 2. tamanhos (rem + clamp; 390 → 1440 px) */
+  --typography-size-display:clamp(2.75rem,1.6rem + 4.9vw,5rem);          /* 45 → 80 */
+  --typography-size-h1:clamp(2.25rem,1.5rem + 3.1vw,3.75rem);            /* 36 → 60 */
+  --typography-size-h2:clamp(1.875rem,1.25rem + 2.5vw,3rem);             /* 30 → 48 */
+  --typography-size-h3:clamp(1.5rem,1.2rem + 1vw,2rem);                  /* 24 → 32 */
+  --typography-size-h4:clamp(1.25rem,1.1rem + .5vw,1.5rem);              /* 20 → 24 */
+  --typography-size-h5:clamp(1.125rem,1.05rem + .25vw,1.25rem);          /* 18 → 20 */
+  --typography-size-h6:clamp(1rem,.95rem + .15vw,1.125rem);              /* 16 → 17 */
+  --typography-size-subtitle:clamp(1.375rem,1.15rem + .7vw,1.75rem);     /* 22 → 28 */
+  --typography-size-quote:clamp(1.375rem,1.15rem + .7vw,1.75rem);        /* = subtitle */
+  --typography-size-body-lg:clamp(1.125rem,1rem + .5vw,1.25rem);         /* 18 → 20 */
+  --typography-size-body-md:clamp(1rem,.9rem + .35vw,1.125rem);          /* 16 → 18 */
+  --typography-size-body-sm:.875rem;                                     /* 14 */
+  --typography-size-caption:.75rem;                                      /* 12 */
+  --typography-size-label:.875rem;                                       /* 14 */
+  --typography-size-eyebrow:.75rem;                                      /* 12 */
+  --typography-size-button:1rem;                                         /* 16 */
+  --typography-size-menu:.875rem;                                        /* 14 */
+  --typography-size-faq-question:clamp(1.25rem,1.1rem + .6vw,1.5rem);    /* 20 → 24 */
+  --typography-size-faq-answer:var(--typography-size-body-md);
+  --typography-size-number:clamp(2rem,1.4rem + 2.4vw,3.5rem);            /* números de destaque (não arte) */
+
+  /* 3. pesos (só o 400 existe nos arquivos de fonte; strong usa o negrito do navegador) */
+  --typography-weight-regular:400;
+  --typography-weight-strong:700;
+
+  /* 4. entrelinhas */
+  --typography-lh-display:1.05;
+  --typography-lh-h1:1.1;
+  --typography-lh-h2:1.12;
+  --typography-lh-h3:1.18;
+  --typography-lh-h4:1.25;
+  --typography-lh-subtitle:1.25;
+  --typography-lh-body:1.6;
+  --typography-lh-body-lg:1.55;
+  --typography-lh-body-sm:1.5;
+  --typography-lh-button:1.3;
+  --typography-lh-label:1.4;
+
+  /* 5. espaçamento de letras */
+  --typography-ls-display:-.03em;            /* só de 60 px para cima (ver .t-display) */
+  --typography-ls-display-small:-.02em;
+  --typography-ls-heading:-.02em;            /* h1 a h3 */
+  --typography-ls-heading-small:-.01em;      /* h4, h5, subtítulo, citação, pergunta de FAQ */
+  --typography-ls-body:0;
+  --typography-ls-menu:.04em;
+  --typography-ls-label:.08em;
+  --typography-ls-eyebrow:.16em;
+
+  /* 6. cores de texto (contraste medido) */
+  /* fundo escuro (#20201f, #262626, #1b1a19, #0d0a09) */
+  --typography-color-heading:#ffffff;       /* 15,1–19,7:1 */
+  --typography-color-body:#d4d1ca;          /*  9,9–12,9:1 */
+  --typography-color-muted:#b5b2ab;         /*  7,2–9,3:1 */
+  --typography-color-accent:#f1656b;        /*  4,9–6,4:1 */
+  --typography-color-soft:#f1c0c3;          /*  9,4–12,3:1 */
+  --typography-color-gold:#d6b477;          /*  7,7–10:1 */
+  /* papel (#f3f1ec, #e8e5de, #fafafa, #ffffff) */
+  --typography-color-heading-light:#20201f; /* 13–14,5:1 */
+  --typography-color-body-light:#3a3938;    /*  9,2–10,2:1 */
+  --typography-color-muted-light:#505050;   /*  6,4–7,1:1 */
+  --typography-color-accent-light:#990d17;  /*  6,9–7,7:1 */
+  --typography-color-gold-light:#826020;    /*  4,58:1 no #e8e5de, 5,11:1 no #f3f1ec; texto pequeno sobre papel. #a67c32 (3,0:1) só em texto ≥ 24 px */
+  --typography-color-error:#f1656b;         /* sobre escuro */
+  --typography-color-error-light:#990d17;   /* sobre papel */
+
+  /* 7. espaçamento de texto e medida */
+  --typography-space-heading-after:clamp(1.25rem,.9rem + 1.2vw,2rem);
+  --typography-space-paragraph:1.25rem;
+  --typography-space-list-item:.5em;
+  --typography-space-eyebrow-after:1.75rem;
+  --typography-measure-body:65ch;
+  --typography-measure-lead:52ch;
+  --typography-measure-heading:24ch;
+  --typography-measure-wide:75ch;
+}
+
+/* ---------- 2) BASE NEUTRA (especificidade zero: não briga com CSS antigo) ---------- */
+:where(html){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(strong,b){font-weight:var(--typography-weight-strong)}
+:where(em,i,cite){font-style:italic}
+:where(h5,h6){margin:0}
+:where(small){font-size:var(--typography-size-body-sm)}
+:where(sup,sub){font-size:.75em;line-height:0}
+:where(::placeholder){font-family:var(--typography-font-body);font-size:var(--typography-size-body-md);opacity:.8}
+
+/* ---------- 3) CLASSES SEMÂNTICAS (.t-*) ---------- */
+/* títulos (Marcellus) */
+.t-display,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-faq-question,.t-card-title{
+  font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-style:normal;
+  letter-spacing:var(--typography-ls-heading-small);text-transform:none;text-wrap:balance;overflow-wrap:break-word}
+.t-display{font-size:var(--typography-size-display);line-height:var(--typography-lh-display);letter-spacing:var(--typography-ls-display-small)}
+@media (min-width:768px){.t-display{letter-spacing:var(--typography-ls-display)}}   /* ≥ 63 px de fonte */
+.t-h1{font-size:var(--typography-size-h1);line-height:var(--typography-lh-h1);letter-spacing:var(--typography-ls-heading)}
+.t-h2{font-size:var(--typography-size-h2);line-height:var(--typography-lh-h2);letter-spacing:var(--typography-ls-heading)}
+.t-h3{font-size:var(--typography-size-h3);line-height:var(--typography-lh-h3);letter-spacing:var(--typography-ls-heading)}
+.t-h4,.t-card-title{font-size:var(--typography-size-h4);line-height:var(--typography-lh-h4)}
+.t-h5{font-size:var(--typography-size-h5);line-height:var(--typography-lh-h4)}
+/* h6 (16–17 px) fica abaixo do corpo (18): só como RÓTULO em caixa alta (Geist, +0,06 em). Não usar como texto corrido. */
+.t-h6{font-family:var(--typography-font-body);font-size:var(--typography-size-h6);line-height:var(--typography-lh-label);letter-spacing:.06em;text-transform:uppercase;text-wrap:balance}
+.t-subtitle{font-size:var(--typography-size-subtitle);line-height:var(--typography-lh-subtitle)}
+.t-quote{font-size:var(--typography-size-quote);line-height:var(--typography-lh-subtitle)}
+.t-testimonial{font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-quote);line-height:1.3;letter-spacing:var(--typography-ls-heading-small);text-wrap:balance}
+.t-number{font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-number);line-height:1;letter-spacing:var(--typography-ls-heading);font-variant-numeric:lining-nums}
+
+/* variantes de título (decisão do Design, 16/12/2026) */
+/* só Home (deck, dores, sol, "O que fica", "O próximo passo", conduz) e o CTA final de cada página; sempre abaixo do h1 */
+.t-h2--impact{font-size:clamp(2rem,1.1rem + 3.2vw,3.25rem);line-height:1.1;letter-spacing:var(--typography-ls-heading)}   /* 32 → 52 (768=42, 1000=50, 1080+=52) */
+/* h1 longo (Palestras, Mentoria, Vanguard, PHD): máx. 56 px, mín. 36 px, medida curta */
+.t-h1--compact{font-size:clamp(2.25rem,1.3rem + 3vw,3.5rem);line-height:var(--typography-lh-h1);max-width:22ch}              /* 36 → 56 */
+/* h1 da abertura com palavra-arte (Palestra EU): mantém a composição da arte, 52 px no desktop e 34 no celular */
+.t-h1--hero{font-size:clamp(2.125rem,1.4rem + 2.6vw,3.25rem);line-height:var(--typography-lh-h1)}
+/* h1 que é subtítulo da palavra-arte (Veridiana): 46 no desktop e 28 no celular, como hoje */
+.t-h1--sub{font-size:clamp(1.75rem,1rem + 2.4vw,2.875rem);line-height:var(--typography-lh-h1);max-width:34ch;text-wrap:pretty}                              /* 28 → 46 */
+/* slogan do rodapé: não usar .t-display puro (80 px) */
+.t-display--footer{font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);text-wrap:balance;font-size:clamp(2.125rem,1.2rem + 3.6vw,4rem);line-height:var(--typography-lh-display);letter-spacing:var(--typography-ls-heading)}                  /* 34 → 64 */
+
+/* texto corrido (Geist) */
+.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-link,.t-button,.t-menu,.t-faq-answer,.t-card-text,.t-legal,.t-form-label,.t-field,.t-error,.t-list{
+  font-family:var(--typography-font-body);font-weight:var(--typography-weight-regular);font-style:normal;letter-spacing:var(--typography-ls-body)}
+.t-body-lg{font-size:var(--typography-size-body-lg);line-height:var(--typography-lh-body-lg);text-wrap:pretty}
+.t-body-md,.t-faq-answer,.t-card-text,.t-list{font-size:var(--typography-size-body-md);line-height:var(--typography-lh-body);text-wrap:pretty}
+.t-body-sm,.t-legal{font-size:var(--typography-size-body-sm);line-height:var(--typography-lh-body-sm)}
+.t-caption{font-size:var(--typography-size-caption);line-height:var(--typography-lh-label)}
+.t-label,.t-form-label{font-size:var(--typography-size-label);line-height:var(--typography-lh-label);letter-spacing:var(--typography-ls-label)}
+.t-form-label{letter-spacing:.01em}
+.t-label{text-transform:uppercase}
+.t-eyebrow{font-size:var(--typography-size-eyebrow);line-height:var(--typography-lh-label);letter-spacing:var(--typography-ls-eyebrow);text-transform:uppercase}
+.t-menu{font-size:var(--typography-size-menu);line-height:var(--typography-lh-label);letter-spacing:var(--typography-ls-menu);text-transform:uppercase}
+.t-link{font-size:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.t-button{font-size:var(--typography-size-button);line-height:var(--typography-lh-button);letter-spacing:.01em;text-transform:none}
+.t-field{font-size:var(--typography-size-body-md);line-height:var(--typography-lh-body)}
+.t-error{font-size:var(--typography-size-body-sm);line-height:var(--typography-lh-body-sm)}
+.t-list{padding-inline-start:1.25em}
+.t-list>li+li{margin-top:var(--typography-space-list-item)}
+
+/* medida de leitura (aplicar onde o parágrafo passa de 75 caracteres) */
+.t-measure{max-width:var(--typography-measure-body)}
+.t-measure-lead{max-width:var(--typography-measure-lead)}
+.t-measure-wide{max-width:var(--typography-measure-wide)}
+.t-measure-heading{max-width:var(--typography-measure-heading)}
+
+/* cores (use junto da classe de tipo) */
+.t-c-heading{color:var(--typography-color-heading)}
+.t-c-body{color:var(--typography-color-body)}
+.t-c-muted{color:var(--typography-color-muted)}
+.t-c-accent{color:var(--typography-color-accent)}
+.t-c-soft{color:var(--typography-color-soft)}
+.t-c-gold{color:var(--typography-color-gold)}
+.t-light .t-c-heading,.t-c-heading.t-light{color:var(--typography-color-heading-light)}
+.t-light .t-c-body,.t-c-body.t-light{color:var(--typography-color-body-light)}
+.t-light .t-c-muted,.t-c-muted.t-light{color:var(--typography-color-muted-light)}
+.t-light .t-c-accent,.t-c-accent.t-light{color:var(--typography-color-accent-light)}
+.t-light .t-c-gold,.t-c-gold.t-light{color:var(--typography-color-gold-light)}
+.t-light .t-error{color:var(--typography-color-error-light)}
+.t-error{color:var(--typography-color-error)}
+
+/* respiro padrão quando o elemento não tem margem própria */
+.t-stack>*+*{margin-top:var(--typography-space-paragraph)}
+.t-stack>:is(.t-display,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle)+*{margin-top:var(--typography-space-heading-after)}
+.t-stack>.t-eyebrow+*{margin-top:var(--typography-space-eyebrow-after)}
+
+/* texto reservado a leitores de tela (substitui .pl-sr / .sr-only duplicados) */
+.t-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- 4) COMPONENTES ---------- */
+/* 4.1 rodapé e menu */
+.footer-v2-nav .t-footer-label,.t-footer-label{color:var(--typography-color-gold)}
+.t-footer-label{font-family:var(--typography-font-body);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-label);line-height:var(--typography-lh-label);letter-spacing:var(--typography-ls-label);text-transform:uppercase}
+
+
+/* 4.2 FAQ semântico: h3 > button[aria-expanded] + painel[id] (prefixo t-faq para não colidir com .faq antigo) */
+.t-faq{display:block}
+.t-faq__item{border-bottom:1px solid currentColor;border-color:rgba(128,128,128,.35)}
+.t-faq__q{margin:0;font:inherit}
+.t-faq__btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:48px;padding:28px 0;cursor:pointer;
+  font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-faq-question);line-height:var(--typography-lh-h4);letter-spacing:var(--typography-ls-heading-small);text-wrap:balance;color:inherit}
+.t-faq__btn:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.t-faq__icon{flex:none;width:1em;height:1em;position:relative;color:var(--wine,#860405)}
+.t-faq__icon::before,.t-faq__icon::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .25s}
+.t-faq__icon::after{transform:rotate(90deg)}
+.t-faq__btn[aria-expanded="true"] .t-faq__icon::after{transform:rotate(0)}
+.t-faq__a{padding:0 0 24px}
+.t-faq__a[hidden]{display:none}
+.t-faq__a>*,.t-faq__a>.t-faq__p{font-family:var(--typography-font-body);font-size:var(--typography-size-faq-answer);line-height:var(--typography-lh-body);font-weight:var(--typography-weight-regular);max-width:var(--typography-measure-body);margin:0}
+.t-faq__a>*+*{margin-top:var(--typography-space-paragraph)}
+@media (prefers-reduced-motion:reduce){.t-faq__icon::before,.t-faq__icon::after{transition:none}}
+
+/* ---------- 5) TEXTO A 200% E CELULAR ---------- */
+/* nada de altura fixa em texto: blocos crescem com o conteúdo */
+.t-display,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-card-title,.t-card-text{min-width:0;overflow-wrap:break-word;hyphens:manual}
+@media (max-width:480px){
+  .t-measure,.t-measure-lead,.t-measure-wide,.t-measure-heading{max-width:none}
+}
+
+/* ---------- 6) AJUSTES PONTUAIS (conferência do Design, 16/12/2026) ---------- */
+.em-mv-b .t-eyebrow+.t-subtitle{margin-top:22px}   /* mesmo espaço que a arte tinha entre rótulo e frase */
+body.empresas-page main .em-mv-b--cinza .t-eyebrow{color:#f1656b}                       /* coral só no cartão escuro (Virtù, Nossa visão) */
+.t-h3--kicker{text-transform:uppercase;color:var(--wine,#860405)}   /* título curto "A VIRTÙ": Marcellus caixa-alta vinho */
+.sb-btn.t-button{min-height:48px;padding-block:12px;height:auto}  /* botão 16 px que quebra em 2 linhas no celular cresce em vez de cortar */

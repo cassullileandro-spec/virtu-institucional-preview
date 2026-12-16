@@ -1,0 +1,119 @@
+/* ==========================================================================
+   ui-tokens.css · tokens e componentes de interface da prévia (Virtù) · #117
+   Carregar POR ÚLTIMO, depois do typography.css (sem @layer, sem !important novo).
+   Tipografia: segue 100% o typography.css (#115); aqui não existe segunda escala.
+   Identidade, cores da marca, textos, capas e imagens: não mudam.
+   Valores que hoje já existem ganham nome; o que muda de verdade está marcado "MUDA".
+   ========================================================================== */
+
+/* ---------- 1) TOKENS ---------- */
+:root{
+  /* espaço (base 4 px; passo principal 8 px) */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:40px; --space-8:48px;
+  --space-9:64px; --space-10:80px; --space-11:96px; --space-12:128px;
+
+  /* seção, container, margem lateral e grade */
+  --space-section-y:var(--space-12);        /* ≥ 1001 px */
+  --space-section-y-tight:var(--space-9);   /* faixas curtas (logos, avisos) */
+  --container-max:1280px;
+  --ui-gutter:max(var(--space-10),calc((100vw - var(--container-max))/2)); /* 80 px a 1440 */
+  --grid-gap:var(--space-5);                /* 24 */
+  --grid-gap-lg:var(--space-6);             /* 32 */
+  --grid-gap-sm:var(--space-3);             /* 12 */
+
+  /* raio, borda, sombra */
+  --radius-0:0;
+  --radius-sm:4px;                          /* imagens e cartões da Home (como hoje) */
+  --radius-ui:5px;                          /* botões da Home (como hoje) */
+  --radius-pill:999px;
+  --border-hairline:1px;
+  --shadow-glass:0 20px 40px rgba(0,0,0,.25);
+
+  /* movimento */
+  --motion-fast:.2s ease;
+  --motion-base:.3s ease;
+  --motion-enter:.45s cubic-bezier(.2,.7,.2,1);
+
+  /* botão (componente único; ver seção 3) */
+  --button-height:48px;                     /* md */
+  --button-height-lg:52px;                  /* Home e barras de vidro */
+  --button-height-sm:40px;                  /* abas */
+  --button-pad-y:12px;
+  --button-px:var(--space-5);
+  --button-radius:var(--radius-0);          /* internas: reto (decisão do raio é do Leandro) */
+  --button-radius-home:var(--radius-ui);    /* Home: 5 px aprovado */
+  --button-gap:var(--space-3);
+  --button-font-size:var(--typography-size-button,1rem);
+  --button-focus-ink:#20201f;
+  --button-focus-halo:#ffffff;
+
+  /* cartão */
+  --card-padding:var(--space-6);
+  --card-radius:var(--radius-0);
+  --card-border:var(--border-hairline);
+
+  /* campo de formulário */
+  --field-height:56px;
+  --field-px:var(--space-4);
+  --field-radius:var(--radius-0);
+  --field-focus-light:#860405;              /* anel sobre papel (≥ 3:1) */
+  --field-focus-dark:#f1656b;               /* anel sobre escuro (≥ 3:1) */
+}
+@media(max-width:1000px){:root{--space-section-y:var(--space-11)}}   /* 96 px: MUDA (hoje 80/112 misturados) */
+@media(max-width:700px){:root{
+  --space-section-y:var(--space-10);                                  /* 80 px */
+  --button-height-lg:48px;
+  --card-padding:var(--space-5);
+}}
+
+/* ---------- 2) ESPAÇO ENTRE SEÇÕES (modelo das páginas internas) ---------- */
+/* sobre.css define --sb-sec por página (144 / 112 / 80). Aqui passa a vir do token único. MUDA: Palestras e Veridiana 144 → 128. */
+.sobre-page{--sb-sec:var(--space-section-y)}
+
+/* ---------- 3) BOTÃO ÚNICO ---------- */
+/* 3a) Home: o botoes.css já é o componente; só trocamos os valores pelas variáveis dele */
+:root{
+  --btn-fs:var(--button-font-size);
+  --btn-h:var(--button-height-lg);
+  --btn-r:var(--button-radius-home);
+  --btn-t:background-color var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast);
+}
+
+/* 3b) Internas (.sb-btn): altura mínima sem altura fixa, raio e transição por token */
+.sb-btn{
+  min-height:var(--button-height);
+  padding-block:var(--button-pad-y);
+  height:auto;
+  border-radius:var(--button-radius);
+  transition-duration:var(--motion-fast);
+}
+/* typeset: 2 botões sem .t-button ficavam em 14 px; passam ao token de botão do #115 (16 px) */
+.sobre-page .sb-btn:not(.t-button){font-size:var(--typography-size-button);line-height:var(--typography-lh-button)}
+.sb-btn:active{filter:brightness(.94)}
+.sb-btn[aria-disabled="true"],.sb-btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+
+/* Foco por teclado: anel escuro + halo claro (legível sobre papel, vinho e escuro, ≥ 3:1) */
+.sobre-page .sb-btn:focus-visible,.sb-btn:focus-visible{
+  outline:2px solid var(--button-focus-ink);outline-offset:2px;
+  box-shadow:0 0 0 2px var(--button-focus-halo);
+}
+
+@media(prefers-reduced-motion:reduce){.sb-btn{transition:none}.sb-btn:active{filter:none}}
+
+/* ---------- 4) Jornadas (.em-sec): mesmo respiro das demais páginas (128 / 96 / 80) ----------
+   Antes: clamp(80px,9vw,128px) (80 no tablet). MUDA: tablet 96, mesmos valores de Palestras e Veridiana. */
+body.empresas-page main .em-sec{padding-block:var(--space-section-y)}
+
+/* ---------- 5) Campos de formulário: anel de foco 2 px, contraste ≥ 3:1 ----------
+   Papel (Contato): vinho #860405. Escuro: coral #f1656b (token --field-focus-dark; nenhum campo escuro nas páginas desta etapa).
+   Só cor/espessura do anel; tamanhos, bordas e textos dos campos não mudam. */
+.ct-f :is(input,select,textarea):focus-visible{
+  outline:2px solid var(--field-focus-light);outline-offset:2px;
+  border-color:var(--field-focus-light);box-shadow:0 0 0 2px #fbfaf7;
+}
+
+/* ---------- 6) Alvo de toque do "voltar" das palestras: 44 px de altura, sem mudar o visual ----------
+   Área extra por pseudo-elemento (não empurra nada: cabe na margem de baixo do link). */
+.palestra-page .pl-voltar,.palestra-page .pl-hero--eu .pl-voltar{position:relative}
+.palestra-page .pl-voltar::after{content:"";position:absolute;inset:-13px -8px}

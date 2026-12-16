@@ -1,0 +1,45 @@
+/* Etapa 8, ajustes finais de acabamento (Design): menu e abertura no celular. Sem texto e sem imagem novos. */
+
+/* Menu: link "Site institucional" com mais contraste */
+.menu-bottom>a{color:rgba(250,250,250,.9)}
+.menu-bottom>a:hover{color:#fff}
+/* Menu: Jornadas ativa nas páginas das jornadas (aria-current="true" = seção atual) */
+.menu-main a[aria-current="true"]{color:#ef9999}
+/* Menu no PC: sem o vazio sob "Trabalhe conosco" */
+@media(min-width:701px){.menu-side .menu-note{margin-top:0}}
+/* Menu no celular: alvo de toque de 44 px */
+@media(max-width:700px){
+  .menu-side{gap:0}
+  .menu-side>a{display:flex;align-items:center;min-height:44px}
+  .menu-side>a.menu-careers{padding-top:0;margin-top:8px}
+  .menu-note{margin-top:8px}
+  .menu-bottom>a{display:flex;align-items:center;min-height:44px;margin-top:6px}
+}
+
+/* Celular (até 560 px): botão da abertura na primeira tela.
+   Palestras, Influência real, Auto Performance e Veridiana: a abertura ocupa a tela (100svh) e a foto cede o espaço ao texto. */
+@media(max-width:560px){
+  .palestra-page .pl-hero:not(.pl-hero--eu):not(.pl-hero--cinco),
+  .sobre-page .sb-hero{display:grid;grid-template-rows:minmax(260px,1fr) auto;height:auto;min-height:100svh}
+  .palestra-page .pl-hero:not(.pl-hero--eu):not(.pl-hero--cinco) .pl-hero-media,
+  .sobre-page .sb-hero .sb-hero-media{height:auto;min-height:0}
+  .palestra-page .pl-hero-media .pl-hero-cena,
+  .sobre-page .sb-hero-media .sb-hero-cena{position:absolute;inset:0;width:100%;height:100%}
+}
+
+/* EU e Cinco dimensões: cena reduzida (inteira, sem cortar o livro e a figura) para o botão caber na primeira tela */
+@media(max-width:560px){
+  .palestra-page .pl-hero--eu .pl-cena,
+  .palestra-page .pl-hero--cinco .pl-cena{
+    transform:scale(var(--k));transform-origin:50% 0;
+    margin-bottom:calc(var(--ch)*var(--u)*(var(--k) - 1));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .palestra-page .pl-hero--eu .pl-cena{--k:.68;--ch:720}
+  .palestra-page .pl-hero--cinco .pl-cena{--k:.77;--ch:580}
+}
+/* telas baixas (ex.: 360x740): cena um pouco menor ainda */
+@media(max-width:560px) and (max-height:780px){
+  .palestra-page .pl-hero--eu .pl-cena{--k:.6}
+  .palestra-page .pl-hero--cinco .pl-cena{--k:.7}
+}

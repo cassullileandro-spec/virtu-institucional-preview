@@ -1,0 +1,23 @@
+/* PRÉVIA COMPLETA (15/12/2026): ajustes só das imagens novas aplicadas. */
+/* Home · Quem é Veridiana: arte única (letra V + retrato + palco) no lugar de cena + nome em carrossel + retrato recortado */
+.ed-signature.ed-signature--arte{height:auto!important;overflow:visible;background:#0f0807}
+.ed-signature--arte .ed-signature-stage{position:relative!important;height:auto!important;min-height:0;background:#0f0807;overflow:hidden}
+.ed-signature--arte .ed-signature-stage::before,.ed-signature--arte .ed-signature-stage::after{display:none}
+.ed-quem-pic{display:block}
+.ed-quem-pic img{display:block;width:100%;height:auto}
+
+/* Home · Quem é Veridiana (15/12/2026, confirmado pelo Leandro): o nome em carrossel fica rente ao pé da seção, atrás do retrato.
+   Só posição (CSS); texto, carrossel e animação de rolagem seguem os mesmos. */
+html body.home-editorial .ed-signature:not(.ed-signature--arte) .ed-signature-name{inset:auto 0 -1.2vw 0;top:auto;bottom:-1.2vw;transform:none}
+@media(max-width:700px){html body.home-editorial .ed-signature:not(.ed-signature--arte) .ed-signature-name{inset:auto 0 15vw 0;top:auto;bottom:15vw}}
+
+/* ===== Palestras internas (15/12/2026): quebras de layout ===== */
+/* Auto Performance: o texto estava sobre o corpo dela (à direita); passa para o lado vazio, à esquerda */
+@media(min-width:1001px){
+  html body.palestra-page .pl-hero--dir .pl-hero-col{margin-left:0;margin-right:auto;max-width:560px}
+  html body.palestra-page .pl-hero--dir .pl-vinheta{background:linear-gradient(90deg,rgba(15,14,13,.82) 0,rgba(15,14,13,.5) 36%,rgba(15,14,13,0) 66%),linear-gradient(0deg,rgba(15,14,13,.82),rgba(15,14,13,0) 50%)}
+}
+/* celular/tablet: o link "Palestras com Veridiana" ficava colado na borda da foto */
+@media(max-width:1000px){
+  html body.palestra-page .pl-hero--foto .pl-hero-in{margin-top:0;padding-top:22px}
+}
