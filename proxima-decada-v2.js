@@ -10,15 +10,17 @@
     grupo.after(repeticao);
 
     let interacaoManual = false, visivel = false, quadro = 0, anterior = 0, restante = 0;
-    const podeRolar = () => visivel && !interacaoManual && !reduce.matches && !document.hidden && !marcas.matches(':hover, :focus-within');
+    const podeRolar = () => visivel && !interacaoManual && !reduce.matches && !document.hidden && !document.documentElement.classList.contains('virtu-scrolling') && !marcas.matches(':hover, :focus-within');
+    let larguraGrupo = grupo.offsetWidth;
+    new ResizeObserver(() => { larguraGrupo = grupo.offsetWidth; }).observe(grupo);
     const rolar = agora => {
       quadro = 0;
       if (!podeRolar()) return;
       if (anterior) {
         restante += Math.min(agora - anterior, 64) * .048;
         const passo = Math.floor(restante);
-        if (passo && grupo.offsetWidth) {
-          marcas.scrollLeft = (marcas.scrollLeft + passo) % grupo.offsetWidth;
+        if (passo && larguraGrupo) {
+          marcas.scrollLeft = (marcas.scrollLeft + passo) % larguraGrupo;
           restante -= passo;
         }
       }
@@ -42,6 +44,8 @@
       marcas.addEventListener(evento, () => requestAnimationFrame(atualizar));
     });
     document.addEventListener('visibilitychange', atualizar);
+    document.addEventListener('virtu:scroll-start', atualizar);
+    document.addEventListener('virtu:scroll-idle', atualizar);
     reduce.addEventListener('change', atualizar);
     new IntersectionObserver(([entrada]) => {
       visivel = entrada.isIntersecting;

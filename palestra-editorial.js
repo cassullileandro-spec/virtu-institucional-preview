@@ -119,7 +119,7 @@
 
     function canMove() {
       return cycle && visible && !manual && !document.hidden && !reducedMotion.matches &&
-        !track.matches(':hover, :focus-within');
+        !document.documentElement.classList.contains('virtu-scrolling') && !track.matches(':hover, :focus-within');
     }
 
     function advance(now) {
@@ -165,6 +165,8 @@
       track.addEventListener(event, () => requestAnimationFrame(sync));
     });
     document.addEventListener('visibilitychange', sync);
+    document.addEventListener('virtu:scroll-start', sync);
+    document.addEventListener('virtu:scroll-idle', sync);
     reducedMotion.addEventListener('change', () => { measure(); sync(); });
     new ResizeObserver(() => { measure(); sync(); }).observe(track);
     new IntersectionObserver(([entry]) => {

@@ -71,3 +71,6 @@
   html body main [data-virtu-motion="heading"][data-virtu-motion-state="waiting"] { translate:0 34px; }
   html body main [data-virtu-motion="image"][data-virtu-motion-state="waiting"] { opacity:.55; translate:0 16px; }
 }
+
+/* Continuous tracks only need compositor time when near the viewport. */
+[data-virtu-offscreen] { animation-play-state: paused !important; }

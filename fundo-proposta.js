@@ -196,177 +196,220 @@ void main(){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(replace);
   addEventListener('load', replace);
 
-  const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
-  if (!gl) return; // sem WebGL2: vermelho sólido da seção + símbolo estático suave
+  const isScrolling = () => document.documentElement.classList.contains('virtu-scrolling');
+  function initGL() {
+    const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
+    if (!gl) return; // sem WebGL2: vermelho sólido da seção + símbolo estático suave
 
-  const compile = (type, src) => {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
-    return sh;
-  };
-  const vs = compile(gl.VERTEX_SHADER, VERTEX), fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);
-  const program = gl.createProgram();
-  if (!vs || !fs || !program) return;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.bindAttribLocation(program, 0, 'aPosition');
-  gl.linkProgram(program);
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+      return sh;
+    };
+    const vs = compile(gl.VERTEX_SHADER, VERTEX), fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);
+    const program = gl.createProgram();
+    if (!vs || !fs || !program) return;
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.bindAttribLocation(program, 0, 'aPosition');
+    gl.linkProgram(program);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
-  box.prepend(canvas);
+    box.prepend(canvas);
 
-  const u = {};
-  ['uResolution', 'uTime', 'uClock', 'uAmplitude', 'uWaveScale', 'uWaveRatio', 'uSwell', 'uTurbulence', 'uHeight', 'uTilt', 'uZoom',
-    'uFogDepth', 'uBrightness', 'uGrain', 'uHorizon', 'uWave', 'uCrest', 'uBackground', 'uSun', 'uRelief', 'uSheen', 'uSteps', 'uStride', 'uMask', 'uLogo', 'uLogoOn', 'uLogoMin']
-    .forEach(n => { u[n] = gl.getUniformLocation(program, n); });
-  const vao = gl.createVertexArray();
-  gl.bindVertexArray(vao);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  gl.useProgram(program);
+    const u = {};
+    ['uResolution', 'uTime', 'uClock', 'uAmplitude', 'uWaveScale', 'uWaveRatio', 'uSwell', 'uTurbulence', 'uHeight', 'uTilt', 'uZoom',
+      'uFogDepth', 'uBrightness', 'uGrain', 'uHorizon', 'uWave', 'uCrest', 'uBackground', 'uSun', 'uRelief', 'uSheen', 'uSteps', 'uStride', 'uMask', 'uLogo', 'uLogoOn', 'uLogoMin']
+      .forEach(n => { u[n] = gl.getUniformLocation(program, n); });
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.useProgram(program);
 
-  // constantes (não mudam entre quadros)
-  const tilt = clamp(P.tilt, 10, 85) * Math.PI / 180, angle = P.lightAngle * Math.PI / 180, elevation = 0.52;
-  const slope = P.amplitude * ((P.waveScale / 7) * (1 + Math.abs(P.swell) / 20) + ((P.waveScale * P.waveRatio) / 3) * (1 + Math.abs(P.turbulence) / 23));
-  gl.uniform1f(u.uAmplitude, P.amplitude);
-  gl.uniform1f(u.uWaveScale, P.waveScale);
-  gl.uniform1f(u.uWaveRatio, P.waveRatio);
-  gl.uniform1f(u.uSwell, P.swell);
-  gl.uniform1f(u.uTurbulence, P.turbulence);
-  gl.uniform1f(u.uHeight, P.height);
-  gl.uniform1f(u.uTilt, tilt);
-  gl.uniform1f(u.uZoom, P.zoom);
-  gl.uniform1f(u.uFogDepth, P.fogDepth);
-  gl.uniform1f(u.uBrightness, P.brightness);
-  gl.uniform1f(u.uGrain, P.grain);
-  gl.uniform3fv(u.uHorizon, rgb(COLORS.horizon));
-  gl.uniform3fv(u.uWave, rgb(COLORS.wave));
-  gl.uniform3fv(u.uCrest, rgb(COLORS.crest));
-  gl.uniform3fv(u.uBackground, rgb(COLORS.background));
-  gl.uniform3f(u.uSun, Math.cos(elevation) * Math.cos(angle), Math.cos(elevation) * Math.sin(angle), Math.sin(elevation));
-  gl.uniform1f(u.uRelief, P.relief);
-  gl.uniform1f(u.uSheen, P.sheen);
-  gl.uniform1f(u.uStride, 0.9 / Math.max(1, slope / 1.5));
+    // constantes (não mudam entre quadros)
+    const tilt = clamp(P.tilt, 10, 85) * Math.PI / 180, angle = P.lightAngle * Math.PI / 180, elevation = 0.52;
+    const slope = P.amplitude * ((P.waveScale / 7) * (1 + Math.abs(P.swell) / 20) + ((P.waveScale * P.waveRatio) / 3) * (1 + Math.abs(P.turbulence) / 23));
+    gl.uniform1f(u.uAmplitude, P.amplitude);
+    gl.uniform1f(u.uWaveScale, P.waveScale);
+    gl.uniform1f(u.uWaveRatio, P.waveRatio);
+    gl.uniform1f(u.uSwell, P.swell);
+    gl.uniform1f(u.uTurbulence, P.turbulence);
+    gl.uniform1f(u.uHeight, P.height);
+    gl.uniform1f(u.uTilt, tilt);
+    gl.uniform1f(u.uZoom, P.zoom);
+    gl.uniform1f(u.uFogDepth, P.fogDepth);
+    gl.uniform1f(u.uBrightness, P.brightness);
+    gl.uniform1f(u.uGrain, P.grain);
+    gl.uniform3fv(u.uHorizon, rgb(COLORS.horizon));
+    gl.uniform3fv(u.uWave, rgb(COLORS.wave));
+    gl.uniform3fv(u.uCrest, rgb(COLORS.crest));
+    gl.uniform3fv(u.uBackground, rgb(COLORS.background));
+    gl.uniform3f(u.uSun, Math.cos(elevation) * Math.cos(angle), Math.cos(elevation) * Math.sin(angle), Math.sin(elevation));
+    gl.uniform1f(u.uRelief, P.relief);
+    gl.uniform1f(u.uSheen, P.sheen);
+    gl.uniform1f(u.uStride, 0.9 / Math.max(1, slope / 1.5));
 
-  // textura do símbolo: o SVG oficial rasterizado (512 px) vira máscara de alfa
-  const tex = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
-  gl.uniform1i(u.uMask, 0);
-  gl.uniform1f(u.uLogoMin, 0.34);
-  gl.uniform1f(u.uLogoOn, 0);
-  const symImg = new Image();
-  symImg.onload = () => {
-    if (st.dead) return;
-    // folga de 12% em cada lado (a ondulação desloca a amostra; sem folga o V e os floreios eram recortados na borda da textura)
-    const sw = 512, sh = Math.round(512 / SYM_AR), pw = Math.round(sw * SYM_PAD), ph = Math.round(sh * SYM_PAD);
-    const c = document.createElement('canvas');
-    c.width = sw + 2 * pw; c.height = sh + 2 * ph;
-    const cx = c.getContext('2d');
-    cx.imageSmoothingQuality = 'high';
-    cx.drawImage(symImg, pw, ph, sw, sh);
+    // textura do símbolo: o SVG oficial rasterizado (512 px) vira máscara de alfa
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    st.logoReady = true;
-    st.logoFade = reduceQuery.matches ? 1 : 0; // sem movimento: entra direto, sem fade
-    box.classList.add('ed-sim-gl'); // o shader soma o realce; o símbolo estático continua como piso visível
-    st.drawn = false;
-    if (st.cssW && (st.visible || reduceQuery.matches)) draw();
-  };
-  symImg.src = SYM_URI;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    gl.uniform1i(u.uMask, 0);
+    gl.uniform1f(u.uLogoMin, 0.34);
+    gl.uniform1f(u.uLogoOn, 0);
+    const symImg = new Image();
+    symImg.onload = () => {
+      if (st.dead) return;
+      // folga de 12% em cada lado (a ondulação desloca a amostra; sem folga o V e os floreios eram recortados na borda da textura)
+      const sw = 512, sh = Math.round(512 / SYM_AR), pw = Math.round(sw * SYM_PAD), ph = Math.round(sh * SYM_PAD);
+      const c = document.createElement('canvas');
+      c.width = sw + 2 * pw; c.height = sh + 2 * ph;
+      const cx = c.getContext('2d');
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(symImg, pw, ph, sw, sh);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      st.logoReady = true;
+      st.logoFade = reduceQuery.matches ? 1 : 0; // sem movimento: entra direto, sem fade
+      box.classList.add('ed-sim-gl'); // o shader soma o realce; o símbolo estático continua como piso visível
+      st.drawn = false;
+      if (st.cssW && st.visible && !isScrolling()) wake();
+    };
+    symImg.src = SYM_URI;
 
-  const st = {w: 0, h: 0, cssW: 0, cssH: 0, time: 0, clock: 0, last: 0, raf: 0, visible: false, scale: 1, slow: 0, frames: 0, dead: false, drawn: false, logoReady: false, logoFade: 0};
+    const st = {w: 0, h: 0, cssW: 0, cssH: 0, time: 0, clock: 0, last: 0, lastDraw: 0, raf: 0, visible: false, scale: 1, slow: 0, frames: 0, dead: false, drawn: false, logoReady: false, logoFade: 0};
 
-  const fit = () => {
-    const mobile = mobileQuery.matches;
-    const ratio = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5) * st.scale;
-    const w = Math.max(1, Math.round(st.cssW * ratio)), h = Math.max(1, Math.round(st.cssH * ratio));
-    if (w === st.w && h === st.h) return;
-    st.w = w; st.h = h; canvas.width = w; canvas.height = h;
-  };
-  const draw = () => {
-    fit();
-    gl.viewport(0, 0, st.w, st.h);
-    gl.uniform2f(u.uResolution, st.w, st.h);
-    gl.uniform1f(u.uTime, st.time);
-    gl.uniform1f(u.uClock, st.clock);
-    const r = st.w / Math.max(1, st.cssW);
-    gl.uniform1f(u.uLogoOn, st.logoReady && logo.on ? st.logoFade : 0);
-    const px = logo.w * SYM_PAD, py = logo.h * SYM_PAD; // a área do shader inclui a folga
-    gl.uniform4f(u.uLogo, (logo.x - px) * r, (logo.y - py) * r, (logo.w + 2 * px) * r, (logo.h + 2 * py) * r);
-    gl.uniform1f(u.uSteps, mobileQuery.matches ? 56 : 84); // 'low' no celular, 'medium' no desktop
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    st.drawn = true;
-  };
-  const animating = () => st.visible && !document.hidden && !reduceQuery.matches && !st.dead;
+    const fit = () => {
+      const mobile = mobileQuery.matches;
+      const pixelBudget = mobile ? 150000 : 360000;
+      const ratio = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5,
+        Math.sqrt(pixelBudget / Math.max(1, st.cssW * st.cssH))) * st.scale;
+      const w = Math.max(1, Math.round(st.cssW * ratio)), h = Math.max(1, Math.round(st.cssH * ratio));
+      if (w === st.w && h === st.h) return;
+      st.w = w; st.h = h; canvas.width = w; canvas.height = h; st.drawn = false;
+    };
+    const draw = () => {
+      fit();
+      gl.viewport(0, 0, st.w, st.h);
+      gl.uniform2f(u.uResolution, st.w, st.h);
+      gl.uniform1f(u.uTime, st.time);
+      gl.uniform1f(u.uClock, st.clock);
+      const r = st.w / Math.max(1, st.cssW);
+      gl.uniform1f(u.uLogoOn, st.logoReady && logo.on ? st.logoFade : 0);
+      const px = logo.w * SYM_PAD, py = logo.h * SYM_PAD; // a área do shader inclui a folga
+      gl.uniform4f(u.uLogo, (logo.x - px) * r, (logo.y - py) * r, (logo.w + 2 * px) * r, (logo.h + 2 * py) * r);
+      gl.uniform1f(u.uSteps, mobileQuery.matches ? 48 : 64); // 'low' no celular, 'medium' no desktop
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      st.drawn = true;
+    };
+    const animating = () => st.visible && !document.hidden && !reduceQuery.matches && !st.dead && !isScrolling();
 
-  const tick = now => {
-    st.raf = 0;
-    if (!animating()) return;
-    const rawDt = st.last ? (now - st.last) / 1000 : 0;
-    const dt = Math.min(rawDt, 0.1);
-    st.last = now;
-    st.clock += dt;
-    st.time += dt * P.speed;
-    if (st.logoReady && st.logoFade < 1) st.logoFade = Math.min(1, st.logoFade + dt / 0.5); // fade curto (0,5 s) do realce do símbolo
-    st.raf = requestAnimationFrame(tick);
-    draw();
-    // qualidade adaptativa: se o aparelho não sustenta ~30 fps (quadro > 36 ms por ~1,5 s), reduz a resolução; no piso, congela
-    if (rawDt > 0) {
-      st.frames += 1;
-      if (st.frames > 20) {
-        st.slow = rawDt > 0.036 ? st.slow + 1 : Math.max(0, st.slow - 1);
-        if (st.slow > 45) {
-          st.slow = 0; st.frames = 0;
-          if (st.scale > 0.55) st.scale = Math.max(0.5, st.scale * 0.8);
-          else st.dead = true; // não sustenta nem no piso: fica o último quadro parado
+    const tick = now => {
+      st.raf = 0;
+      if (!animating()) return;
+      const rawDt = st.last ? (now - st.last) / 1000 : 0;
+      const dt = Math.min(rawDt, 0.1);
+      st.last = now;
+      st.clock += dt;
+      st.time += dt * P.speed;
+      if (st.logoReady && st.logoFade < 1) st.logoFade = Math.min(1, st.logoFade + dt / 0.5); // fade curto (0,5 s) do realce do símbolo
+      st.raf = requestAnimationFrame(tick);
+      if (!st.drawn || now - st.lastDraw >= 31) {
+        st.lastDraw = now;
+        draw();
+      }
+      // qualidade adaptativa: se o aparelho não sustenta ~30 fps (quadro > 36 ms por ~1,5 s), reduz a resolução; no piso, congela
+      if (rawDt > 0) {
+        st.frames += 1;
+        if (st.frames > 8) {
+          st.slow = rawDt > 0.036 ? st.slow + 1 : Math.max(0, st.slow - 1);
+          if (st.slow > 14) {
+            st.slow = 0; st.frames = 0;
+            if (st.scale > 0.55) st.scale = Math.max(0.5, st.scale * 0.8);
+            else st.dead = true; // não sustenta nem no piso: fica o último quadro parado
+          }
         }
       }
-    }
-  };
-  const wake = () => {
-    if (reduceQuery.matches || st.dead) { if (st.visible && !st.drawn) { st.cssW && draw(); } return; }
-    if (st.raf || !animating()) return;
-    st.last = 0;
-    st.raf = requestAnimationFrame(tick);
-  };
-  const measure = () => {
-    if (!canvas.isConnected) return;
-    st.cssW = box.clientWidth; st.cssH = box.clientHeight;
-    if (st.cssW && st.cssH) { fit(); if (!animating() || reduceQuery.matches) { st.drawn = false; if (st.visible || reduceQuery.matches) draw(); } wake(); }
-  };
+    };
+    const wake = () => {
+      if (isScrolling() || document.hidden) return;
+      if (reduceQuery.matches || st.dead) { if (st.visible && !st.drawn) { st.cssW && draw(); } return; }
+      if (st.raf || !animating()) return;
+      st.last = 0;
+      st.lastDraw = 0;
+      st.raf = requestAnimationFrame(tick);
+    };
+    const measure = () => {
+      if (!canvas.isConnected) return;
+      st.cssW = box.clientWidth; st.cssH = box.clientHeight;
+      if (st.cssW && st.cssH) { fit(); wake(); }
+    };
 
-  new IntersectionObserver(es => { st.visible = es.some(e => e.isIntersecting); if (st.visible && !st.drawn && st.cssW) draw(); wake(); }, {rootMargin: '120px'}).observe(section);
-  onBoxResize = measure;
-  document.addEventListener('visibilitychange', wake);
-  reduceQuery.addEventListener('change', () => {
-    if (!canvas.isConnected) return;
-    if (!reduceQuery.matches) { st.dead = false; st.scale = 1; st.frames = 0; }
-    wake();
-    if (reduceQuery.matches && st.cssW) draw();
+    new IntersectionObserver(es => { st.visible = es.some(e => e.isIntersecting); wake(); }, {rootMargin: '0px'}).observe(section);
+    onBoxResize = measure;
+    document.addEventListener('visibilitychange', wake);
+    document.addEventListener('virtu:scroll-start', () => {
+      cancelAnimationFrame(st.raf);
+      st.raf = 0;
+      st.last = 0;
+    });
+    document.addEventListener('virtu:scroll-idle', wake);
+    reduceQuery.addEventListener('change', () => {
+      if (!canvas.isConnected) return;
+      if (!reduceQuery.matches) { st.dead = false; st.scale = 1; st.frames = 0; }
+      wake();
+      if (reduceQuery.matches && st.cssW && st.visible && !isScrolling()) draw();
+    });
+    mobileQuery.addEventListener('change', () => { st.scale = 1; st.frames = 0; measure(); });
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      st.dead = true;
+      st.drawn = true;
+      onBoxResize = null;
+      cancelAnimationFrame(st.raf);
+      canvas.remove();
+      box.classList.remove('ed-sim-gl');
+    });
+    measure();
+  }
+
+  // Compile the shader only when the form is on screen and scrolling has settled.
+  let visible = false;
+  let scheduled = false;
+  let started = false;
+  const attempt = () => {
+    if (started || scheduled || !visible || document.hidden || isScrolling()) return;
+    scheduled = true;
+    const begin = () => {
+      scheduled = false;
+      if (started || !visible || document.hidden || isScrolling()) return;
+      started = true;
+      initObserver.disconnect();
+      document.removeEventListener('virtu:scroll-idle', attempt);
+      document.removeEventListener('visibilitychange', attempt);
+      initGL();
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(begin, {timeout:350});
+    else setTimeout(begin, 80);
+  };
+  const initObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    attempt();
   });
-  mobileQuery.addEventListener('change', () => { st.scale = 1; st.frames = 0; measure(); });
-  canvas.addEventListener('webglcontextlost', e => {
-    e.preventDefault();
-    st.dead = true;
-    st.drawn = true;
-    onBoxResize = null;
-    cancelAnimationFrame(st.raf);
-    canvas.remove();
-    box.classList.remove('ed-sim-gl');
-  });
-  measure();
+  initObserver.observe(section);
+  document.addEventListener('virtu:scroll-idle', attempt);
+  document.addEventListener('visibilitychange', attempt);
 })();

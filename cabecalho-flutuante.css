@@ -117,3 +117,12 @@ body:has(.site-header--floating) .menu-dialog {
     backdrop-filter: none;
   }
 }
+
+/* Keep the floating glass legible while reducing the blur cost during scrolling. */
+@media (prefers-reduced-transparency: no-preference) {
+  html.virtu-scrolling body .site-header.site-header--floating:has(> .site-header-nav) {
+    -webkit-backdrop-filter: blur(4px) saturate(1.08) !important;
+    backdrop-filter: blur(4px) saturate(1.08) !important;
+    background: linear-gradient(155deg, #352424df, #251a1ad3) !important;
+  }
+}

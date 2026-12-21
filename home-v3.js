@@ -177,7 +177,9 @@
     const copy = group.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     track.append(copy);
-    return {row, track, group, x: 0, dir};
+    const state = {row, track, group, x: 0, dir, loop: group.offsetWidth};
+    new ResizeObserver(() => { state.loop = group.offsetWidth; }).observe(group);
+    return state;
   };
   const buildStrip = () => {
     // celular: segunda linha em sentido oposto, com as mesmas fotos começando em outro ponto
@@ -203,7 +205,8 @@
     const pxPerSecond = (mobileMatch.matches ? 33 : 60) * (1 + speedBoost); // celular: ~45% mais lento
     rows.forEach(r => {
       if (r.row.classList.contains('ed-strip-row-2') && !mobileMatch.matches) return;
-      const loop = r.group.getBoundingClientRect().width || r.group.offsetWidth;
+      const loop = r.loop;
+      if (!loop) return;
       r.x = (r.x + (-r.dir) * smoothDir * pxPerSecond * dt) % loop;
       r.track.style.transform = `translate3d(${r.x - (r.x > 0 ? loop : 0)}px,0,0)`;
     });

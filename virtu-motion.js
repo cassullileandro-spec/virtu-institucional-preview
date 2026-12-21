@@ -12,6 +12,42 @@
   let observer;
   const seen = new WeakSet();
 
+  const root = document.documentElement;
+  let lastY = window.scrollY;
+  let idleTimer;
+  function markScrolling() {
+    if (!root.classList.contains('virtu-scrolling')) {
+      root.classList.add('virtu-scrolling');
+      document.dispatchEvent(new Event('virtu:scroll-start'));
+    }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      root.classList.remove('virtu-scrolling');
+      document.dispatchEvent(new Event('virtu:scroll-idle'));
+    }, 240);
+  }
+  addEventListener('scroll', () => {
+    if (scrollY === lastY) return;
+    lastY = scrollY;
+    markScrolling();
+  }, {passive:true});
+  addEventListener('wheel', event => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) markScrolling();
+  }, {passive:true});
+  addEventListener('touchmove', markScrolling, {passive:true});
+
+  function registerMarquees() {
+    if (!('IntersectionObserver' in window)) return;
+    const tracks = document.querySelectorAll('.home-clients-track,.sh-photo-track,.phd-gallery-track,.vg-gallery-track,.mt-gallery-track,.ed-photo-track');
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(({target,isIntersecting}) => target.toggleAttribute('data-virtu-offscreen', !isIntersecting));
+    }, {rootMargin:'100px'});
+    tracks.forEach(track => {
+      track.setAttribute('data-virtu-offscreen','');
+      visibility.observe(track);
+    });
+  }
+
   const enabled = () => !reduced.matches && !review && typeof Element.prototype.animate === 'function';
 
   function play(element, frames, options) {
@@ -212,5 +248,5 @@
     const element = event.target.closest('[data-virtu-motion-state="waiting"],[data-virtu-motion-state="running"]');
     if (element) settle(element);
   });
-  document.addEventListener('DOMContentLoaded', registerMotion, {once:true});
+  document.addEventListener('DOMContentLoaded', () => { registerMarquees(); registerMotion(); }, {once:true});
 })();
