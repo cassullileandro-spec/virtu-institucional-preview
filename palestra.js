@@ -4,6 +4,14 @@
 (() => {
   const page = document.querySelector('.palestra-page');
   if (!page) return;
+
+  const tema = page.querySelector('#contato #theme');
+  if (tema) {
+    page.querySelectorAll('a[data-palestra-tema]').forEach(link => {
+      link.addEventListener('click', () => { tema.value = link.dataset.palestraTema; });
+    });
+  }
+
   const MOV = {
     SUBIDA_PX: 24, BLOCO_MS: 600, BLOCO_ENTRA_EM: 'top 85%',
     HERO_FOTO_MS: 1400, HERO_LINHA_MS: 700, HERO_ATRASO_MS: 90,
@@ -13,28 +21,64 @@
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const heroVideo = page.querySelector('#palestras-video');
+  if (heroVideo) {
+    const frame = heroVideo.closest('.pal-capa--video');
+    const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
+    let visible = false;
+
+    const syncVideo = () => {
+      if (!visible || document.hidden || reduce.matches) {
+        heroVideo.pause();
+        if (reduce.matches) frame.classList.remove('tem-video');
+        return;
+      }
+      const source = portrait.matches ? heroVideo.dataset.mobile : heroVideo.dataset.desktop;
+      if (heroVideo.getAttribute('src') !== source) {
+        frame.classList.remove('tem-video');
+        heroVideo.src = source;
+      }
+      heroVideo.play().catch(() => frame.classList.remove('tem-video'));
+    };
+
+    heroVideo.muted = true;
+    heroVideo.addEventListener('playing', () => {
+      const revealFrame = () => { if (!heroVideo.paused && heroVideo.readyState >= 2) frame.classList.add('tem-video'); };
+      if (heroVideo.requestVideoFrameCallback) heroVideo.requestVideoFrameCallback(revealFrame);
+      else revealFrame();
+    });
+    heroVideo.addEventListener('error', () => frame.classList.remove('tem-video'));
+    portrait.addEventListener('change', syncVideo);
+    reduce.addEventListener('change', syncVideo);
+    document.addEventListener('visibilitychange', syncVideo);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncVideo();
+      }, { threshold: 0.15 }).observe(frame);
+    } else {
+      visible = true;
+      syncVideo();
+    }
+  }
+
   if (hasGsap) {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       const ease = 'cubic-bezier(.2,.7,.2,1)';
       const once = (trigger, vars, start = MOV.BLOCO_ENTRA_EM) => { vars.scrollTrigger = {trigger, start, once: true}; return vars; };
       // hero composto: texto entra em sequência (voltar, chamada, título, parágrafos, botão); palavra gigante e figuras surgem em fade; painéis (Cinco) sobem em cascata
-      const heroText = ['.pl-hero .pl-voltar', '.pl-hero .pl-eyebrow', '.pl-hero h1', '.pl-hero .pl-lead2', '.pl-hero .pl-p2', '.pl-hero .sb-btn'].map(s => page.querySelector(s)).filter(Boolean);
       const heroCena = [...page.querySelectorAll('.pl-hero .pl-cena .vx-palavra, .pl-hero .pl-cena .vx-figura, .pl-hero .pl-plateia')];
       const paineis = [...page.querySelectorAll('.pl-hero .pl-painel')];
-      gsap.set(heroText, {y: MOV.SUBIDA_PX, opacity: 0});
       gsap.set(heroCena, {opacity: 0});
       gsap.set(paineis, {y: MOV.SUBIDA_PX * 1.5, opacity: 0});
       const intro = gsap.timeline({paused: true, defaults: {ease}});
       intro.to(heroCena, {opacity: 1, duration: MOV.HERO_FOTO_MS / 1000, ease: 'power2.out', stagger: .12}, 0);
-      heroText.forEach((el, i) => intro.to(el, {y: 0, opacity: 1, duration: MOV.HERO_LINHA_MS / 1000}, .2 + i * MOV.HERO_ATRASO_MS / 1000));
       paineis.forEach((el, i) => intro.to(el, {y: 0, opacity: 1, duration: MOV.HERO_LINHA_MS / 1000}, .7 + i * .12));
       Promise.resolve(document.fonts.ready).then(() => intro.play());
       // blocos de texto e itens: sobem 24 px com fade, uma vez
-      const blocks = gsap.utils.toArray('[data-rv]');
-      blocks.forEach(el => { gsap.set(el, {y: MOV.SUBIDA_PX, opacity: 0}); gsap.to(el, once(el, {y: 0, opacity: 1, duration: MOV.BLOCO_MS / 1000, ease, onComplete: () => gsap.set(el, {clearProps: 'transform,opacity'})})); });
       const midia = page.querySelector('.pl-midia');
       if (midia) { gsap.set(midia, {y: MOV.SUBIDA_PX, opacity: 0}); gsap.to(midia, once(midia, {y: 0, opacity: 1, duration: MOV.BLOCO_MS / 1000, ease, onComplete: () => gsap.set(midia, {clearProps: 'transform,opacity'})}, 'top 85%')); }
-      return () => { intro.kill(); gsap.set([heroText, heroCena, paineis, blocks, midia].flat().filter(Boolean), {clearProps: 'all'}); };
+      return () => { intro.kill(); gsap.set([heroCena, paineis, midia].flat().filter(Boolean), {clearProps: 'all'}); };
     });
   }
 

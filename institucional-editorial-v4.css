@@ -1,0 +1,213 @@
+/* Institutional editorial study — integrated hero artwork and documentary photography. */
+.editorial-institutional .vi-art-hero {
+  min-height: clamp(720px, 90svh, 980px);
+  isolation: isolate;
+}
+.editorial-institutional .vi-art-hero .vi-hero-media img {
+  object-position: center center;
+  object-fit: cover;
+}
+.editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-shade {
+  background: linear-gradient(90deg, #251716a8 0%, #25171675 30%, #25171635 43%, transparent 66%);
+}
+.editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-copy { max-width: 660px; }
+.editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-grid { padding-block: 126px 84px; }
+.editorial-institutional .vi-hero--career.vi-art-hero {
+  background: #eee4d8;
+  color: var(--vi-ink);
+}
+.editorial-institutional .vi-career-hero-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #f7eee7e8 0%, #f7eee7c4 30%, #f7eee780 41%, transparent 65%);
+}
+.editorial-institutional .vi-hero--career.vi-art-hero .vi-career-grid {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: inherit;
+  padding-block: 126px 84px;
+}
+.editorial-institutional .vi-hero--career.vi-art-hero .vi-hero-copy { max-width: 650px; }
+.editorial-institutional .vi-hero--career.vi-art-hero .vi-hero-copy > p.t-body-lg { max-width: 510px; }
+.editorial-institutional .vi-hero--speaker.vi-art-hero { min-height: clamp(780px, 100svh, 980px); }
+.editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-shade { background: linear-gradient(90deg,#20171533 0%,transparent 52%); }
+.editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-portrait {
+  right: 3%;
+  top: 96px;
+  width: min(57%, calc((clamp(780px, 100svh, 980px) - 96px) * .8));
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 89%, transparent), linear-gradient(180deg, transparent, #000 4%);
+  mask-composite: intersect;
+}
+.editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-portrait img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-grid::after { display: none; }
+
+/* A Virtù: a calm editorial introduction, followed by an unframed photographic ribbon. */
+.editorial-institutional .vi-manifesto { background: var(--vi-paper); }
+.editorial-institutional .vi-manifesto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--virtu-gap-column);
+}
+.editorial-institutional .vi-manifesto-grid > .vi-copy h2 { max-width: 22ch; }
+.editorial-institutional .vi-manifesto-grid > .vi-copy:first-child { align-self: start; }
+.editorial-institutional .vi-manifesto-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr) minmax(0, 1fr);
+  gap: 0;
+  margin-top: clamp(40px, 5vw, 72px);
+  height: clamp(320px, 31vw, 510px);
+  overflow: hidden;
+}
+.editorial-institutional .vi-manifesto-photo { margin: 0;min-width:0;height: 100%;overflow: hidden; }
+.editorial-institutional .vi-manifesto-photo img {
+  display: block;
+  width: 100%;height: 100%;object-fit: cover;object-position: center;
+  filter: saturate(.78) sepia(.13) contrast(.97);
+}
+.editorial-institutional .vi-manifesto-photo--lead img { object-position: 55% 28%; }
+.editorial-institutional .vi-manifesto-photo:nth-child(2) img { object-position: 55% 23%; }
+.editorial-institutional .vi-manifesto-photo:nth-child(3) img { object-position: 57% center; }
+.editorial-institutional .vi-method-text {
+  position: relative;
+  padding-block: var(--space-section-y);
+  background: #352424;
+  isolation: isolate;
+}
+.editorial-institutional .vi-method-text::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg,#352424f5 5%,#352424e6 42%,#352424a8 100%), url("assets/institucional-editorial/virtu-escultura-desktop.png") center/cover;
+}
+.editorial-institutional .vi-method-text-grid .vi-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--virtu-gap-column);
+  row-gap: 20px;
+  align-items: start;
+  padding: 0;
+}
+.editorial-institutional .vi-method-text-grid h2 {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  max-width: 17ch;
+  align-self: center;
+  color: var(--vi-gold);
+}
+.editorial-institutional .vi-method-text-grid .vi-copy > p { grid-column: 2; }
+.editorial-institutional .vi-company-intro ~ #trabalhamos .vi-feature,
+.editorial-institutional .vi-company-intro ~ #jornadas .vi-feature {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.editorial-institutional .vi-company-intro ~ #trabalhamos .vi-feature-copy,
+.editorial-institutional .vi-company-intro ~ #jornadas .vi-feature-copy {
+  padding: 24px 0 0;
+  border-radius: 0;
+}
+.editorial-institutional .vi-company-intro ~ #trabalhamos .vi-feature-photo { aspect-ratio: 4/4.15; }
+@media(min-width:1001px){.editorial-institutional .vi-company-intro ~ #trabalhamos .vi-feature-copy h3{min-height:calc(2 * var(--typography-lh-h3));}}
+.editorial-institutional .vi-company-intro ~ #jornadas .vi-feature-photo { aspect-ratio: 1920/900; }
+.editorial-institutional .vi-company-intro ~ #jornadas .vi-feature-photo img { object-fit: contain;filter: none; }
+.editorial-institutional .vi-mission-editorial .vi-mission-grid { gap: 0; }
+.editorial-institutional .vi-mission-editorial .vi-mission-panel { border-radius: 0; }
+.editorial-institutional .vi-mission-editorial .vi-mission-panel--red { background: #8e2323; }
+.editorial-institutional .vi-mission-editorial .vi-mission-panel--red .vi-mission-material { opacity: .55; }
+.editorial-institutional .vi-mission-editorial .vi-mission-panel--red::after { background: linear-gradient(0deg,#4d191ae3,#78232636); }
+.editorial-institutional .vi-mission-editorial .vi-mission-panel--photo::after { background: linear-gradient(0deg,#291b19ed 3%,#291b19b0 55%,#291b1924 100%); }
+
+/* Veridiana: original stage footage, legible numbers, and the authentic speaker photo. */
+.editorial-institutional .vi-stats-film {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  min-height: clamp(300px, 38svh, 430px);
+  overflow: hidden;
+  background: #352424 url("assets/video/palestras-palco-desktop.webp") center/cover no-repeat;
+}
+.editorial-institutional .vi-stats-video,
+.editorial-institutional .vi-stats-film-shade { position:absolute;inset:0;width:100%;height:100%;z-index:-1; }
+.editorial-institutional .vi-stats-video { object-fit:cover;object-position:center;filter:saturate(.72) sepia(.1); }
+.editorial-institutional .vi-stats-film-shade { background:linear-gradient(90deg,#291b19e8,#291b19bd); }
+.editorial-institutional .vi-stats-film .vi-stats-grid { padding-block: 48px; }
+.editorial-institutional .vi-stats-film .vi-stats-grid > div { padding-block: 28px; }
+.editorial-institutional .vi-stats-film .vi-stats-grid dd { max-width: 26ch; }
+.editorial-institutional .vi-biography-intro .vi-portrait-layer { padding:0; }
+.editorial-institutional .vi-biography-intro .vi-portrait-layer::before { display:none; }
+.editorial-institutional .vi-biography-intro .vi-photo--studio { border-radius:0;max-width:100%;aspect-ratio: 4/4.45; }
+.editorial-institutional .vi-biography-intro .vi-photo--studio img { object-position:center 23%; }
+.editorial-institutional .vi-quote-editorial { background:#352424;min-height:0; }
+.editorial-institutional .vi-quote-editorial .vi-quote-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--virtu-gap-column);
+  padding:0;
+  min-height: 560px;
+}
+.editorial-institutional .vi-quote-editorial .vi-copy {
+  align-self:center;
+  padding-block: var(--space-section-y);
+}
+.editorial-institutional .vi-quote-editorial .vi-quote-grid h2 { color:var(--vi-gold); }
+html body.editorial-institutional main .vi-quote-editorial blockquote { font-family:var(--font-heading);font-size:var(--typography-size-h2)!important;line-height:var(--typography-lh-h2)!important; }
+.editorial-institutional .vi-quote-editorial-image { position:relative;margin:0;min-width:0;min-height:430px;align-self:stretch;overflow:hidden; }
+.editorial-institutional .vi-quote-editorial-image img { display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:saturate(.87) sepia(.08); }
+
+/* Careers: documentary visual pacing with one purposeful photographic anchor per section. */
+.editorial-institutional .vi-culture-editorial { background:var(--vi-paper);color:var(--vi-ink);padding-block:var(--space-section-y); }
+.editorial-institutional .vi-culture-editorial .vi-copy { padding:0; }
+.editorial-institutional .vi-culture-editorial .vi-button--glass { color:var(--vi-ink);background:#f7eee77d;border-color:color-mix(in srgb, var(--vi-rule) var(--virtu-border-opacity, 55%), transparent); }
+.editorial-institutional .vi-culture-editorial .vi-button--glass:hover { color:var(--vi-paper);background:var(--vi-ink); }
+.editorial-institutional .vi-culture-editorial .vi-culture-picture { min-height:0;aspect-ratio: 5/4; }
+.editorial-institutional .vi-culture-editorial .vi-culture-picture::after { display:none; }
+.editorial-institutional .vi-career-application-image { margin:0;position:relative;min-width:0;aspect-ratio: 5/4;overflow:hidden; }
+.editorial-institutional .vi-career-application-image img { position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;filter:saturate(.78) sepia(.13); }
+
+@media(max-width:1000px){
+ .editorial-institutional .vi-manifesto-grid { grid-template-columns:1fr;gap:var(--virtu-gap-column); }
+ .editorial-institutional .vi-culture-editorial .vi-split { row-gap:var(--virtu-gap-column); }
+ .editorial-institutional .vi-method-text-grid .vi-copy { grid-template-columns:1fr;gap:var(--virtu-gap-content); }
+ .editorial-institutional .vi-method-text-grid .vi-copy > :is(h2,p) { grid-column:1;grid-row:auto;max-width:none; }
+ .editorial-institutional .vi-manifesto-photos { height:clamp(280px,42vw,400px); }
+ .editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-portrait { width:51%;right:0; }
+ .editorial-institutional .vi-quote-editorial .vi-quote-grid { grid-template-columns:1fr;gap:0; }
+ .editorial-institutional .vi-quote-editorial-image { min-height:0;aspect-ratio: 16/10; }
+ .editorial-institutional .vi-quote-editorial .vi-copy { padding-block:var(--space-section-y); }
+}
+@media(max-width:700px){
+ .editorial-institutional .vi-art-hero { min-height:max(760px,94svh); }
+ .editorial-institutional .vi-art-hero .vi-hero-media img { object-position:center top; }
+ .editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-shade { background:linear-gradient(0deg,#251716eb 0%,#251716b0 47%,transparent 70%); }
+ .editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-grid { padding:405px 0 52px; }
+ .editorial-institutional .vi-hero--career.vi-art-hero .vi-career-grid { grid-template-columns:1fr;padding:380px 0 56px;align-items:end; }
+ .editorial-institutional .vi-hero--career.vi-art-hero .vi-hero-copy { grid-row:1; }
+ .editorial-institutional .vi-career-hero-shade { background:linear-gradient(0deg,#f7eee7f7 0%,#f7eee780 34%,transparent 60%); }
+ .editorial-institutional .vi-hero--speaker.vi-art-hero { min-height:0; }
+ .editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-portrait { top:auto;right:auto;width:100%;height:auto;aspect-ratio:4/4.05;margin-top:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+ .editorial-institutional .vi-hero--speaker.vi-art-hero .vi-speaker-portrait img { object-fit:cover;object-position:center top; }
+ .editorial-institutional .vi-manifesto-photos { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:minmax(0,1fr) minmax(0,.64fr);height:440px; }
+ .editorial-institutional .vi-manifesto-photo--lead { grid-column:1/-1; }
+ .editorial-institutional .vi-manifesto-photo--lead img { object-position:center 13%; }
+ .editorial-institutional .vi-manifesto-photo:nth-child(2) img { object-position:center 38%; }
+ .editorial-institutional .vi-mission-editorial .vi-mission-panel { min-height:350px; }
+ .editorial-institutional .vi-company-intro ~ #trabalhamos .vi-feature-photo { aspect-ratio:16/10; }
+ .editorial-institutional .vi-stats-film { min-height:340px; }
+ .editorial-institutional .vi-stats-film .vi-stats-grid { padding-block:24px; }
+ .editorial-institutional .vi-stats-film .vi-stats-grid > div { padding-block:18px; }
+ .editorial-institutional .vi-quote-editorial .vi-quote-grid { min-height:0; }
+ .editorial-institutional .vi-quote-editorial .vi-copy { grid-row:1; }
+ .editorial-institutional .vi-quote-editorial-image { grid-row:2;aspect-ratio:4/3; }
+ .editorial-institutional .vi-culture-editorial .vi-copy { padding:0; }
+ .editorial-institutional .vi-culture-editorial .vi-culture-picture { aspect-ratio: 4/3; }
+}
+@media(max-width:360px){
+ .editorial-institutional .vi-hero--company.vi-art-hero .vi-hero-grid,.editorial-institutional .vi-hero--career.vi-art-hero .vi-career-grid { padding-top:320px; }
+}
+@media(prefers-reduced-motion:reduce){.editorial-institutional .vi-stats-video { display:none; }}

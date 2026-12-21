@@ -18,22 +18,33 @@ function openDialog(dialog, trigger) {
   lastFocus = trigger || document.activeElement;
   dialog.showModal();
   if (dialog === menu) menuToggle.setAttribute('aria-expanded', 'true');
-  if (!reduced.matches && window.gsap) gsap.fromTo(dialog, {autoAlpha: 0, y: 18}, {autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out'});
+  if (window.VirtuMotion) window.VirtuMotion.openDialog(dialog, dialog === menu);
+  else if (!reduced.matches && window.gsap) gsap.fromTo(dialog, {autoAlpha: 0, y: 18}, {autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out'});
 }
-function closeDialog(dialog) {
-  dialog.close();
+function closeDialog(dialog, animate = true) {
+  if (animate && window.VirtuMotion) window.VirtuMotion.closeDialog(dialog, dialog === menu);
+  else {
+    window.VirtuMotion?.cancelDialog(dialog);
+    dialog.close();
+  }
 }
 $$('dialog').forEach(dialog => {
   $$('[data-close]', dialog).forEach(button => button.addEventListener('click', () => closeDialog(dialog)));
   dialog.addEventListener('click', e => { if(e.target === dialog && dialog !== menu) {const r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) closeDialog(dialog);}});
+  dialog.addEventListener('cancel', event => {
+    if (!window.VirtuMotion) return;
+    event.preventDefault();
+    closeDialog(dialog);
+  });
   dialog.addEventListener('close', () => {
+    window.VirtuMotion?.cancelDialog(dialog);
     if(dialog === menu) menuToggle.setAttribute('aria-expanded', 'false');
     if(dialog === videoDialog) video.pause();
     lastFocus?.focus({preventScroll: true});
   });
 });
 menuToggle?.addEventListener('click', () => openDialog(menu, menuToggle));
-menu && $$('a[href^="#"]', menu).forEach(link => link.addEventListener('click', () => closeDialog(menu)));
+menu && $$('a[href^="#"]', menu).forEach(link => link.addEventListener('click', () => closeDialog(menu, false)));
 $$('[data-contact]').forEach(button => button.addEventListener('click', () => {
   const subject = button.dataset.contact;
   $('#interest').value = subject || 'Conversar sobre minha empresa';
@@ -97,15 +108,9 @@ if(window.gsap && window.ScrollTrigger && !gridReview) {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     if(!document.body.classList.contains('internal') && !document.body.classList.contains('home-editorial')) {
     const intro = gsap.timeline({defaults: {ease: 'power3.out'}});
-    intro.from('.cover-portrait', {scale: 1.035, duration: 1.8})
-      .from('.cover-heading h1 > *', {yPercent: 110, duration: 1.15, stagger: .12}, .2)
-      .from('.cover-copy', {autoAlpha: 0, y: 20, duration: .8}, .65);
+    intro.from('.cover-portrait', {scale: 1.035, duration: 1.8});
     // Different motion serves different content: editorial text, photo reveals and a film parallax.
-    gsap.from('.statement', {y: 35, autoAlpha: 0, duration: 1.05, scrollTrigger: {trigger: '.statement', start: 'top 92%', once: true}});
     $$('.reveal-image').forEach(frame => gsap.from($('img', frame), {scale: 1.09, duration: 1.5, ease: 'power2.out', scrollTrigger: {trigger: frame, start: 'top 85%', once: true}}));
-    gsap.from('.journey summary', {autoAlpha: 0, y: 15, duration: .65, stagger: .08, scrollTrigger: {trigger: '.journeys-list', start: 'top 85%', once: true}});
-    gsap.from('.quote-layout blockquote', {autoAlpha: 0, y: 25, duration: .9, scrollTrigger: {trigger: '.testimonial', start: 'top 75%', once: true}});
-    gsap.from('.contact h2', {y: 35, autoAlpha: 0, duration: 1, scrollTrigger: {trigger: '.contact', start: 'top 70%', once: true}});
     }
   });
   mm.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)', () => {

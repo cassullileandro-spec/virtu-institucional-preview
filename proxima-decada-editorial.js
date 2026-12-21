@@ -3,60 +3,15 @@
   const home = document.querySelector('.editorial-home');
   if (!home) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const heroFilm = home.querySelector('.ed-hero-film');
-  let heroVisible = true;
-  // Sem botão de pausa: o vídeo do hero toca sozinho; para só com prefers-reduced-motion, aba oculta ou hero fora da tela.
-  const syncHero = () => {
-    const paused = motion.matches || document.hidden || !heroVisible;
-    if (paused) heroFilm.pause();
-    else heroFilm.play().catch(() => {});
-  };
-  // Native autoplay can start after the observer has already paused an off-screen film.
-  heroFilm.addEventListener('play', syncHero);
-  motion.addEventListener('change', syncHero);
-  document.addEventListener('visibilitychange', syncHero);
-  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncHero(); }).observe(home.querySelector('.ed-opening'));
-  syncHero();
-
-  const signature = home.querySelector('.ed-signature');
-  let syncSignature = () => {};
-  new IntersectionObserver(([entry]) => {
-    signature.classList.toggle('is-visible', entry.isIntersecting);
-    syncSignature();
-  }).observe(signature);
-  document.addEventListener('visibilitychange', () => {
-    signature.classList.toggle('is-hidden', document.hidden);
-    syncSignature();
-  });
-
-  const film = home.querySelector('.ed-film-frame video');
-  const play = home.querySelector('.ed-play') || document.createElement('button'); // A Próxima Década: a página não tem o botão de som
-  let manualFilm = false, previewPlayed = false;
-  // O botão de som existe enquanto o vídeo estiver mudo ou parado; com som ligado ele vira o estado ("Som ligado") e desliga ao clique.
-  const syncFilmButton = () => {
-    const listening = !film.paused && !film.muted;
-    play.hidden = false;
-    play.classList.toggle('is-on', listening);
-    play.setAttribute('aria-pressed', String(listening));
-    play.textContent = listening ? 'Som ligado' : (film.ended ? 'Assistir novamente ↗' : 'Assistir com som ↗');
-    if (listening) play.classList.remove('is-pulsing');
-  };
-  play.addEventListener('click', () => {
-    manualFilm = true;
-    if (!film.paused && !film.muted) { film.muted = true; return; }
-    film.currentTime = 0;
-    film.muted = false;
-    film.play().catch(() => { syncFilmButton(); film.focus(); });
-  });
-  play.addEventListener('animationend', () => play.classList.remove('is-pulsing'));
-  ['play', 'pause', 'ended', 'volumechange'].forEach(type => film.addEventListener(type, syncFilmButton));
-  ['pointerdown', 'keydown'].forEach(type => film.addEventListener(type, () => { manualFilm = true; }));
-  film.addEventListener('volumechange', () => { if (!film.muted && !film.paused) manualFilm = true; });
-  film.addEventListener('play', () => { if (!film.muted) manualFilm = true; });
-  let previewFilm = () => {};
-  const filmVisibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) { film.pause(); previewPlayed = false; } else previewFilm(); });
-  filmVisibility.observe(film);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { film.pause(); previewPlayed = false; } else previewFilm(); });
+  const film = home.querySelector('.pd-hero-video');
+  if (film) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) film.pause();
+    }).observe(film);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) film.pause();
+    });
+  }
   const videos = [...home.querySelectorAll('video:not(.ed-hero-film)')];
   videos.forEach(video => video.addEventListener('play', () => {
     videos.forEach(other => { if (other !== video) other.pause(); });
@@ -164,103 +119,6 @@
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    home.querySelectorAll('.home-clients-heading').forEach(el => {
-      gsap.from(el, {y:24, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
-    });
-    home.querySelectorAll('.ed-journeys summary').forEach(frame => {
-      gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
-    });
-  });
-  mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-    const track = signature.querySelector('.ed-signature-marquee');
-    signature.classList.add('is-scroll-driven');
-    const drift = gsap.to(track, {xPercent:-50, duration:40, ease:'none', repeat:-1, paused:true});
-    const scroll = ScrollTrigger.create({trigger:signature, start:'top bottom', end:'bottom top'});
-    const followScroll = (_, delta) => {
-      const target = 1 + Math.min(Math.abs(scroll.getVelocity()) / 1800, 1.8);
-      drift.timeScale(drift.timeScale() + (target - drift.timeScale()) * (1 - Math.exp(-delta / 220)));
-    };
-    syncSignature = () => {
-      const active = signature.classList.contains('is-visible') && !document.hidden;
-      drift.paused(!active);
-      gsap.ticker.remove(followScroll);
-      if (active) gsap.ticker.add(followScroll);
-      else drift.timeScale(1);
-    };
-    syncSignature();
-    return () => {
-      gsap.ticker.remove(followScroll);
-      signature.classList.remove('is-scroll-driven');
-      syncSignature = () => {};
-    };
-  });
-  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    const track = signature.querySelector('.ed-signature-marquee');
-    const scene = signature.querySelector('.ed-signature-scenes img');
-    const setX = gsap.quickSetter(track, 'x', 'px');
-    const setScale = gsap.quickSetter(scene, 'scale');
-    let target = 0, current = 0;
-    const trigger = ScrollTrigger.create({trigger:signature, start:'top bottom', end:'bottom top', onUpdate:self => {
-      target = self.progress;
-    }});
-    target = current = trigger.progress;
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .94);
-    const tick = (_, delta) => {
-      current += (target - current) * (1 - Math.exp(-delta / 200));
-      setX((window.innerWidth - track.scrollWidth) / 2 + (.5 - current) * distance()); // centro do nome no centro do palco a meio da rolagem
-      setScale(1 + .06 * current);
-    };
-    gsap.ticker.add(tick);
-    tick(0, 1000);
-    return () => {
-      gsap.ticker.remove(tick);
-      trigger.kill();
-      gsap.set([track, scene], {clearProps:'transform'});
-    };
-  });
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const originals = [];
-    home.querySelectorAll('.ed-wrap h2, .ed-vhead h2, .ed-journeys > h2').forEach(heading => {
-      originals.push([heading, heading.innerHTML]);
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-      const texts = [];
-      while (walker.nextNode()) texts.push(walker.currentNode);
-      texts.forEach(node => {
-        const fragment = document.createDocumentFragment();
-        // Keep nonbreaking phrases together when creating word entrances.
-        node.textContent.split(/([ \t\r\n]+)/).forEach(word => {
-          if (!word.trim()) fragment.append(document.createTextNode(word));
-          else {
-            const span = document.createElement('span');
-            span.className = 'ed-word';
-            if (heading.hasAttribute('data-word-reveal')) span.textContent = word;
-            else { span.classList.add('is-mask'); const inner = document.createElement('span'); inner.className = 'ed-word-in'; inner.textContent = word; span.append(inner); }
-            fragment.append(span);
-          }
-        });
-        node.replaceWith(fragment);
-      });
-      const reveal = heading.hasAttribute('data-word-reveal');
-      if (reveal) gsap.from(heading.querySelectorAll('.ed-word'), {opacity:.25, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 85%', end:'bottom 60%', scrub:.5}});
-      else gsap.from(heading.querySelectorAll('.ed-word-in'), {yPercent:105, duration:.9, stagger:.07, ease:'power4.out', scrollTrigger:{trigger:heading, start:'top 88%', once:true}});
-    });
-    let opening;
-    previewFilm = () => {
-      const bounds = film.getBoundingClientRect();
-      if (!previewPlayed && !manualFilm && !document.hidden && opening?.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
-        previewPlayed = true;
-        film.muted = true;
-        play.classList.add('is-pulsing');
-        film.play().catch(() => { play.hidden = false; });
-      }
-    };
-    opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 85%', end:'top 25%', scrub:.8}, onUpdate:previewFilm})
-      .fromTo('.ed-film-frame', {rotationX:matchMedia('(max-width: 700px)').matches ? 40 : 78, '--screen-dark':.85}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
-      .fromTo('.ed-laptop-base', {scaleX:.94}, {scaleX:1, ease:'none', duration:1}, 0);
-    return () => { previewFilm = () => {}; originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
-  });
   const initialHash = location.hash;
   let navigated = false;
   const noteNavigation = () => { navigated = true; };

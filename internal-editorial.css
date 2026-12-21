@@ -1,7 +1,7 @@
 /* The home language continues through the institutional and product pages. */
 .internal{--section-space:96px;--reading:680px}
 .internal .site-header .brand img{filter:brightness(0) invert(.15)}
-.internal .menu-toggle:not(.scrolled){color:var(--ink);border-color:#26262666;background:#fafafa44}
+.internal .menu-toggle:not(.scrolled){color:var(--ink);border-color:color-mix(in srgb, #26262666 var(--virtu-border-opacity, 55%), transparent);background:#fafafa44}
 .internal .editorial-hero{background:#e8e8e8;color:var(--ink);min-height:800px;overflow:hidden}
 .internal .editorial-hero .internal-hero-content{width:54%;min-height:800px;padding:160px 64px 96px var(--gutter);justify-content:center;gap:32px}
 .internal .internal-hero h1:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:var(--type-title);line-height:var(--line-title);text-wrap:balance}.internal .internal-hero h1{max-width:760px}
@@ -11,13 +11,13 @@
 .internal .internal-hero .hero-description p:last-child{margin-bottom:0}
 .internal .internal-hero .actions{margin:0;justify-self:auto}
 .internal .internal-hero .button{background:var(--wine);color:var(--paper);border-color:transparent}
-.internal .hero-portrait{position:absolute;left:54%;right:var(--gutter);top:128px;bottom:0;margin:0;overflow:hidden;border-radius:4px 4px 0 0}
+.internal .hero-portrait{position:absolute;left:54%;right:var(--gutter);top:128px;bottom:0;margin:0;overflow:hidden;border-radius:var(--radius-ui, 8px) var(--radius-ui, 8px) 0 0}
 .internal .hero-portrait .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:var(--photo-tone)}
 .page-oficina .hero-portrait .hero-image{object-position:43% center}
 .page-empresas .hero-portrait .hero-image{object-position:60% center}
 .internal .page-section{padding-block:var(--section-space)}
 .internal .section-title:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){text-wrap:balance}.internal .section-title{max-width:900px}
-.internal .hero-deck{background:var(--paper);border-bottom:1px solid var(--line);padding-block:48px}
+.internal .hero-deck{background:var(--paper);border-bottom:1px solid color-mix(in srgb, var(--line) var(--virtu-border-opacity, 55%), transparent);padding-block:48px}
 .internal .hero-deck .content-grid{align-items:start}
 .internal .hero-deck p{margin:0 0 20px}
 .internal .image-section{padding:0}
@@ -29,7 +29,7 @@
 .internal .image-section.image-reverse .editorial-content{grid-column:1;padding:96px 72px 96px var(--gutter)}
 .internal .image-section .editorial-content .section-title{max-width:none;margin-bottom:32px}
 .internal .image-section .editorial-content .actions{margin-top:32px}
-.internal .pillar-grid article{padding-top:24px;border-top:1px solid #86040566}
+.internal .pillar-grid article{padding-top:24px;border-top:1px solid color-mix(in srgb, #86040566 var(--virtu-border-opacity, 55%), transparent)}
 .internal .pillar-grid article>.index{color:var(--wine);margin-bottom:24px}
 .internal .wine-section .pillar-grid article>.index{color:#fafafa}
 .internal .process-section{background:#262626;color:#fafafa}
@@ -42,8 +42,8 @@
 .internal .closing-section .section-title{max-width:1100px}
 /* A visual directory gives each company journey room for its actual proposition. */
 .page-empresas .solution-grid,.page-empresas .solution-grid:has(>article:last-child:nth-child(2)){grid-template-columns:1fr;gap:32px}
-.page-empresas .solution-card{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:64px;row-gap:24px;border:0;border-top:1px solid var(--line);padding:32px 0;overflow:hidden}
-.page-empresas .solution-card figure{grid-column:1;grid-row:1/5;margin:0;min-height:360px;max-height:440px;aspect-ratio:auto;border-radius:4px;overflow:hidden}
+.page-empresas .solution-card{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:64px;row-gap:24px;border:0;border-top:1px solid color-mix(in srgb, var(--line) var(--virtu-border-opacity, 55%), transparent);padding:32px 0;overflow:hidden}
+.page-empresas .solution-card figure{grid-column:1;grid-row:1/5;margin:0;min-height:360px;max-height:440px;aspect-ratio:auto;border-radius:var(--radius-ui, 8px);overflow:hidden}
 .page-empresas .solution-card figure img{height:100%;width:100%;object-fit:cover;object-position:center 32%;filter:var(--photo-tone)}
 .page-empresas .solution-card img[src*="heroes-vanguard"]{object-position:center 8%}
 .page-empresas .solution-card>.index{grid-column:2;align-self:end;color:var(--wine);margin:0}
@@ -63,7 +63,7 @@
 .internal .talk-hero .talk-back:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){line-height:20px}.internal .talk-hero .talk-back{color:var(--talk-accent)}
 .internal .talk-hero .button{background:var(--talk-accent);color:var(--talk-dark)}
 .talk-detail .site-header .brand img{filter:none}
-.talk-detail .menu-toggle:not(.scrolled){color:#fafafa;border-color:#fafafa66;background:#26262633}
+.talk-detail .menu-toggle:not(.scrolled){color:#fafafa;border-color:color-mix(in srgb, #fafafa66 var(--virtu-border-opacity, 55%), transparent);background:#26262633}
 .theme-performance .talk-hero .internal-hero-content{margin-left:48%;width:52%;padding-left:64px;padding-right:var(--gutter)}
 .theme-performance .talk-hero-shade{background:linear-gradient(90deg,transparent 30%,#3e010288 65%)}
 .talk-intro .section-title{grid-column:1/6;margin:0}
@@ -71,10 +71,10 @@
 .talk-topics{background:var(--talk-soft)}
 .talk-topics-intro{grid-column:1/6}
 .talk-topics-intro .section-title{margin-top:24px}
-.talk-topics-intro figure{margin-top:40px;aspect-ratio:4/3;overflow:hidden;border-radius:4px}
+.talk-topics-intro figure{margin-top:40px;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-ui, 8px)}
 .talk-topics-intro img{width:100%;height:100%;object-fit:cover;object-position:right}
 .talk-topic-list{grid-column:7/13}
-.talk-topic-list article{display:grid;grid-template-columns:32px minmax(0,1fr);gap:24px;border-top:1px solid #26262644;padding:32px 0}
+.talk-topic-list article{display:grid;grid-template-columns:32px minmax(0,1fr);gap:24px;border-top:1px solid color-mix(in srgb, #26262644 var(--virtu-border-opacity, 55%), transparent);padding:32px 0}
 .talk-topic-list article:first-child{padding-top:24px}
 .talk-topic-list h3{margin:0 0 20px}
 .talk-topic-list p{margin:0}
@@ -92,13 +92,13 @@
 .talk-detail .closing-section{background:var(--talk-dark)}
 .talk-detail .closing-section .button{background:var(--talk-accent);color:var(--talk-dark)}
 .talk-detail .closing-section .page-wrap>.actions{grid-column:9/13;grid-row:2;align-self:end}
-.internal .catalog-talk .talk-photo{width:100%;max-width:100%;overflow:hidden;border-radius:4px}
+.internal .catalog-talk .talk-photo{width:100%;max-width:100%;overflow:hidden;border-radius:var(--radius-ui, 8px)}
 .catalog-talk .talk-photo a{display:block;height:100%}
 .internal .catalog-talk .talk-photo img{filter:none;object-position:70% center}
 .internal .catalog-talk.theme-performance .talk-photo img{object-position:28% center}
 .catalog-talk .talk-copy>.eyebrow{color:var(--wine);margin:0 0 24px}
 .catalog-talk .actions{flex-wrap:wrap;gap:16px}
-.catalog-talk .actions .button+ .button{color:var(--ink);background:transparent;border-color:#26262666}
+.catalog-talk .actions .button+ .button{color:var(--ink);background:transparent;border-color:color-mix(in srgb, #26262666 var(--virtu-border-opacity, 55%), transparent)}
 @media(max-width:1100px){
  .internal{--section-space:80px}
  .internal .editorial-hero .internal-hero-content{padding-right:40px}
@@ -111,7 +111,7 @@
 @media(max-width:900px){
  .internal .editorial-hero{display:flex;flex-direction:column;min-height:0}
  .internal .editorial-hero .internal-hero-content{width:100%;min-height:0;padding:128px var(--gutter) 48px}
- .internal .hero-portrait{position:relative;inset:auto;width:calc(100% - var(--gutter)*2);height:480px;margin:0 var(--gutter);border-radius:4px 4px 0 0}
+ .internal .hero-portrait{position:relative;inset:auto;width:calc(100% - var(--gutter)*2);height:480px;margin:0 var(--gutter);border-radius:var(--radius-ui, 8px) var(--radius-ui, 8px) 0 0}
  .internal .hero-portrait .hero-image{object-position:center 32%}
  .internal .image-section .page-wrap,.speaker-section .page-wrap{grid-template-columns:1fr}
  .internal .image-section .editorial-photo,.internal .image-section.image-reverse .editorial-photo{grid-column:1;grid-row:1;min-height:480px}
@@ -159,7 +159,7 @@
 .page-palestras .catalog-talk .talk-copy>.eyebrow{color:var(--talk-accent)}
 .page-palestras .catalog-talk .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;padding:0}
 .page-palestras .catalog-talk .button{color:var(--talk-dark);background:var(--talk-accent);border-color:transparent}
-.page-palestras .catalog-talk .button+.button{color:#fafafa;background:#20212455;border-color:#fafafa88}
+.page-palestras .catalog-talk .button+.button{color:#fafafa;background:#20212455;border-color:color-mix(in srgb, #fafafa88 var(--virtu-border-opacity, 55%), transparent)}
 .page-palestras .catalog-talk.theme-performance .talk-copy{grid-column:7/13;justify-self:end}
 .page-palestras .catalog-talk.theme-performance:before{background:linear-gradient(90deg,#3e010200 10%,#3e0102cc 58%,#3e0102f2 100%)}
 /* Meta V and its mentoring journey share charcoal and champagne gold. */
@@ -168,7 +168,7 @@
 :is(.page-gravado,.page-mentoria) .page-section:nth-of-type(even){background:#292a2d}
 :is(.page-gravado,.page-mentoria) .page-section p,.internal:is(.page-gravado,.page-mentoria) .editorial-copy>p:first-child{color:#dedbd5}
 :is(.page-gravado,.page-mentoria) .page-section :is(.index,.check){color:#d6b477}
-:is(.page-gravado,.page-mentoria) .pillar-grid article{border-color:#d6b47755}
+:is(.page-gravado,.page-mentoria) .pillar-grid article{border-color:color-mix(in srgb, #d6b47755 var(--virtu-border-opacity, 55%), transparent)}
 .internal:is(.page-gravado,.page-mentoria) .button{background:#d6b477;color:#232427;border-color:transparent}
 :is(.page-gravado,.page-mentoria) .text-link{color:#d6b477}
 :is(.page-gravado,.page-mentoria) .process-section,:is(.page-gravado,.page-mentoria) .closing-section{background:#202124}
@@ -179,7 +179,7 @@
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .hero-portrait .hero-image{object-position:center 8%}
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .editorial-hero:before,:is(.page-palestras,.page-mentoria,.page-virtu) .image-section:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#202124f5 5%,#202124db 40%,#20212418 85%);pointer-events:none}
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .site-header .brand img{filter:none}
-:is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .menu-toggle:not(.scrolled){color:#fafafa;border-color:#fafafa66;background:#20212444}
+:is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .menu-toggle:not(.scrolled){color:#fafafa;border-color:color-mix(in srgb, #fafafa66 var(--virtu-border-opacity, 55%), transparent);background:#20212444}
 :is(.page-gravado,.page-mentoria) .editorial-hero .button{color:#232427;background:#d6b477}
 :is(.page-palestras,.page-mentoria,.page-virtu) .image-section{position:relative;isolation:isolate;overflow:hidden;min-height:760px;display:flex;align-items:center;background:#202124;color:#fafafa}
 :is(.page-palestras,.page-mentoria,.page-virtu) .image-section .page-wrap{width:100%;display:block}

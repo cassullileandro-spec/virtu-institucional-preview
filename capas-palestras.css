@@ -1,0 +1,554 @@
+@font-face {
+  font-family: "Editors Note";
+  src: url("assets/editors-note-regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Editors Note";
+  src: url("assets/editors-note-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+body main #inicio.pal-abertura {
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: clamp(78px, 7vw, 100px) 0 0;
+  background: #0f0e0d;
+  color: #faf6ec;
+}
+.pal-capa {
+  --pal-unidade: min(1vw, 19.2px);
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.pal-capa picture, .pal-capa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pal-arte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 max(6%, var(--container-gutter));
+  background: linear-gradient(90deg, #10090866, #10090850 47%, transparent 62%);
+}
+body .pal-arte .pal-autora {
+  position: absolute;
+  top: 11%;
+  margin: 0;
+  font: 400 max(11px, 1vw)/1.4 var(--font-body);
+  letter-spacing: .29em;
+  text-transform: uppercase;
+  color: #fff5df;
+}
+body .pal-arte #hero-title {
+  position: relative;
+  margin: 0 !important;
+  padding: 0;
+  max-width: none;
+  color: #fff2da;
+  font: 400 var(--titulo, calc(8 * var(--pal-unidade)))/.99 "Editors Note", "Times New Roman", serif !important;
+  letter-spacing: -.02em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pal-arte h1 > span { display: block; }
+.pal-arte i { font-size: .68em !important; text-transform: lowercase; }
+.pal-capa--cinco { --titulo: calc(7.2 * var(--pal-unidade)); }
+.pal-capa--cinco .pal-arte::before {
+  content: "5" / "";
+  position: absolute;
+  top: 43%;
+  left: 15%;
+  transform: translateY(-50%);
+  color: #e7b77226;
+  font: 400 53vw/1 "Editors Note", serif;
+}
+.pal-capa.pal-capa--influencia { aspect-ratio: 2752 / 1536; }
+.pal-capa--auto { --titulo: calc(6.6 * var(--pal-unidade)); }
+.pal-capa--auto h1 > span:first-child { font-size: 1.6em !important; }
+.pal-capa--auto h1 > span:last-child {
+  margin: 2.5vw 0 0 .4em;
+  font: 400 max(12px, 1.25vw)/1.3 var(--font-body) !important;
+  letter-spacing: .4em !important;
+}
+.pal-capa--eu { --titulo: calc(6.6 * var(--pal-unidade)); }
+.pal-capa--eu .pal-arte {
+  justify-content: flex-end;
+  text-align: right;
+  background: none;
+}
+.pal-capa--eu h1 > span:last-child { font-size: 1.15em !important; }
+.pal-capa--decada { --titulo: calc(8.8 * var(--pal-unidade)); }
+.pal-capa--decada h1 > span:last-child {
+  font-size: 1.17em !important;
+  color: #ffc598;
+}
+body.home-editorial .hero.ed-hero.pal-agenda {
+  min-height: 70svh;
+  height: auto;
+  padding: 96px 0;
+}
+body .pal-agenda .pd-chamada { font-size: clamp(32px, 4vw, 64px); }
+.pal-resumo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(28px, 5vw, 80px);
+  padding-block: clamp(40px, 5vw, 80px);
+}
+.pal-resumo > div { max-width: 680px; }
+body .pal-resumo .pl-voltar {
+  display: inline-block;
+  margin: 0 0 28px;
+  color: #e6dacc;
+  text-decoration: none;
+}
+.pal-resumo .pl-voltar:hover { text-decoration: underline; }
+body .pal-resumo :is(p,h1) { margin: 0; color: inherit; }
+body .pal-resumo :is(p,h1) + p { margin-top: 14px; }
+.pal-resumo .sb-btn { margin: 0; }
+.pal-abertura .pl-paineis {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  width: 100%;
+  padding: 0 var(--sb-m) 64px;
+}
+.pal-abertura .pl-paineis .pl-painel {
+  position: static;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  body main #inicio.pal-abertura { padding-top: 72px; }
+  .pal-resumo { grid-template-columns: 1fr; }
+  .pal-resumo .sb-btn { width: 100%; white-space: normal; justify-content: space-between; }
+}
+@media (min-width: 701px) {
+  .pal-capa--decada {
+    --titulo: clamp(2.75rem, 6.35vw, 8rem);
+    aspect-ratio: 1920 / 900;
+  }
+  .pal-capa--decada .pal-arte {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: clamp(10px, 1vw, 19px);
+    padding: 0 max(6%, var(--container-gutter)) 4%;
+    background: radial-gradient(ellipse at left bottom, #221716de 0%, #22171666 42%, transparent 66%);
+  }
+  .pal-capa--decada .pal-arte .pal-autora {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .pal-capa { aspect-ratio: 4 / 5; }
+  .pal-capa--indice { aspect-ratio: 9 / 16; }
+  .pal-capa .pal-arte {
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    padding-bottom: 8%;
+    background: linear-gradient(transparent 38%, #0d070585 65%, #100906ed 100%);
+  }
+  .pal-arte .pal-autora, .pal-capa--cinco .pal-arte::before { display: none; }
+  .pal-capa--cinco { --titulo: 12.2vw; }
+  .pal-capa--auto { --titulo: 11.7vw; }
+  .pal-capa--auto h1 > span:first-child { font-size: 1.34em !important; }
+  .pal-capa--auto h1 > span:last-child { margin-top: 4vw; }
+  .pal-capa--eu { --titulo: 10.1vw; }
+  .pal-capa--eu .pal-arte { background: linear-gradient(transparent 58%, #100906de 95%); }
+  .pal-capa--decada { --titulo: 14.6vw; }
+  body.home-editorial .hero.ed-hero.pal-agenda { padding-block: 64px; }
+}
+
+.palestras-page {
+  --sb-papel: var(--marca-bege);
+  --sb-papel2: color-mix(in srgb, var(--marca-bege) 94%, var(--marca-trufa-claro));
+  --sb-tinta: var(--marca-trufa);
+  --sb-corpo: color-mix(in srgb, var(--marca-trufa) 76%, var(--marca-trufa-claro));
+  --sb-cinza: var(--marca-trufa);
+  --sb-preto: color-mix(in srgb, var(--marca-trufa) 44%, #181212);
+  --sb-verm: var(--marca-vermelho);
+  --wine: var(--marca-vermelho);
+  --virtu-red-gradient: linear-gradient(145deg, var(--marca-vermelho), color-mix(in srgb, var(--marca-vermelho) 64%, var(--marca-trufa)));
+  --focus-ink: var(--marca-trufa);
+  --focus-halo: var(--marca-bege);
+  color: var(--sb-tinta);
+  background: var(--sb-papel);
+}
+
+body.palestras-page main #inicio.pal-abertura {
+  padding-block-start: 0;
+  background: var(--sb-preto);
+  color: var(--marca-bege);
+}
+.palestras-page .pal-capa--indice img {
+  object-fit: cover;
+  object-position: center center;
+}
+.palestras-page .pal-capa--video {
+  display: grid;
+  align-items: end;
+  width: 100vw;
+  max-width: 100%;
+  height: 90vh;
+  min-height: min-content;
+  aspect-ratio: auto;
+}
+.pal-capa--video > picture,
+.pal-capa--video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pal-capa--video video {
+  opacity: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+.pal-capa--video.tem-video video {
+  opacity: 1;
+}
+.pal-capa--video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #171111f7, #171111e6 17%, #171111bd 34%, #17111155 53%, transparent 76%);
+  pointer-events: none;
+}
+.pal-video-chamada {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+  align-items: end;
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: 108px clamp(32px, 6vh, 72px);
+}
+.palestras-page .pal-video-chamada .pal-video-autora {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--marca-bege);
+}
+.pal-video-autora::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--marca-lux-claro);
+}
+.palestras-page .pal-video-chamada h1 {
+  margin: 0;
+  color: var(--marca-bege);
+  font-size: clamp(3.25rem, 6.35vw, 6rem);
+  line-height: .99;
+}
+.pal-video-chamada h1 em {
+  display: block;
+  font-family: "Editors Note", var(--font-heading), Georgia, serif;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--marca-bege) 62%, var(--marca-lux-claro));
+}
+.pal-video-detalhes {
+  border-top: 1px solid color-mix(in srgb, #f7eee760 var(--virtu-border-opacity, 55%), transparent);
+  padding-top: 20px;
+}
+.palestras-page .pal-video-detalhes .t-body-lg {
+  max-width: 34ch;
+  margin: 0 0 20px;
+  color: var(--marca-bege);
+}
+.pal-video-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.palestras-page .pal-video-acoes .sb-btn {
+  width: auto;
+  min-width: 0;
+  gap: 14px;
+  padding-inline: clamp(12px, 1.5vw, 21px);
+}
+@media (max-width: 960px) {
+  .pal-video-chamada {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .pal-video-detalhes {
+    max-width: 430px;
+    padding-top: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .pal-capa--video::after {
+    background: linear-gradient(to top, #171111, #171111f0 22%, #171111cc 40%, #17111160 65%, transparent 87%);
+  }
+  .pal-video-chamada {
+    gap: 17px;
+    padding-block: 128px 26px;
+  }
+  .palestras-page .pal-video-chamada .pal-video-autora {
+    margin-bottom: 12px;
+  }
+  .palestras-page .pal-video-chamada h1 {
+    font-size: clamp(2.375rem, 10.6vw, 3.75rem);
+  }
+  .palestras-page .pal-video-detalhes .t-body-lg {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
+
+.palestras-page .pl-programa {
+  color: var(--marca-trufa);
+  background: var(--marca-bege);
+}
+
+.pl-programa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+
+.palestras-page .pl-programa-intro .t-h2 {
+  margin: 0;
+  color: var(--marca-trufa);
+  font-size: clamp(2.125rem, 3.65vw, 3.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.palestras-page .pl-programa-intro .t-body-lg {
+  max-width: 52ch;
+  margin: 20px 0 24px;
+  color: var(--sb-corpo);
+}
+
+.palestras-page .pl-programa-nav .t-label {
+  margin: 0 0 12px;
+  color: var(--marca-vermelho);
+}
+
+.pl-programa-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, #35242438 var(--virtu-border-opacity, 55%), transparent);
+}
+
+.pl-programa-lista li {
+  border-bottom: 1px solid color-mix(in srgb, #35242438 var(--virtu-border-opacity, 55%), transparent);
+}
+
+.palestras-page .pl-programa-lista a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  color: var(--marca-trufa);
+  font-size: var(--typography-size-body-md);
+  font-weight: 600;
+  line-height: var(--typography-lh-body);
+  text-decoration: none;
+}
+
+.pl-programa-lista small {
+  display: block;
+  margin-top: 3px;
+  color: var(--sb-corpo);
+  font-size: var(--typography-size-body-sm);
+  line-height: var(--typography-lh-body-sm);
+  font-weight: 400;
+}
+
+.pl-programa-lista [aria-hidden] {
+  color: var(--marca-vermelho);
+  font-size: var(--typography-size-button);
+  line-height: var(--typography-lh-button);
+}
+
+.palestras-page .pl-programa-lista a:is(:hover, :focus-visible) {
+  color: var(--marca-vermelho);
+  background: color-mix(in srgb, var(--marca-vermelho) 6%, transparent);
+}
+
+.pl-programa-lista a:focus-visible {
+  outline: 2px solid var(--marca-vermelho);
+  outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+  .pl-programa-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .palestras-page .pl-programa-intro .t-h2 {
+    font-size: clamp(2rem, 8.4vw, 2.75rem);
+  }
+}
+
+.palestras-page :is(.pl-tese, .pl-faq) h2 {
+  color: var(--sb-tinta);
+}
+
+.palestras-page :is(.pl-ix-txt, .pl-cta) :is(h2, .pl-ix-para),
+.palestras-page .pl-cta p,
+.palestras-page .floating-contact {
+  color: var(--marca-bege);
+}
+
+.palestras-page .sb-btn--red {
+  color: var(--marca-bege) !important;
+}
+
+.palestras-page .sb-btn--red:hover {
+  background-color: color-mix(in srgb, var(--marca-vermelho) 70%, var(--marca-trufa)) !important;
+  border-color: color-mix(in srgb, color-mix(in srgb, var(--marca-vermelho) 70%, var(--marca-trufa)) var(--virtu-border-opacity, 55%), transparent) !important;
+}
+
+.palestras-page .pl-cta {
+  color: var(--marca-bege);
+}
+
+.palestras-page .pl-cta-luz {
+  background: radial-gradient(60% 90% at 82% 30%, color-mix(in srgb, var(--marca-vermelho-claro) 44%, transparent), transparent 70%);
+}
+
+.palestras-page .pl-ix--full {
+  --altura-capa: 80vh;
+  --ix-fg: var(--marca-bege);
+  --ix-mut: color-mix(in srgb, var(--marca-bege) 92%, var(--marca-trufa-claro));
+  color: var(--ix-fg);
+  background: var(--sb-preto);
+}
+.palestras-page #tema-infl.pl-ix--full {
+  background: var(--sb-preto);
+}
+.palestras-page .pl-ix-bg :is(picture, img) {
+  background-color: var(--sb-preto);
+}
+.palestras-page .pl-ix-bg::after {
+  background: linear-gradient(0deg, var(--sb-preto), color-mix(in srgb, var(--sb-preto) 78%, transparent) 42%, transparent);
+}
+.palestras-page .pl-ix--full :is(.sb-btn--line, .sb-btn--light) {
+  color: var(--marca-bege) !important;
+  border-color: color-mix(in srgb, color-mix(in srgb, var(--marca-bege) 70%, transparent) var(--virtu-border-opacity, 55%), transparent);
+}
+.palestras-page .pl-ix--full :is(.sb-btn--line, .sb-btn--light):hover {
+  color: var(--marca-trufa) !important;
+  background: var(--marca-bege);
+  border-color: color-mix(in srgb, var(--marca-bege) var(--virtu-border-opacity, 55%), transparent);
+}
+.palestras-page .pl-ix--full > .pl-ix-bg {
+  height: var(--altura-capa);
+}
+.palestras-page .pl-ix--full > .pl-ix-bg :is(picture, img) {
+  height: 100%;
+}
+.palestras-page .pl-ix--full > .pl-ix-bg img {
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.palestras-page .pl-ix--full .sb-wrap {
+  margin-block-start: 0;
+  padding-block: clamp(24px, 4vh, 64px);
+}
+
+.palestras-page .pl-ix--full .pl-ix-txt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+}
+.palestras-page .pl-ix--full .pl-ix-txt > .t-h2 {
+  margin: 0 !important;
+  font-size: clamp(1.875rem, 1.5rem + 1.25vw, 2.75rem);
+  line-height: 1.12;
+  text-wrap: wrap;
+}
+.palestras-page .pl-ix--full .pl-ix-txt > .pl-ix-sub {
+  margin: var(--virtu-gap-content) 0 0 !important;
+  font-size: clamp(1.25rem, 1.125rem + .45vw, 1.5625rem);
+  line-height: 1.25;
+  color: var(--marca-lux-claro);
+}
+.palestras-page .pl-ix--full .pl-ix-txt > :is(.pl-ix-d, .pl-ix-para) {
+  margin: var(--virtu-gap-content) 0 0 !important;
+  font-size: clamp(1rem, .9375rem + .15vw, 1.0625rem);
+  line-height: 1.5;
+}
+.palestras-page .pl-ix--full .pl-ix-txt > .pl-ix-para {
+  margin-top: var(--virtu-gap-paragraph) !important;
+  padding-top: 12px;
+  border-color: color-mix(in srgb, var(--footer-line) var(--virtu-border-opacity, 55%), transparent);
+}
+.palestras-page .pl-ix--full .pl-ix-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--virtu-gap-actions);
+  margin-top: var(--virtu-gap-text-action);
+}
+.palestras-page .pl-ix--full .pl-ix-acts .sb-btn {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-inline: clamp(10px, 1.6vw, 24px);
+  gap: clamp(6px, .9vw, 12px);
+  white-space: normal;
+}
+.palestras-page .pl-ix--full .pl-ix-acts .sb-arr { flex: none; }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .palestras-page #tema-infl .pl-ix-bg::after {
+    height: 22%;
+  }
+}
+
+@media (min-width: 1001px) {
+  .palestras-page .pl-ix--full { align-items: center; min-height: var(--altura-capa); }
+  .palestras-page .pl-ix--full > .pl-ix-bg { inset: 0; height: 100%; }
+  .palestras-page .pl-ix--l .pl-ix-bg::after {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sb-preto) 92%, transparent), color-mix(in srgb, var(--sb-preto) 78%, transparent) 30%, color-mix(in srgb, var(--sb-preto) 42%, transparent) 48%, transparent 64%);
+  }
+  .palestras-page :is(#tema-infl, #tema-eu) .pl-ix-bg::after {
+    background: linear-gradient(270deg, color-mix(in srgb, var(--sb-preto) 92%, transparent), color-mix(in srgb, var(--sb-preto) 72%, transparent) 31%, color-mix(in srgb, var(--sb-preto) 40%, transparent) 47%, transparent 61%);
+  }
+  .palestras-page #tema-proxima-decada .pl-ix-bg {
+    container-type: size;
+  }
+  .palestras-page #tema-proxima-decada .pl-ix-bg picture {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: clamp(90cqw, 192cqh, 108cqw);
+    height: auto;
+    aspect-ratio: 1920 / 900;
+    translate: -35%;
+    mask-image: linear-gradient(90deg, transparent, #000 28%), linear-gradient(#000 78%, transparent);
+    mask-composite: intersect;
+  }
+  .palestras-page #tema-proxima-decada.pl-ix--l .pl-ix-bg::after {
+    background: linear-gradient(90deg, var(--sb-preto), color-mix(in srgb, var(--sb-preto) 80%, transparent) 28%, transparent 49%);
+  }
+}

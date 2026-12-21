@@ -21,14 +21,16 @@
 
   const signature = home.querySelector('.ed-signature');
   let syncSignature = () => {};
-  new IntersectionObserver(([entry]) => {
-    signature.classList.toggle('is-visible', entry.isIntersecting);
-    syncSignature();
-  }).observe(signature);
-  document.addEventListener('visibilitychange', () => {
-    signature.classList.toggle('is-hidden', document.hidden);
-    syncSignature();
-  });
+  if (signature) {
+    new IntersectionObserver(([entry]) => {
+      signature.classList.toggle('is-visible', entry.isIntersecting);
+      syncSignature();
+    }).observe(signature);
+    document.addEventListener('visibilitychange', () => {
+      signature.classList.toggle('is-hidden', document.hidden);
+      syncSignature();
+    });
+  }
 
   // Trilhos do celular: rotulam a região, entram no teclado só quando rolam de verdade e mostram progresso e posição ("01 / 07").
   const rails = [...home.querySelectorAll('.ed-rail')].map(rail => {
@@ -63,16 +65,8 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    home.querySelectorAll('.home-clients-heading').forEach(el => {
-      gsap.from(el, {y:24, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
-    });
-    home.querySelectorAll('.ed-journeys summary').forEach(frame => {
-      gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
-    });
-  });
   mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-    if (!signature.querySelector('.ed-signature-marquee')) return; // Quem é com arte única: sem nome em carrossel
+    if (!signature?.querySelector('.ed-signature-marquee')) return; // Quem é com arte única: sem nome em carrossel
     const track = signature.querySelector('.ed-signature-marquee');
     signature.classList.add('is-scroll-driven');
     const drift = gsap.to(track, {xPercent:-50, duration:40, ease:'none', repeat:-1, paused:true});
@@ -96,7 +90,7 @@
     };
   });
   mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    if (!signature.querySelector('.ed-signature-marquee')) return; // Quem é com arte única: sem nome em carrossel
+    if (!signature?.querySelector('.ed-signature-marquee')) return; // Quem é com arte única: sem nome em carrossel
     const track = signature.querySelector('.ed-signature-marquee');
     const scene = signature.querySelector('.ed-signature-scenes img');
     const setX = gsap.quickSetter(track, 'x', 'px');
@@ -119,34 +113,6 @@
       trigger.kill();
       gsap.set([track, scene], {clearProps:'transform'});
     };
-  });
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const originals = [];
-    home.querySelectorAll('.ed-wrap h2, .ed-vhead h2, .ed-journeys > h2').forEach(heading => {
-      originals.push([heading, heading.innerHTML]);
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-      const texts = [];
-      while (walker.nextNode()) texts.push(walker.currentNode);
-      texts.forEach(node => {
-        const fragment = document.createDocumentFragment();
-        // Keep nonbreaking phrases together when creating word entrances.
-        node.textContent.split(/([ \t\r\n]+)/).forEach(word => {
-          if (!word.trim()) fragment.append(document.createTextNode(word));
-          else {
-            const span = document.createElement('span');
-            span.className = 'ed-word';
-            if (heading.hasAttribute('data-word-reveal')) span.textContent = word;
-            else { span.classList.add('is-mask'); const inner = document.createElement('span'); inner.className = 'ed-word-in'; inner.textContent = word; span.append(inner); }
-            fragment.append(span);
-          }
-        });
-        node.replaceWith(fragment);
-      });
-      const reveal = heading.hasAttribute('data-word-reveal');
-      if (reveal) gsap.from(heading.querySelectorAll('.ed-word'), {opacity:.25, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 85%', end:'bottom 60%', scrub:.5}});
-      else gsap.from(heading.querySelectorAll('.ed-word-in'), {yPercent:105, duration:.9, stagger:.07, ease:'power4.out', scrollTrigger:{trigger:heading, start:'top 88%', once:true}});
-    });
-    return () => { originals.forEach(([heading, html]) => { heading.innerHTML = html; }); };
   });
   const initialHash = location.hash;
   let navigated = false;

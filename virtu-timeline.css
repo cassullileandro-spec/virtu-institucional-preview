@@ -1,0 +1,126 @@
+/* Timeline compartilhada pelas jornadas e treinamentos Virtù. */
+body:is(.jornada-page,.empresas-page) main .virtu-timeline-section {
+  background: #f1efe9;
+  color: #352424;
+}
+body main .virtu-timeline-section :is(.em-cab,.sh-centered,.mt-centered) {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  text-align: center;
+}
+body main .virtu-timeline-section :is(h2,h3) { color: #352424; }
+body main .virtu-timeline-section :is(.em-cab,.sh-centered,.mt-centered) p {
+  color: #514747;
+  max-width: 840px;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+body main .virtu-timeline {
+  --timeline-color: #8e2323;
+  --timeline-marker: 58px;
+  --timeline-gap: var(--grid-gap);
+  --timeline-columns: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--timeline-columns), minmax(0,1fr));
+  gap: var(--timeline-gap);
+  margin: var(--virtu-gap-collection) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+body main .virtu-timeline--3 { --timeline-columns: 3; }
+.virtu-timeline__step {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: var(--timeline-marker) auto;
+  align-content: start;
+  gap: var(--virtu-gap-content);
+}
+.virtu-timeline__marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--timeline-marker);
+  height: var(--timeline-marker);
+  border-radius: 50%;
+  background: var(--timeline-color);
+  color: #f7eee7;
+}
+.virtu-timeline__marker svg { display:block; width: var(--virtu-icon-size); height: var(--virtu-icon-size); stroke-width: var(--virtu-icon-stroke); }
+.virtu-timeline__step:not(:last-child)::before,
+.virtu-timeline__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--timeline-marker) / 2);
+  left: calc(var(--timeline-marker) / 2);
+  right: calc(-1 * (var(--timeline-gap) + var(--timeline-marker) / 2));
+  height: 1px;
+  background: #8e23232e;
+}
+.virtu-timeline__step:not(:last-child)::after {
+  background: var(--timeline-color);
+  transform: scaleX(var(--timeline-progress,1));
+  transform-origin: left center;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--timeline-delay,0ms);
+}
+body main .virtu-timeline__copy { min-width: 0; }
+body main .virtu-timeline__copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(22px,2.25vw,32px);
+  line-height: var(--typography-lh-h3);
+  min-height: 2.36em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+body main .virtu-timeline__copy p { margin: 0; color: #514747; }
+body main .virtu-timeline-section :is(.em-nota,.sh-path-note) {
+  color: #514747;
+  text-align: center;
+  margin: var(--virtu-gap-content) auto 0;
+  max-width: 840px;
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1001px) {
+    body main .virtu-timeline { grid-template-rows: auto auto auto; row-gap: 0; }
+    .virtu-timeline__step { grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+    .virtu-timeline__marker { margin-bottom: var(--virtu-gap-content); }
+    body main .virtu-timeline__copy { display: contents; }
+    body main .virtu-timeline__copy h3 { min-height: 0; }
+  }
+}
+@media (max-width: 1000px) {
+  body main .virtu-timeline {
+    --timeline-marker: 52px;
+    --timeline-gap: var(--grid-gap);
+    grid-template-columns: minmax(0,1fr);
+  }
+  .virtu-timeline__step {
+    grid-template-columns: var(--timeline-marker) minmax(0,1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+    min-height: var(--timeline-marker);
+  }
+
+  .virtu-timeline__step:not(:last-child)::before,
+  .virtu-timeline__step:not(:last-child)::after {
+    width: 1px;
+    height: auto;
+    top: calc(var(--timeline-marker) / 2);
+    bottom: calc(-1 * (var(--timeline-gap) + var(--timeline-marker) / 2));
+    left: calc(var(--timeline-marker) / 2);
+    right: auto;
+  }
+  .virtu-timeline__step:not(:last-child)::after {
+    transform: scaleY(var(--timeline-progress,1));
+    transform-origin: top center;
+  }
+  body main .virtu-timeline__copy h3 { min-height: 0; margin-bottom: 8px; font-size: clamp(20px,6vw,24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .virtu-timeline__step::after { transform: none; transition: none; }
+}

@@ -1,17 +1,24 @@
-/* Fundo animado da seção "Leve a Veridiana para o seu evento" (#proposta): ondas em WebGL2, atrás do texto e do formulário.
+/* Fundo animado dos formulários: ondas em WebGL2 atrás do texto e dos campos.
    Baseado em React Bits "Gradient Waves" (MIT + Commons Clause), © David Haz. https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
    Portado para JS puro (sem React, sem bundler) e simplificado para a Virtù: sem mouse, sem clique, sem abertura animada.
    Regras:
    - prefers-reduced-motion: um quadro parado (nada se mexe); se mudar a preferência, liga/desliga na hora;
    - sem botão de pausa; pausa sozinho fora da tela e com a aba oculta;
-   - sem WebGL2 (ou se o contexto cair): nenhum canvas, fica o vermelho sólido #990d17 da seção;
+   - sem WebGL2 ou com perda de contexto: fica o fundo CSS com o símbolo estático;
    - símbolo da Virtù (assets/simbolo-virtu.svg, extraído do SVG oficial da logo): aparece nas cristas da onda, dentro do próprio shader; parado/sem WebGL2 fica estático e discreto;
    - custo: dpr até 1,5 (1 no celular), menos passos no celular e resolução que baixa sozinha se o aparelho não sustentar ~30 fps. */
 (() => {
   const section = document.querySelector('.ed-prop');
   if (!section) return;
 
-  const COLORS = {horizon: '#990d17', wave: '#b3141f', crest: '#d6b477', background: '#990d17'};
+  const palette = getComputedStyle(section);
+  const color = (key, fallback) => palette.getPropertyValue('--form-wave-' + key).trim() || fallback;
+  const COLORS = {
+    horizon: color('horizon', '#8e2323'),
+    wave: color('wave', '#a52e30'),
+    crest: color('crest', '#f1c284'),
+    background: color('background', '#8e2323')
+  };
   const P = {speed: 0.3, amplitude: 2.5, waveScale: 0.6, waveRatio: 0.9, swell: 35, turbulence: 20, tilt: 64, zoom: 1,
     height: 5.5, fogDepth: 15, relief: 1, lightAngle: 120, sheen: 0, brightness: 1, grain: 0.2};
   const CAMERA_HEIGHT = 30;
@@ -163,19 +170,19 @@ void main(){
   const logo = {x: 0, y: 0, w: 0, h: 0, on: false};
   let onBoxResize = null;
   const place = () => {
-    const col = section.querySelector('.ed-wrap > div'), form = section.querySelector('form'), p = col && col.querySelector('p');
+    const col = section.querySelector('.formulario-copy'), form = section.querySelector('form'), p = col && col.querySelector('p:last-child');
     if (!col || !form || !p) return;
     const sr = section.getBoundingClientRect(), cr = col.getBoundingClientRect(), fr = form.getBoundingClientRect(), pr = p.getBoundingClientRect();
     const stacked = fr.left < cr.right - 8; // formulário abaixo do texto
     let x, y, w;
-    if (stacked) { w = Math.min(cr.width * 0.62, 260); x = cr.left - sr.left; y = fr.bottom - sr.top + 40; }
+    if (stacked) { w = Math.min(cr.width * 0.42, 170); x = cr.left - sr.left; y = fr.bottom - sr.top + 24; }
     else {
       x = cr.left - sr.left; y = pr.bottom - sr.top + 40;
       w = Math.min(cr.width, (sr.height - 48 - y) * SYM_AR, 380);
     }
     const on = w >= 120;
     const h = on ? w / SYM_AR : 0;
-    const pad = on && stacked ? Math.round(h + 40 + 8) : 0; // espaço extra no pé da seção só no celular
+    const pad = on && stacked ? Math.round(h + 24 + 8) : 0; // espaço extra no pé da seção só no celular
     if (section.style.getPropertyValue('--ed-simbolo-pad') !== pad + 'px') section.style.setProperty('--ed-simbolo-pad', pad + 'px');
     section.classList.toggle('ed-com-simbolo', on);
     logo.x = x; logo.y = y; logo.w = w; logo.h = h; logo.on = on;
@@ -337,6 +344,7 @@ void main(){
     st.raf = requestAnimationFrame(tick);
   };
   const measure = () => {
+    if (!canvas.isConnected) return;
     st.cssW = box.clientWidth; st.cssH = box.clientHeight;
     if (st.cssW && st.cssH) { fit(); if (!animating() || reduceQuery.matches) { st.drawn = false; if (st.visible || reduceQuery.matches) draw(); } wake(); }
   };
@@ -344,8 +352,21 @@ void main(){
   new IntersectionObserver(es => { st.visible = es.some(e => e.isIntersecting); if (st.visible && !st.drawn && st.cssW) draw(); wake(); }, {rootMargin: '120px'}).observe(section);
   onBoxResize = measure;
   document.addEventListener('visibilitychange', wake);
-  reduceQuery.addEventListener('change', () => { if (!reduceQuery.matches) { st.dead = false; st.scale = 1; st.frames = 0; } wake(); if (reduceQuery.matches && st.cssW) draw(); });
+  reduceQuery.addEventListener('change', () => {
+    if (!canvas.isConnected) return;
+    if (!reduceQuery.matches) { st.dead = false; st.scale = 1; st.frames = 0; }
+    wake();
+    if (reduceQuery.matches && st.cssW) draw();
+  });
   mobileQuery.addEventListener('change', () => { st.scale = 1; st.frames = 0; measure(); });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.dead = true; cancelAnimationFrame(st.raf); box.remove(); }); // vermelho sólido
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    st.dead = true;
+    st.drawn = true;
+    onBoxResize = null;
+    cancelAnimationFrame(st.raf);
+    canvas.remove();
+    box.classList.remove('ed-sim-gl');
+  });
   measure();
 })();

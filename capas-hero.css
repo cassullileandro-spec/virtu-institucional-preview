@@ -1,0 +1,29 @@
+/* Hero das jornadas = a capa da Home, inteira (16:9), sem corte e sem título repetido.
+   Só Mentoria, PHD, Vanguard, Oficina e Gravado (classe em-hero--capa). */
+body.jornada-page main .em-hero--capa{display:block;height:auto;min-height:0;max-height:none;background:#0f0e0d;padding-top:clamp(78px,7vw,100px)}
+.em-capa{margin:0;display:block;line-height:0}
+.em-capa picture{display:block}
+.em-capa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* o título em texto fica só para leitores de tela: a capa já traz o título */
+body.jornada-page main .em-hero--capa h1.em-capa-h1{position:absolute;width:1px;height:1px;max-width:none;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* texto de apoio e botão em área limpa, abaixo da capa */
+body.jornada-page main .em-hero--capa .em-hero-in{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,96px);align-items:end;padding-block:clamp(40px,4.5vw,64px) clamp(48px,5.5vw,80px)}
+body.jornada-page main .em-hero--capa .em-eyebrow{grid-column:1/-1;margin:0 0 18px}
+body.jornada-page main .em-hero--capa p.em-lead{margin:0;max-width:36em}
+body.jornada-page main .em-hero--capa .sb-btn{margin:0;white-space:nowrap}
+@media(max-width:900px){
+  body.jornada-page main .em-hero--capa{padding-top:72px}
+  body.jornada-page main .em-hero--capa .em-hero-in{grid-template-columns:minmax(0,1fr);row-gap:28px;padding-block:32px 56px}
+  body.jornada-page main .em-hero--capa .em-eyebrow{margin:0 0 -8px}
+  body.jornada-page main .em-hero--capa .sb-btn{width:100%;white-space:normal;justify-content:space-between}
+}
+
+body:is(.page-oficina,.page-mentoria,.page-vanguard,.page-gravado).jornada-page main .em-hero--capa {
+  padding-top: calc(clamp(92px, 7vw, 100px) + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 760px) {
+  body:is(.page-oficina,.page-mentoria,.page-vanguard,.page-gravado).jornada-page main .em-hero--capa {
+    padding-top: calc(124px + env(safe-area-inset-top, 0px));
+  }
+}

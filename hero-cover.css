@@ -13,7 +13,7 @@ body:not(.internal) .cover-hero h1:where(:not(.t-display,.t-display--footer,.t-h
 .cover-copy .button:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-family:Geist,Inter,sans-serif;font-weight:400}.cover-copy .button{margin-top:28px;gap:16px;padding:16px 18px;width:100%}
 body:not(.internal) .site-header:not(:has(.scrolled)){padding-inline:4.17%}
 body:not(.internal) .site-header:not(:has(.scrolled)) .brand img{filter:brightness(0) invert(.15)}
-body:not(.internal) .menu-toggle:not(.scrolled){right:4.17%;color:var(--ink);border-color:#26262666;background:#9c9c9c44}
+body:not(.internal) .menu-toggle:not(.scrolled){right:4.17%;color:var(--ink);border-color:color-mix(in srgb, #26262666 var(--virtu-border-opacity, 55%), transparent);background:#9c9c9c44}
 .cover-hero .scroll-cue{left:4.17%;z-index:3;color:var(--ink)}
 @media(min-width:701px) and (max-width:1100px){
  body:not(.internal) .cover-hero{height:850px;min-height:100svh}
@@ -48,7 +48,7 @@ body:not(.internal) .menu-toggle:not(.scrolled){right:4.17%;color:var(--ink);bor
 .home-talk-card-copy{display:flex;flex-direction:column;align-items:start;gap:24px;width:55%;max-width:340px}
 .home-talk-card h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){text-wrap:balance}.home-talk-card h3{margin:0}
 .home-talk-card .eyebrow,.home-talk-card .text-link{color:var(--talk-accent)}
-.home-talk-card .text-link{display:inline-flex;align-items:center;gap:24px;padding-top:16px;border-top:1px solid currentColor}
+.home-talk-card .text-link{display:inline-flex;align-items:center;gap:24px;padding-top:16px;border-top:1px solid color-mix(in srgb, currentColor var(--virtu-border-opacity, 55%), transparent)}
 .home-talk-card.theme-performance{justify-content:end}
 .home-talk-card.theme-performance img{object-position:26% center}
 .home-talk-card.theme-performance:before{background:linear-gradient(270deg,#3e0102d9 0%,#3e010277 48%,#3e010200 100%),linear-gradient(0deg,#3e010299,transparent 65%)}

@@ -5,11 +5,11 @@
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
   videos.forEach(v => {
     const box = v.parentElement;
-    const nome = (v.getAttribute('aria-label') || 'depoimento').replace(/^Depoimento de /, '');
+    const label = v.getAttribute('aria-label') || 'Depoimento';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ed-vplay';
-    btn.setAttribute('aria-label', 'Reproduzir depoimento de ' + nome);
+    btn.setAttribute('aria-label', 'Reproduzir ' + label[0].toLowerCase() + label.slice(1));
     btn.innerHTML = ICON;
     box.append(btn);
     v.removeAttribute('controls');

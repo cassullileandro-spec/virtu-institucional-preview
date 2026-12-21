@@ -11,7 +11,7 @@
 :root{
   /* 1. famílias */
   --typography-font-heading:Marcellus,Georgia,"Times New Roman",serif;
-  --typography-font-body:Geist,Arial,Helvetica,sans-serif;
+  --typography-font-body:Inter,Arial,Helvetica,sans-serif;
 
   /* 2. tamanhos (rem + clamp; 390 → 1440 px) */
   --typography-size-display:clamp(2.75rem,1.6rem + 4.9vw,5rem);          /* 45 → 80 */
@@ -186,7 +186,7 @@
 
 /* 4.2 FAQ semântico: h3 > button[aria-expanded] + painel[id] (prefixo t-faq para não colidir com .faq antigo) */
 .t-faq{display:block}
-.t-faq__item{border-bottom:1px solid currentColor;border-color:rgba(128,128,128,.35)}
+.t-faq__item{border-bottom:1px solid color-mix(in srgb, currentColor var(--virtu-border-opacity, 55%), transparent);border-color:color-mix(in srgb, rgba(128,128,128,.35) var(--virtu-border-opacity, 55%), transparent)}
 .t-faq__q{margin:0;font:inherit}
 .t-faq__btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:48px;padding:28px 0;cursor:pointer;
   font-family:var(--typography-font-heading);font-weight:var(--typography-weight-regular);font-size:var(--typography-size-faq-question);line-height:var(--typography-lh-h4);letter-spacing:var(--typography-ls-heading-small);text-wrap:balance;color:inherit}

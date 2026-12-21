@@ -21,7 +21,11 @@ if (inquiry) {
   inquiry.addEventListener('submit', event => {
     event.preventDefault();
     if (!inquiry.reportValidity()) return;
-    const lines = [inquiry.dataset.kind === 'trabalhe' ? 'Olá, equipe Virtù! Gostaria de conversar sobre oportunidades de atuação.' : 'Olá, equipe Virtù! Gostaria de conversar sobre meu próximo passo.'];
+    const introductions = {
+      trabalhe: 'Olá, equipe Virtù! Gostaria de conversar sobre oportunidades de atuação.',
+      palestra: 'Olá, equipe Virtù! Gostaria de solicitar uma proposta de palestra para meu evento.'
+    };
+    const lines = [introductions[inquiry.dataset.kind] || 'Olá, equipe Virtù! Gostaria de conversar sobre meu próximo passo.'];
     inquiry.querySelectorAll('input,select,textarea').forEach(field => {
       if (field.disabled || !field.value.trim()) return;
       const label = field.closest('label');
@@ -35,9 +39,6 @@ if (inquiry) {
 if (window.gsap && window.ScrollTrigger && !gridReview) {
   const motion = gsap.matchMedia();
   motion.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.internal-hero h1', {y:30, autoAlpha:0, duration:1.1, ease:'power3.out'});
-    gsap.from('.internal-hero-bottom', {y:20, autoAlpha:0, duration:.9, delay:.25, ease:'power2.out'});
     document.querySelectorAll('.editorial-photo img,.talk-photo img,.approved-media img').forEach(photo => gsap.from(photo, {scale:1.06, duration:1.4, ease:'power2.out', scrollTrigger:{trigger:photo, start:'top 88%', once:true}}));
-    document.querySelectorAll('.process-grid,.approved-section > .approved-stack').forEach(group => gsap.from(group.children, {y:24, autoAlpha:0, stagger:.09, duration:.7, scrollTrigger:{trigger:group, start:'top 85%', once:true}}));
   });
 }

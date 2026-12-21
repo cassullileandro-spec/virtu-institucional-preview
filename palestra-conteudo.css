@@ -1,0 +1,107 @@
+/* Conteúdo programático das palestras, com os tokens do design system Virtù. */
+.palestra-conteudo {
+  color: var(--marca-trufa);
+  background: var(--marca-bege);
+}
+
+.palestra-conteudo__wrap {
+  width: var(--container-width);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--virtu-gap-collection);
+}
+
+.palestra-conteudo__grupo {
+  display: grid;
+  gap: var(--virtu-gap-collection);
+}
+
+.palestra-conteudo__cabecalho {
+  display: grid;
+  gap: 0;
+  max-width: 900px;
+}
+
+.palestra-conteudo__cabecalho :is(h2, p),
+.palestra-conteudo__card :is(h3, p),
+.palestra-conteudo__referencias {
+  margin: 0;
+}
+
+.palestra-conteudo__grade {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.palestra-conteudo__grade--quatro {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.palestra-conteudo__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: var(--card-padding);
+  background: color-mix(in srgb, var(--marca-bege) 76%, white);
+  border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--marca-trufa) 13%, transparent) var(--virtu-border-opacity, 55%), transparent);
+  border-radius: var(--card-radius);
+}
+
+.palestra-conteudo__grade:is(.palestra-conteudo__grade--cinco, .palestra-conteudo__grade--seis) .palestra-conteudo__card {
+  grid-column: span 2;
+}
+
+.palestra-conteudo__grade--cinco .palestra-conteudo__card:nth-last-child(-n+2) {
+  grid-column: span 3;
+}
+
+.palestra-conteudo__referencias {
+  max-width: 100%;
+  padding-block: var(--virtu-gap-content);
+  border-block: 1px solid color-mix(in srgb, color-mix(in srgb, var(--marca-trufa) 13%, transparent) var(--virtu-border-opacity, 55%), transparent);
+}
+
+@media (max-width: 1200px) {
+  .palestra-conteudo__grade--quatro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .palestra-conteudo__grade,
+  .palestra-conteudo__grade--quatro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .palestra-conteudo__grade:is(.palestra-conteudo__grade--cinco, .palestra-conteudo__grade--seis) .palestra-conteudo__card {
+    grid-column: auto;
+  }
+
+  .palestra-conteudo__grade--cinco .palestra-conteudo__card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .palestra-conteudo__grade,
+  .palestra-conteudo__grade--quatro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Os ícones seguem a linguagem linear e a cor institucional dos demais componentes. */
+
+.palestra-conteudo__icon {
+  display: block;
+  flex: none;
+  width: var(--virtu-icon-size);
+  height: var(--virtu-icon-size);
+  margin-block-end: var(--virtu-icon-gap);
+  stroke-width: var(--virtu-icon-stroke);
+  color: var(--marca-vermelho);
+}

@@ -25,11 +25,11 @@
     started = true;
     clearTimeout(wait);
     timeline = gsap.timeline({onComplete:finish, defaults:{ease:'power3.inOut'}})
-      .to('.virtu-intro-word', {opacity:0, duration:.4}, .65)
-      .to('.virtu-intro-white', {opacity:0, duration:.55}, .9)
-      .to('.virtu-intro-cutout', {opacity:1, duration:.55}, .9)
+      .to('.virtu-intro-word', {opacity:0, duration:.25}, .25)
+      .to('.virtu-intro-white', {opacity:0, duration:.25}, .4)
+      .to('.virtu-intro-cutout', {opacity:1, duration:.25}, .4)
       // Zoom through the solid lower stroke of the original V, so its aperture fills every corner.
-      .to('.virtu-intro-zoom', {scale:120, svgOrigin:'0 56.64', duration:2, ease:'power3.in'}, 1.65);
+      .to('.virtu-intro-zoom', {scale:120, svgOrigin:'0 56.64', duration:.8, ease:'power3.in'}, .64);
   };
   intro.addEventListener('cancel', event => {event.preventDefault();finish();});
   intro.addEventListener('close', finish);
@@ -42,7 +42,7 @@
     else {
       film.addEventListener('loadeddata', start, {once:true});
       // The hero poster is the fallback on slow connections; never wait indefinitely for video.
-      wait = setTimeout(start, 1400);
+      wait = setTimeout(start, 500);
     }
   } catch {finish();}
 })();

@@ -40,17 +40,21 @@
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Hero: linhas em máscara, subtítulo digitado, faixa de números ---------- */
-  const h1 = home.querySelector('.ed-hero h1');
-  h1.querySelectorAll(':scope > span').forEach(line => {
+  const isInstitutionalHome = home.matches('.in-home');
+  const h1 = home.querySelector('.ed-hero h1, .pal-capa h1');
+  if (!isInstitutionalHome) h1?.querySelectorAll(':scope > span').forEach(line => {
     const inner = document.createElement('span');
     inner.className = 'ed-line-in';
     inner.append(...line.childNodes);
     line.classList.add('ed-line');
     line.append(inner);
   });
-  const numbers = [...home.querySelectorAll('.home-numbers:not(.vd-vidro) dt')].map(label => {
-    const original = label.textContent;
-    const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
+  const metricSelector = '.home-numbers:not(.vd-vidro) dt' + (isInstitutionalHome ? ', .virtu-bio__stats dt' : '');
+  const numbers = [...home.querySelectorAll(metricSelector)].flatMap(label => {
+    const original = label.textContent.trim();
+    const match = original.match(/^([\d.]+)(.*)$/);
+    if (!match) return [];
+    const [, digits, suffix] = match;
     const measure = document.createElement('span');
     const display = document.createElement('span');
     measure.className = 'ed-count-measure';
@@ -61,44 +65,78 @@
     display.setAttribute('aria-hidden', 'true');
     label.setAttribute('aria-label', original);
     label.replaceChildren(measure, display);
-    return {display, suffix, amount: Number(digits.replaceAll('.', ''))};
+    return [{label, display, original, suffix, amount: Number(digits.replaceAll('.', ''))}];
   });
 
-  if (hasGsap) {
+  if (hasGsap && isInstitutionalHome && 'IntersectionObserver' in window && new URLSearchParams(location.search).get('grid') !== '1') {
+    const formatter = new Intl.NumberFormat('pt-BR');
+    const completed = new WeakSet();
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const active = new Map();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const metric = numbers.find(item => item.label === entry.target);
+          observer.unobserve(metric.label);
+          if (completed.has(metric.label)) continue;
+          completed.add(metric.label);
+          const state = {value: 0};
+          const index = [...metric.label.closest('dl').children].indexOf(metric.label.parentElement);
+          metric.label.dataset.homeCount = 'running';
+          const render = () => {
+            const value = formatter.format(Math.round(state.value)) + metric.suffix;
+            if (metric.display.textContent !== value) metric.display.textContent = value;
+          };
+          render();
+          const tween = gsap.to(state, {value: metric.amount, duration: 1.65, delay: index * .085, ease: 'power2.out', onUpdate: render, onComplete: () => {
+            metric.display.textContent = metric.original;
+            metric.label.dataset.homeCount = 'complete';
+            active.delete(metric.label);
+          }});
+          active.set(metric.label, tween);
+        }
+      }, {threshold: .45});
+      const start = () => numbers.forEach(metric => { if (!completed.has(metric.label)) observer.observe(metric.label); });
+      if (document.documentElement.classList.contains('intro-pending')) document.addEventListener('virtu:intro-complete', start, {once:true});
+      else start();
+      return () => {
+        document.removeEventListener('virtu:intro-complete', start);
+        observer.disconnect();
+        active.forEach(tween => tween.kill());
+        numbers.forEach(metric => {
+          metric.display.textContent = metric.original;
+          if (completed.has(metric.label)) metric.label.dataset.homeCount = 'complete';
+        });
+      };
+    });
+  }
+
+  if (hasGsap && h1) {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const lines = home.querySelectorAll('.ed-line-in');
+      const lines = isInstitutionalHome ? h1.querySelectorAll(':scope > span') : home.querySelectorAll('.ed-line-in');
       const mobile = matchMedia('(max-width: 700px)').matches;
-      gsap.set(lines, {yPercent: 105});
-      gsap.set('.ed-hero .ed-label', {opacity: 0, y: 14});
-      gsap.set('.ed-hero .ed-rest > *', {opacity: 0, y: 18});
-      gsap.set('.ed-passage', {yPercent: 100});
-      numbers.forEach(n => { n.display.textContent = '0' + n.suffix; });
+      const heroPassage = '.ed-opening > .ed-passage';
+      // Conteúdo essencial e valores reais já estão visíveis antes da primeira animação.
       const entrance = gsap.timeline({paused: true, defaults: {ease: 'power3.out'}})
-        .to('.ed-hero .ed-label', {opacity: 1, y: 0, duration: .7}, 0)
-        .to(lines, {yPercent: 0, duration: .9, ease: 'power4.out', stagger: .12}, 0)
-        .to('.ed-hero .ed-rest > *', {opacity: 1, y: 0, duration: .8, stagger: .2}, .9)
-        .to('.ed-passage', {yPercent: 0, duration: .9, ease: 'expo.out'}, 1);
-      numbers.forEach(n => {
-        const value = {v: 0};
-        entrance.to(value, {v: n.amount, duration: 1.8, ease: 'power2.out',
-          onUpdate: () => { n.display.textContent = Math.round(value.v).toLocaleString('pt-BR') + n.suffix; }}, 1.2);
-      });
+        .fromTo(lines, {y: isInstitutionalHome ? 30 : 18, opacity: isInstitutionalHome ? 0 : .58}, {y: 0, opacity: 1, duration: isInstitutionalHome ? .78 : .72, stagger: isInstitutionalHome ? .11 : .075}, .04)
+        .fromTo('.ed-hero .ed-label', {y: 8, opacity: .72}, {y: 0, opacity: 1, duration: .48}, 0)
+        .fromTo('.ed-hero .ed-rest > *', {y: isInstitutionalHome ? 24 : 14, opacity: isInstitutionalHome ? 0 : .65}, {y: 0, opacity: 1, duration: isInstitutionalHome ? .68 : .62, stagger: isInstitutionalHome ? .085 : .075}, .18)
+        .fromTo(heroPassage, {y: 10}, {y: 0, duration: .62}, .25);
       const start = () => entrance.play();
       if (document.documentElement.classList.contains('intro-pending')) document.addEventListener('virtu:intro-complete', start, {once: true});
       else Promise.resolve(document.fonts.ready).then(start);
       if (!mobile) {
-        // rolagem: vídeo cresce e desce um pouco, texto sobe e some; a faixa sai junto com a hero
-        gsap.timeline({scrollTrigger: {trigger: '.ed-hero', start: 'top top', end: 'bottom top', scrub: .7}})
+        // A Home mantém o texto legível durante a saída natural da hero.
+        const scroll = gsap.timeline({scrollTrigger: {trigger: '.ed-hero', start: 'top top', end: 'bottom top', scrub: .7}})
           .fromTo('.ed-hero-film', {scale: 1, y: 0}, {scale: 1.1, y: '6vh', ease: 'none', duration: 1}, 0)
-          .to('.ed-hero .ed-wrap', {y: '-10vh', ease: 'none', duration: .65}, 0)
-          .to('.ed-hero .ed-wrap', {opacity: 0, ease: 'none', duration: .65}, 0)
           .to('.ed-opening-shade', {opacity: 1.15, ease: 'none', duration: 1}, 0)
-          .to('.ed-passage', {'--band-blur': '40px', ease: 'none', duration: 1}, 0);
+          .to(heroPassage, {'--band-blur': '40px', ease: 'none', duration: 1}, 0);
+        if (!isInstitutionalHome) scroll.to('.ed-hero .ed-wrap', {y: '-10vh', opacity: 0, ease: 'none', duration: .65}, 0);
       }
       return () => {
         entrance.kill();
-        gsap.set([lines, '.ed-hero .ed-label', '.ed-hero .ed-rest > *', '.ed-passage'], {clearProps: 'all'});
+        gsap.set([lines, '.ed-hero .ed-label', '.ed-hero .ed-rest > *', heroPassage], {clearProps: 'all'});
         numbers.forEach(n => { n.display.textContent = (n.amount).toLocaleString('pt-BR') + n.suffix; });
       };
     });

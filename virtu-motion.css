@@ -1,0 +1,73 @@
+/* Shared motion tokens for visual rhythm and interface feedback. */
+:root {
+  --virtu-motion-hover: 220ms;
+  --virtu-motion-press: 120ms;
+  --virtu-motion-panel: 340ms;
+  --virtu-motion-ease: cubic-bezier(.16, 1, .3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body :is(.t-button,.button,.sb-btn,.vi-button,.ed-link,.phd-btn,.vg-btn,.talk-button,.pd-link-secundario,.virtu-bio__cta) :is(.arrow,.vi-arrow,.sb-arr,.pd-arrow,.phd-arrow,.vg-arrow,svg) {
+    transition: translate var(--virtu-motion-hover) var(--virtu-motion-ease);
+  }
+  body :is(.t-button,.button,.sb-btn,.vi-button,.ed-link,.phd-btn,.vg-btn,.talk-button,.pd-link-secundario,.virtu-bio__cta):active:not(:disabled) {
+    scale: .98;
+  }
+  body :is(.t-button,.button,.sb-btn,.vi-button,.ed-link,.phd-btn,.vg-btn,.talk-button,.pd-link-secundario,.virtu-bio__cta) {
+    transition-property: background-color,color,border-color,transform,scale !important;
+    transition-duration: var(--virtu-motion-hover) !important;
+    transition-timing-function: var(--virtu-motion-ease) !important;
+  }
+  body .menu-dialog[open]::backdrop {
+    animation: virtu-backdrop-in var(--virtu-motion-panel) ease-out both;
+  }
+  body .menu-dialog[data-motion-closing]::backdrop {
+    animation: virtu-backdrop-out 190ms ease-in both;
+  }
+  body .menu-dialog .menu-main a .arrow {
+    transition: translate var(--virtu-motion-hover) var(--virtu-motion-ease), opacity var(--virtu-motion-hover) ease;
+  }
+  body .menu-dialog .menu-main a:is(:hover,:focus-visible) .arrow { translate: 4px -2px; opacity: 1; }
+  body main :is(.ct-f input,.ct-f select,.ct-f textarea,.vi-form-panel input,.vi-form-panel select,.vi-form-panel textarea) {
+    transition: background-color var(--virtu-motion-hover) ease, outline-color var(--virtu-motion-hover) ease;
+  }
+  @keyframes virtu-backdrop-in { from { opacity:0 } to { opacity:1 } }
+  @keyframes virtu-backdrop-out { from { opacity:1 } to { opacity:0 } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body :is(.t-button,.button,.sb-btn,.vi-button,.ed-link,.phd-btn,.vg-btn,.talk-button,.pd-link-secundario,.virtu-bio__cta):is(:hover,:focus-visible) :is(.arrow,.vi-arrow,.sb-arr,.pd-arrow,.phd-arrow,.vg-arrow,svg) {
+    translate: 3px 0;
+  }
+  /* Lift applies to interactive editorial cards; image carousels retain their full-bleed treatment. */
+  body main :is(.vi-feature,.em-card,.ed-fcard,.mt-format,.mv-module,.sh-topic):has(a[href],summary,button) {
+    transition: translate 340ms var(--virtu-motion-ease), border-color var(--virtu-motion-hover) ease, box-shadow 340ms var(--virtu-motion-ease);
+  }
+  body main :is(.vi-feature,.em-card,.ed-fcard,.mt-format,.mv-module,.sh-topic):has(a[href],summary,button):is(:hover,:focus-within) {
+    translate: 0 -3px;
+  }
+  body main :is(.pd-modulos-controles,.talk-controls,.mt-carousel-controls,.phd-carousel-controls,.vg-carousel-controls,.sh-carousel-controls,.mv-curriculum-controls) button:not(:disabled) {
+    transition: background-color var(--virtu-motion-hover) ease, color var(--virtu-motion-hover) ease, scale var(--virtu-motion-press) var(--virtu-motion-ease);
+  }
+  body main :is(.pd-modulos-controles,.talk-controls,.mt-carousel-controls,.phd-carousel-controls,.vg-carousel-controls,.sh-carousel-controls,.mv-curriculum-controls) button:not(:disabled):active { scale: .92; }
+}
+
+/* A restrained scroll-linked refocus on documentary photos, without changing their frames. */
+@supports (animation-timeline: view()) {
+  @media (min-width:1001px) and (prefers-reduced-motion: no-preference) {
+    body main :is(.vi-feature-photo,.vi-culture-picture,.vi-manifesto-photo,.mt-delivery-photo,.sh-pillar-image) img {
+      animation: virtu-photo-refocus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes virtu-photo-refocus {
+      from { scale: 1.045; }
+      to { scale: 1; }
+    }
+  }
+}
+
+/* Text reveal starts below its natural position, prepared before it reaches the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  html body main [data-virtu-motion][data-virtu-motion-state="waiting"] { opacity:0; translate:0 24px; }
+  html body main [data-virtu-motion="heading"][data-virtu-motion-state="waiting"] { translate:0 34px; }
+  html body main [data-virtu-motion="image"][data-virtu-motion-state="waiting"] { opacity:.55; translate:0 16px; }
+}

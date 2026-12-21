@@ -11,7 +11,7 @@
 .internal .editorial-hero.journey-cover .hero-kicker{color:var(--journey-light)}
 .internal .editorial-hero.journey-cover .button,.page-empresas .solution-card.journey-cover .button{color:#252629;background:var(--journey-light);border-color:transparent}
 .internal:has(.editorial-hero.journey-cover) .site-header .brand img{filter:none}
-.internal:has(.editorial-hero.journey-cover) .menu-toggle:not(.scrolled){color:#fafafa;border-color:#fafafa66;background:#25262944}
+.internal:has(.editorial-hero.journey-cover) .menu-toggle:not(.scrolled){color:#fafafa;border-color:color-mix(in srgb, #fafafa66 var(--virtu-border-opacity, 55%), transparent);background:#25262944}
 .journey-panel.journey-cover{border-radius:0}
 .journey-panel.journey-cover .journey-panel-shade{background:linear-gradient(90deg,#20222366,transparent 65%)}
 .journey-panel.journey-cover .journey-content{width:46%}

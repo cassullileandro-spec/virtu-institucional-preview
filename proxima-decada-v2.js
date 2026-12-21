@@ -1,48 +1,78 @@
-/* A PRÓXIMA DÉCADA v2 · (1) abas de setor trocam o grupo de logos · (2) trilho 01–07 dos slides · (3) botão de WhatsApp sai da frente do conteúdo. Sem texto novo. */
+/* A Próxima Década: carrosséis de marcas e módulos, além do contato flutuante. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* 1) abas de setor */
-  const abas = [...document.querySelectorAll('.pd-abas .pd-aba')];
-  const atual = document.querySelector('.pd-atual');
-  const escolhe = (aba, foco) => {
-    abas.forEach(a => {
-      const on = a === aba;
-      a.setAttribute('aria-selected', on ? 'true' : 'false');
-      a.tabIndex = on ? 0 : -1;
-      const painel = document.getElementById(a.getAttribute('aria-controls'));
-      if (painel) painel.hidden = !on;
-    });
-    if (atual) atual.textContent = aba.textContent.trim();
-    if (foco) aba.focus();
-  };
-  abas.forEach((a, i) => {
-    a.addEventListener('click', () => escolhe(a));
-    a.addEventListener('keydown', e => {
-      const k = e.key;
-      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
-      e.preventDefault();
-      const n = k === 'Home' ? 0 : k === 'End' ? abas.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + abas.length) % abas.length;
-      escolhe(abas[n], true);
-    });
-  });
+  const marcas = document.querySelector('#logos-setores');
+  if (marcas) {
+    const grupo = marcas.querySelector('.home-clients-group');
+    const repeticao = grupo.cloneNode(true);
+    repeticao.setAttribute('aria-hidden', 'true');
+    grupo.after(repeticao);
 
-  /* 2) slides dos módulos + trilho */
-  const pista = document.querySelector('.pd-pista');
-  const itens = [...document.querySelectorAll('.pd-trilho-i')];
-  if (pista && itens.length) {
-    const slides = [...pista.querySelectorAll('.pd-slide')];
-    const marca = n => itens.forEach((b, i) => { b.classList.toggle('on', i === n); b.toggleAttribute('aria-current', i === n); });
-    itens.forEach((b, i) => b.addEventListener('click', () => {
-      pista.scrollTo({left: slides[i].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth'});
-      marca(i);
-    }));
-    let tick = 0;
-    pista.addEventListener('scroll', () => {
-      cancelAnimationFrame(tick);
-      tick = requestAnimationFrame(() => marca(Math.max(0, Math.min(slides.length - 1, Math.round(pista.scrollLeft / pista.clientWidth)))));
+    let interacaoManual = false, visivel = false, quadro = 0, anterior = 0, restante = 0;
+    const podeRolar = () => visivel && !interacaoManual && !reduce.matches && !document.hidden && !marcas.matches(':hover, :focus-within');
+    const rolar = agora => {
+      quadro = 0;
+      if (!podeRolar()) return;
+      if (anterior) {
+        restante += Math.min(agora - anterior, 64) * .048;
+        const passo = Math.floor(restante);
+        if (passo && grupo.offsetWidth) {
+          marcas.scrollLeft = (marcas.scrollLeft + passo) % grupo.offsetWidth;
+          restante -= passo;
+        }
+      }
+      anterior = agora;
+      quadro = requestAnimationFrame(rolar);
+    };
+    const atualizar = () => {
+      if (podeRolar()) {
+        if (!quadro) quadro = requestAnimationFrame(rolar);
+      } else {
+        cancelAnimationFrame(quadro);
+        quadro = 0;
+        anterior = 0;
+      }
+    };
+    marcas.addEventListener('pointerdown', () => {
+      interacaoManual = true;
+      atualizar();
     }, {passive: true});
-    marca(0);
+    ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(evento => {
+      marcas.addEventListener(evento, () => requestAnimationFrame(atualizar));
+    });
+    document.addEventListener('visibilitychange', atualizar);
+    reduce.addEventListener('change', atualizar);
+    new IntersectionObserver(([entrada]) => {
+      visivel = entrada.isIntersecting;
+      if (!visivel) interacaoManual = false;
+      atualizar();
+    }).observe(marcas);
+    atualizar();
+  }
+
+  /* Módulos: as setas usam o mesmo trilho do gesto de deslizar. */
+  const pista = document.querySelector('.pd-pista');
+  const controles = document.querySelector('.pd-modulos-controles');
+  if (pista && controles) {
+    const [primeiro, segundo] = pista.children;
+    const [anterior, proximo] = controles.querySelectorAll('button');
+    const atualizar = () => {
+      anterior.disabled = pista.scrollLeft <= 1;
+      proximo.disabled = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 1;
+    };
+    const mover = direcao => {
+      pista.scrollBy({
+        left: direcao * (segundo.offsetLeft - primeiro.offsetLeft),
+        behavior: reduce.matches ? 'auto' : 'smooth'
+      });
+    };
+    anterior.addEventListener('click', () => mover(-1));
+    proximo.addEventListener('click', () => mover(1));
+    pista.addEventListener('scroll', atualizar, {passive:true});
+    new ResizeObserver(atualizar).observe(pista);
+    controles.hidden = false;
+    atualizar();
   }
 
   /* 3) botão de WhatsApp: some enquanto estiver por cima de texto, botão, campo ou vídeo; volta quando o espaço está livre.
@@ -97,19 +127,4 @@
   const inicia = () => { indexa(); confere(); tempo = setInterval(agenda, 400); };
   if (document.readyState === 'complete') inicia(); else addEventListener('load', inicia);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { pronto = false; agenda(); });
-})();
-
-/* botão fixo do topo: recolhe ao rolar para baixo, volta ao rolar para cima */
-(() => {
-  const cab = document.querySelector('.pd-header');
-  if (!cab) return;
-  let ultimo = scrollY, busy = 0;
-  const confere = () => {
-    busy = 0;
-    const y = scrollY, d = y - ultimo;
-    if (y < 80 || d < -6) cab.classList.remove('pd-recolhe');
-    else if (d > 6) cab.classList.add('pd-recolhe');
-    if (Math.abs(d) > 6) ultimo = y;
-  };
-  addEventListener('scroll', () => { if (!busy) busy = requestAnimationFrame(confere); }, {passive: true});
 })();

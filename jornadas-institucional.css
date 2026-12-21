@@ -19,38 +19,25 @@ body.empresas-page main .em-dark p.em-p-lead{color:var(--sb-papel)}
 .em-cards--4 .em-card h3:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:clamp(23px,1.9vw,28px)}
 body.empresas-page main .em-cards--4 .em-card p{margin-bottom:0}
 
-/* ===== passos numerados em colunas ===== */
-.em-steps{display:grid;gap:0 clamp(28px,3vw,48px);margin-top:clamp(44px,4.4vw,64px)}
-.em-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.em-steps--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.em-step{padding:28px 0 8px;border-top:1px solid rgba(32,32,31,.26)}
-.em-dark .em-step{border-top-color:rgba(243,241,236,.26)}
-.em-step .em-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:200 52px/1 var(--font-body,Geist),Arial,sans-serif;letter-spacing:-.03em}.em-step .em-n{display:block;color:var(--sb-verm);margin:0 0 22px}
-.em-dark .em-step .em-n{color:var(--sb-coral)}
-.em-step h3{margin:0 0 12px}
-body.empresas-page main .em-step p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 17px/26px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-step p{color:var(--sb-corpo);margin:0}
-body.empresas-page main .em-dark .em-step p{color:#d9d6cf}
-
 /* ===== três itens de texto abaixo dos dois cartões com foto (PHD) ===== */
 .em-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3vw,48px);margin-top:clamp(40px,4vw,64px)}
 .em-grid3 .em-it{grid-template-columns:64px minmax(0,1fr)}
 
 /* ===== lista numerada em coluna ===== */
-.em-lista--rule .em-li:first-child{padding-top:32px;border-top:1px solid rgba(32,32,31,.22)}
+.em-lista--rule .em-li:first-child{padding-top:32px;border-top:1px solid color-mix(in srgb, rgba(32,32,31,.22) var(--virtu-border-opacity, 55%), transparent)}
 .em-split .em-lista--rule{margin-top:32px}
 .em-li--p{align-items:start}
 body.empresas-page main .em-li--p p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 20px/30px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-li--p p{color:var(--sb-tinta);margin:0}
 .em-li .em-it-tx>h3+p{margin-top:0}
 body.empresas-page main .em-nota:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font:400 16px/24px var(--font-body,Geist),Arial,sans-serif}body.empresas-page main .em-nota{color:var(--sb-corpo);margin-top:28px;max-width:34em}
 body.empresas-page main .em-dark .em-nota,body.empresas-page main .em-nota--claro{color:#d9d6cf}
-.em-dark .em-steps+.em-nota{margin-top:clamp(36px,4vw,56px)}
 
 /* ===== escopo (8 itens em 2 colunas, sobre fundo escuro) ===== */
-.em-grid2--col .em-it:nth-child(-n+2){border-top-color:rgba(243,241,236,.32)}
+.em-grid2--col .em-it:nth-child(-n+2){border-top-color:color-mix(in srgb, rgba(243,241,236,.32) var(--virtu-border-opacity, 55%), transparent)}
 
 /* ===== dúvidas frequentes ===== */
-.em-faq{border-bottom:1px solid rgba(32,32,31,.22)}
-.em-faq-i{border-top:1px solid rgba(32,32,31,.22)}
+.em-faq{border-bottom:1px solid color-mix(in srgb, rgba(32,32,31,.22) var(--virtu-border-opacity, 55%), transparent)}
+.em-faq-i{border-top:1px solid color-mix(in srgb, rgba(32,32,31,.22) var(--virtu-border-opacity, 55%), transparent)}
 .em-faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;cursor:pointer;list-style:none}
 .em-faq-i summary::-webkit-details-marker{display:none}
 .em-faq-i summary:focus-visible{outline:2px solid var(--sb-verm);outline-offset:4px}
@@ -65,10 +52,7 @@ body.empresas-page main .em-faq-r p:where(:not(.t-display,.t-display--footer,.t-
 /* ===== tablet e celular ===== */
 @media(max-width:1000px){
   .em-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .em-steps--4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .em-steps--3{grid-template-columns:1fr}
   .em-grid3{grid-template-columns:1fr}
-  .em-step{padding-bottom:28px}
   .em-split--ret .em-fig--ret{max-width:360px}
   .em-faq-r{padding-right:0}
 }
@@ -79,7 +63,6 @@ body.empresas-page main .em-faq-r p:where(:not(.t-display,.t-display--footer,.t-
 @media(max-width:700px){
   body.jornada-page main .em-hero--jor h1{max-width:none}
   .em-cards--4{grid-template-columns:1fr}
-  .em-steps--4{grid-template-columns:1fr}
   .em-step .em-n:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:40px}.em-step .em-n{margin-bottom:14px}
   body.empresas-page main .em-li--p p:where(:not(.t-display,.t-display--footer,.t-h1,.t-h2,.t-h3,.t-h4,.t-h5,.t-h6,.t-subtitle,.t-quote,.t-body-lg,.t-body-md,.t-body-sm,.t-caption,.t-label,.t-eyebrow,.t-menu,.t-button,.t-form-label,.t-number,.t-testimonial,.t-card-title,.t-card-text,.t-legal,.t-field,.t-error,.t-list,.t-link,.t-footer-label,.t-faq__q,.t-faq__btn,.t-faq__p)){font-size:18px;line-height:28px}
   .em-faq-i summary{padding:22px 0}

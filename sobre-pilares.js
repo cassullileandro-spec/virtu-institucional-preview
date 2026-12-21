@@ -60,16 +60,16 @@
       const heroText = [page.querySelector('.sb-hero h1'), page.querySelector('.sb-hero-side')];
       const heroBg = page.querySelector('.sb-hero .vx-foto-fundo'), heroWord = page.querySelector('.sb-palavra'), heroFig = page.querySelector('.sb-figura');
       const bgEscala = gsap.getProperty(heroBg, 'scaleX');
-      gsap.set(heroText, {y: s.SUBIDA_PX, opacity: 0});
+      gsap.set(heroText, {y: 8, opacity: 1});
       gsap.set(heroBg, {scale: bgEscala + s.HERO_FOTO_ESCALA});
-      gsap.set(heroWord, wide ? {y: s.SUBIDA_PX, opacity: 0} : {opacity: 0});   // no celular a palavra é girada por CSS: só opacidade
-      gsap.set(heroFig, {y: s.SUBIDA_PX, opacity: 0});
+      gsap.set(heroWord, wide ? {y: 8, opacity: 1} : {opacity: 1});   // no celular a palavra é girada por CSS: só opacidade
+      gsap.set(heroFig, {y: 8, opacity: 1});
       const intro = gsap.timeline({paused: true, defaults: {ease}});
       intro.to(heroBg, {scale: bgEscala, duration: s.HERO_FOTO_MS / 1000, ease: 'power2.out'}, 0)
         .to(heroWord, wide ? {y: 0, opacity: 1, duration: s.HERO_PALAVRA_MS / 1000} : {opacity: 1, duration: s.HERO_PALAVRA_MS / 1000}, .1)   // celular: sem y (o GSAP trocaria a origem da rotação por CSS)
         .to(heroFig, {y: 0, opacity: 1, duration: s.HERO_PALAVRA_MS / 1000}, .3)
-        .to(heroText[0], {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000}, .45)
-        .to(heroText[1], {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000}, .45 + s.HERO_ATRASO_MS / 1000);
+        .to(heroText[0], {y: 0, opacity: 1, duration: .4}, 0)
+        .to(heroText[1], {y: 0, opacity: 1, duration: .4}, .04);
       Promise.resolve(document.fonts.ready).then(() => intro.play());
       if (wide) ctxs.push(gsap.to(heroBg, {yPercent: s.HERO_FUNDO_ROLAGEM_PCT, ease: 'none', scrollTrigger: {trigger: '.sb-hero', start: 'top top', end: 'bottom top', scrub: .6}}));
       // trajetória: cortina de baixo para cima e placa deslizando
@@ -78,9 +78,9 @@
       gsap.set(slab, {x: -s.PLACA_PX, y: -s.PLACA_PX});
       gsap.to(clip, once('.sb-traj-foto', {clipPath: 'inset(0% 0 0 0)', duration: s.CORTINA_MS / 1000, ease: 'power3.inOut', onComplete: () => gsap.set(clip, {clearProps: 'clipPath'})}, 'top 80%'));
       gsap.to(slab, once('.sb-traj-foto', {x: 0, y: 0, duration: s.CORTINA_MS / 1000, ease: 'power3.out', onComplete: () => gsap.set(slab, {clearProps: 'transform'})}, 'top 80%'));
-      // blocos de texto: sobem 24 px com fade, uma vez; listas em sequência
+      // Textos permanecem na posição de leitura; a entrada só reforça a opacidade.
       const blocks = gsap.utils.toArray('[data-rv]:not(.sb-it)');
-      blocks.forEach(el => { gsap.set(el, {y: s.SUBIDA_PX, opacity: 0}); gsap.to(el, once(el, {y: 0, opacity: 1, duration: s.BLOCO_MS / 1000, ease, onComplete: () => gsap.set(el, {clearProps: 'transform,opacity'})})); });
+      blocks.forEach(el => { gsap.set(el, {opacity: .92}); gsap.to(el, once(el, {opacity: 1, duration: .3, ease, onComplete: () => gsap.set(el, {clearProps: 'opacity'})})); });
       const its = gsap.utils.toArray('.sb-it');
       its.forEach((el, k) => { gsap.set(el, {y: s.SUBIDA_PX, opacity: 0}); gsap.to(el, once(el, {y: 0, opacity: 1, duration: s.BLOCO_MS / 1000, ease, delay: 0, onComplete: () => gsap.set(el, {clearProps: 'transform,opacity'})}, 'top 90%')); });
       // composições (F citação, B palco, D convite): a palavra/nome gigante e as figuras sobem com fade, uma vez; textos entram em seguida
@@ -194,7 +194,11 @@
         const x = -(gsap.getProperty(list, 'xPercent') || 0) / 100 * list.offsetWidth; // quanto a esteira já andou para a esquerda (px)
         fixedEls.forEach((el, k) => { const at = clamp(Math.floor((centers[k] + x) / slideW()), 0, LAST); if (el.dataset.tone !== tones[at]) el.dataset.tone = tones[at]; });
       };
-      const sync = i => { mark(i); };
+      const sync = i => {
+        mark(i);
+        const start = intro.querySelector('.sb-pilares-start');
+        if (start) start.tabIndex = i === 0 ? 0 : -1;
+      };
       const parts = c => [c.querySelector('.ed-n'), c.querySelector('h2, h3'), c.querySelector('p')];
       const trackPct = i => -100 / chapters.length * i;
       const showInstant = i => {
@@ -346,11 +350,18 @@
       };
       const goTo = k => {
         const i = k + OFF;
-        if (hijacking || i === index) return;
+        if (i === index) return;
+        if (hijacking) { showInstant(i); return; }
         if (Math.abs(stageTop() - TOP) > 6) { align(i); return; }
         show(i, i > index ? 1 : -1);
       };
       buttons.forEach((button, k) => button.addEventListener('click', () => goTo(k)));
+      const startButton = document.createElement('button');
+      startButton.type = 'button';
+      startButton.className = 'sb-pilares-start t-button';
+      startButton.textContent = 'Explorar os pilares →';
+      startButton.addEventListener('click', () => { goTo(0); buttons[0].focus({preventScroll: true}); });
+      intro.append(startButton);
       addEventListener('scroll', onScroll, {passive: true});
       addEventListener('wheel', onWheel, {passive: false});
       addEventListener('keydown', onKey);
@@ -366,7 +377,7 @@
         removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove); removeEventListener('touchend', onTouchEnd);
         clearTimeout(busyTimer); if (alignTween) alignTween.kill();
         gsap.killTweensOf(progress); gsap.killTweensOf(list);
-        time.remove();
+        time.remove(); startButton.remove();
         momentos.classList.remove('is-pinned');
         removeEventListener('resize', onResize);
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));

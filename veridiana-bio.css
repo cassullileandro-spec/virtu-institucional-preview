@@ -1,0 +1,180 @@
+/* Biografia em fundo fotográfico, no padrão original da página Meta V gravado. */
+body main section.virtu-bio {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-height: max(660px, 46.875vw);
+  height: auto;
+  padding: clamp(64px, 6vw, 100px) 0;
+  overflow: hidden;
+  background: #301516;
+  color: var(--marca-bege, #f7eee7);
+  text-align: left;
+}
+body main .virtu-bio__grid {
+  display: grid;
+  width: var(--container-width);
+  max-width: var(--container-max, 1440px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+body main .virtu-bio__portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body main .virtu-bio__portrait picture,
+body main .virtu-bio__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+body main .virtu-bio__copy {
+  grid-column: 2;
+  min-width: 0;
+}
+body main .virtu-bio .virtu-bio__eyebrow {
+  margin: 0 0 12px;
+  color: var(--marca-lux-claro, #f1c284);
+  font-family: var(--typography-font-body, Geist, Arial, sans-serif);
+  font-size: var(--typography-size-eyebrow, .75rem);
+  line-height: var(--typography-lh-label, 1.4);
+  letter-spacing: var(--typography-ls-eyebrow, .16em);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+body main .virtu-bio .virtu-bio__title {
+  margin: 0 0 24px;
+  max-width: none;
+  color: var(--marca-bege, #f7eee7);
+  font-family: var(--typography-font-heading, Marcellus, Georgia, serif);
+  font-size: var(--typography-size-h2, clamp(1.875rem, 1.25rem + 2.5vw, 3rem));
+  line-height: var(--typography-lh-h2, 1.12);
+  font-weight: 400;
+  letter-spacing: var(--typography-ls-heading, -.02em);
+  text-align: left;
+  text-wrap: balance;
+}
+body main .virtu-bio .virtu-bio__copy > :is(.t-body-lg,.t-body-md) {
+  margin: 0 0 20px;
+  max-width: 40em;
+  color: var(--marca-bege, #f7eee7);
+  text-align: left;
+  font-family: var(--typography-font-body, Geist, Arial, sans-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+body main .virtu-bio .t-body-lg {
+  font-size: var(--typography-size-body-lg, clamp(1.125rem, 1rem + .5vw, 1.25rem));
+  line-height: var(--typography-lh-body-lg, 1.55);
+}
+body main .virtu-bio .t-body-md {
+  font-size: var(--typography-size-body-md, clamp(1rem, .9rem + .35vw, 1.125rem));
+  line-height: var(--typography-lh-body, 1.6);
+}
+body main .virtu-bio__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(min-content, 1fr));
+  gap: 20px;
+  margin: 32px 0;
+  padding-block: 26px;
+  border-block: 1px solid color-mix(in srgb, #f7eee72b var(--virtu-border-opacity, 55%), transparent);
+}
+body main .virtu-bio__stats dt {
+  margin: 0 0 8px;
+  color: var(--marca-lux-claro, #f1c284);
+  font-family: var(--typography-font-heading, Marcellus, Georgia, serif);
+  font-size: var(--typography-size-number);
+  line-height: var(--virtu-line-number);
+  letter-spacing: -.02em;
+}
+body main .virtu-bio__stats dd {
+  margin: 0;
+  color: var(--marca-bege, #f7eee7);
+  font-family: var(--typography-font-body, Geist, Arial, sans-serif);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+body main .virtu-bio a.virtu-bio__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--button-gap, 12px);
+  width: min(100%, 300px);
+  min-height: var(--button-height, 48px);
+  margin: 12px 0 0;
+  padding: 12px 24px;
+  border: 1px solid color-mix(in srgb, #f7eee75c var(--virtu-border-opacity, 55%), transparent);
+  border-radius: var(--radius-sm, 8px);
+  background: #f7eee71a;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--marca-bege, #f7eee7);
+  text-decoration: none;
+  font-family: var(--typography-font-body, Geist, Arial, sans-serif);
+  font-size: var(--typography-size-button, 1rem);
+  line-height: var(--typography-lh-button, 1.3);
+  font-weight: 400;
+  letter-spacing: .01em;
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+body main .virtu-bio a.virtu-bio__cta:hover {
+  background: var(--marca-bege, #f7eee7);
+  color: var(--marca-trufa, #352424);
+}
+body main .virtu-bio a.virtu-bio__cta:focus-visible {
+  outline: 2px solid var(--marca-lux-claro, #f1c284);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  body main section.virtu-bio {
+    min-height: 0;
+    padding-block: 110vw clamp(48px, 8vw, 80px);
+  }
+  body main .virtu-bio__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  body main .virtu-bio__copy {
+    grid-column: 1;
+  }
+  body main .virtu-bio__portrait {
+    inset: 0 0 auto;
+    aspect-ratio: 9 / 16;
+  }
+  body main .virtu-bio__portrait::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 12%;
+    background: linear-gradient(transparent, #301516);
+  }
+}
+@media (max-width: 760px) {
+  body main .virtu-bio__stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0;
+    border: 0;
+  }
+  body main .virtu-bio__stats > div {
+    padding: 20px 0;
+    border-top: 1px solid color-mix(in srgb, #f7eee72b var(--virtu-border-opacity, 55%), transparent);
+  }
+  body main .virtu-bio__stats > div:last-child {
+    border-bottom: 1px solid color-mix(in srgb, #f7eee72b var(--virtu-border-opacity, 55%), transparent);
+  }
+  body main .virtu-bio a.virtu-bio__cta {
+    width: 100%;
+  }
+}
