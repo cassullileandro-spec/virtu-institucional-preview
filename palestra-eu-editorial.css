@@ -1,0 +1,158 @@
+/* Direção de arte de EU: a fotografia do encontro Antifraca e a identidade do livro. */
+.page-palestra-eu main img[src*="assets/antifraca-evento/"] {
+  filter: saturate(.84) sepia(.06) contrast(1.02);
+}
+.page-palestra-eu .eu-experience-art {
+  position: relative;
+  isolation: isolate;
+  align-self: end;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.12;
+}
+.page-palestra-eu .eu-experience-art::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8% 0 15%;
+  background: linear-gradient(135deg, #b65b55, #8e2323 64%, #552523);
+  z-index: -1;
+}
+.page-palestra-eu .eu-experience-art img {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+}
+.page-palestra-eu .eu-experience-main {
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  height: 100%;
+  object-position: center 27%;
+}
+.page-palestra-eu .eu-experience-audience {
+  left: 0;
+  bottom: 7%;
+  width: 53%;
+  height: 42%;
+  object-position: center;
+  border: 5px solid var(--pd-card);
+}
+.page-palestra-eu #temas .pd-foto,
+.page-palestra-eu #continua .ed-fcard > img {
+  aspect-ratio: 4/3;
+  object-position: center 35%;
+}
+.page-palestra-eu #temas img[src*="voz.jpg"] {
+  object-position: center 10%;
+}
+.page-palestra-eu #temas img[src*="reflexao.jpg"] {
+  object-position: center 70%;
+}
+.page-palestra-eu #temas img[src*="escolhas.jpg"] {
+  object-position: center 26%;
+}
+.page-palestra-eu #temas img[src*="leitura.jpg"] {
+  object-position: center 37%;
+}
+.page-palestra-eu #continua img[src*="conexao.jpg"] {
+  object-position: center 42%;
+}
+
+/* O mockup original é a peça central, com a marca EU integrada ao plano de fundo. */
+.page-palestra-eu main #livro.eu-book {
+  color: var(--marca-bege);
+  background: radial-gradient(ellipse at 27% 67%, #672f2d 0%, #432524 37%, #2c2020 72%);
+  overflow: hidden;
+}
+.page-palestra-eu .eu-book-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+}
+.page-palestra-eu .eu-book-art {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(400px, 32vw, 600px);
+}
+.page-palestra-eu .eu-book-monogram {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  font: 400 clamp(240px, 31vw, 570px)/.84 var(--font-heading);
+  letter-spacing: -.075em;
+  color: #f7eee729;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.page-palestra-eu .eu-book-art img {
+  display: block;
+  width: min(64%, 350px);
+  height: auto;
+  max-height: 570px;
+  object-fit: contain;
+}
+.page-palestra-eu .eu-book-copy {
+  min-width: 0;
+}
+.page-palestra-eu .eu-book-copy .ed-label {
+  color: var(--marca-dourado, #f1c284);
+}
+.page-palestra-eu .eu-book-copy h2 {
+  color: var(--marca-bege);
+  margin: 20px 0;
+  max-width: 16ch;
+}
+.page-palestra-eu .eu-book-copy > p {
+  color: #f7eee7de;
+  margin: 20px 0;
+}
+.page-palestra-eu .eu-book-author {
+  font: 400 var(--typography-size-h3)/var(--typography-lh-h3) var(--font-heading);
+  color: #f1c284 !important;
+}
+.page-palestra-eu .eu-book-copy .pd-link-secundario {
+  color: var(--marca-bege);
+  border-color: #f7eee73a;
+  background: #f7eee70d;
+  margin-top: 0;
+}
+.page-palestra-eu .eu-book-copy .pd-link-secundario:hover {
+  color: var(--marca-trufa);
+  background: var(--marca-bege);
+}
+@media (max-width: 1000px) {
+  .page-palestra-eu .eu-experience-art {
+    max-width: 580px;
+    margin-inline: auto;
+  }
+  .page-palestra-eu .eu-book-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--virtu-gap-collection, 32px);
+  }
+  .page-palestra-eu .eu-book-art {
+    min-height: 0;
+    aspect-ratio: 1.05;
+    max-width: 600px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .page-palestra-eu .eu-book-art img {
+    width: min(52%, 300px);
+    max-height: 100%;
+  }
+  .page-palestra-eu .eu-book-monogram {
+    font-size: clamp(200px, 55vw, 420px);
+  }
+  .page-palestra-eu .eu-book-copy h2 {
+    max-width: none;
+  }
+}
